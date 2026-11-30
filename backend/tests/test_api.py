@@ -161,6 +161,16 @@ class AnalyticsTests(BaseAPITest):
         aggregate_events(before=timezone.now() + timedelta(seconds=1))
         self.assertEqual(DailyStat.objects.get(tool=tool).count, 4)
 
+    def test_aggregation_in_batches(self):
+        tool = Tool.objects.get(slug="json-formatter")
+        for _ in range(7):
+            AnalyticsEvent.objects.create(site=self.site, tool=tool, event_type="copy",
+                                          page="/en/json-formatter", language="en")
+        processed = aggregate_events(before=timezone.now() + timedelta(seconds=1), batch_size=3)
+        self.assertEqual(processed, 7)
+        self.assertEqual(AnalyticsEvent.objects.count(), 0)
+        self.assertEqual(DailyStat.objects.get(tool=tool, event_type="copy").count, 7)
+
 
 class ContactTests(BaseAPITest):
     url = "/api/v1/contact/"

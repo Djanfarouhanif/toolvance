@@ -11,26 +11,46 @@ from .models import AnalyticsEvent, DailyStat
 BUCKET_FIELDS = ["site_id", "tool_id", "event_type", "page", "country", "language"]
 
 
-@transaction.atomic
-def aggregate_events(before=None) -> int:
+AGGREGATION_BATCH_SIZE = 5000
+
+
+def aggregate_events(before=None, batch_size: int = AGGREGATION_BATCH_SIZE) -> int:
     """Roll raw events created before ``before`` into DailyStat, then delete them.
+
+    Works in batches, each in its own transaction: the batch rows are locked first
+    (SKIP LOCKED, so two concurrent runs never count the same event twice), then
+    grouped in a separate query. PostgreSQL forbids FOR UPDATE together with GROUP BY.
 
     Returns the number of raw events processed. Safe to run repeatedly (cron/Celery beat).
     """
     if before is None:
         before = timezone.now() - timedelta(days=settings.ANALYTICS_RAW_RETENTION_DAYS)
-    raw = AnalyticsEvent.objects.select_for_update().filter(created_at__lt=before)
-    groups = raw.annotate(day=TruncDate("created_at")).values("day", *BUCKET_FIELDS).annotate(n=Count("id"))
 
     processed = 0
-    for g in groups:
-        lookup = {"date": g["day"], **{k: g[k] for k in BUCKET_FIELDS}}
-        stat, created = DailyStat.objects.get_or_create(**lookup, defaults={"count": g["n"]})
-        if not created:
-            DailyStat.objects.filter(pk=stat.pk).update(count=F("count") + g["n"])
-        processed += g["n"]
-    raw.delete()
-    return processed
+    while True:
+        with transaction.atomic():
+            ids = list(
+                AnalyticsEvent.objects.select_for_update(skip_locked=True)
+                .filter(created_at__lt=before)
+                .order_by("id")
+                .values_list("id", flat=True)[:batch_size]
+            )
+            if not ids:
+                return processed
+            batch = AnalyticsEvent.objects.filter(id__in=ids)
+            groups = (
+                batch.annotate(day=TruncDate("created_at"))
+                .values("day", *BUCKET_FIELDS)
+                .annotate(n=Count("id"))
+                .order_by()
+            )
+            for g in groups:
+                lookup = {"date": g["day"], **{k: g[k] for k in BUCKET_FIELDS}}
+                stat, created = DailyStat.objects.get_or_create(**lookup, defaults={"count": g["n"]})
+                if not created:
+                    DailyStat.objects.filter(pk=stat.pk).update(count=F("count") + g["n"])
+                processed += g["n"]
+            batch.delete()
 
 
 def summarize(site=None, days: int = 30) -> dict:
