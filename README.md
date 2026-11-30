@@ -9,7 +9,7 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 | Frontend | Angular 22 (SSR + prérendu), monorepo Nx 24 | [frontend/](frontend/) |
 | Backend unique | Django 6.1 + Django REST Framework | [backend/](backend/) |
 | Données | PostgreSQL (SQLite possible en développement), Redis (cache, limitation de débit) | |
-| Edge | Nginx, Docker, GitHub Actions | [docker-compose.yml](docker-compose.yml), [frontend/deploy/nginx.conf](frontend/deploy/nginx.conf), [.github/workflows/ci.yml](.github/workflows/ci.yml) |
+| Edge | Nginx + Let's Encrypt, Docker, GitHub Actions | [docker-compose.yml](docker-compose.yml), [frontend/deploy/nginx.conf](frontend/deploy/nginx.conf), [deploy/](deploy/), [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 
 ## Les cinq outils pilotes
 
@@ -43,30 +43,29 @@ python manage.py runserver 8000
 cd frontend
 npm ci
 npm start                         # site public : http://localhost:4200/en (proxy /api -> :8000)
-npm run start:admin               # tableau de bord : http://localhost:4300/admin/
+npm run start:admin               # tableau de bord : http://localhost:4300
 ```
 
 ## Commandes utiles
 
 | Commande | Effet |
 |---|---|
-| `cd backend && python manage.py test tests` | 19 tests de l'API (public, admin, analytics, contact, publicité) |
+| `cd backend && python manage.py test tests` | 21 tests de l'API (public, admin, analytics, contact, publicité) |
 | `cd frontend && npx nx run-many -t lint test build` | Lint, 32 tests unitaires, builds `main` et `admin` |
 | `cd frontend && npm run serve:ssr` | Lance le serveur SSR compilé (port 4000) |
 | `python manage.py aggregate_analytics` | Agrège les événements bruts en statistiques quotidiennes (cron horaire) |
 | `python manage.py purge_contact_messages` | Supprime les messages de plus de 12 mois |
 | `npx tsx scripts/generate-guide-index.ts` | Régénère l'index léger des guides après modification d'un guide |
 
-## Production (Docker)
+## Production (Docker, VPS)
 
-```bash
-cp backend/.env.example backend/.env    # renseigner SECRET_KEY, mots de passe, hôtes
-POSTGRES_PASSWORD=... docker compose up --build -d
-docker compose exec backend python manage.py createsuperuser
-```
+| Adresse | Service |
+|---|---|
+| `https://toolvance.tech` | Site public |
+| `https://api.toolvance.tech` | API Django |
+| `https://admin.toolvance.tech` | Tableau de bord + admin Django (`/django-admin/`) |
 
-Services : `db` (PostgreSQL), `redis`, `backend` (Gunicorn, migrations, `collectstatic` et seed au démarrage), `scheduler` (agrégation horaire et purge), `ssr` (Node), `edge` (Nginx sur le port 8080 : `/api`, `/django-admin`, `/admin`, et le site).
-Le TLS est terminé devant `edge` (Cloudflare, load balancer ou certbot). Détails : [docs/deploiement.md](docs/deploiement.md).
+Premier déploiement, certificat HTTPS et mises à jour (`./deploy/deploy.sh`) : voir [docs/deploiement.md](docs/deploiement.md).
 
 ## Architecture
 

@@ -6,7 +6,7 @@ export interface ToolvanceEnv {
   siteSlug: string;
   /** Public origin, used for canonical URLs, hreflang and the sitemap. */
   origin: string;
-  /** Base URL of the Django API (same origin behind Nginx). */
+  /** Base URL of the Django API. Use {@link resolveApiBase} to pick it per host. */
   apiBase: string;
   /** Publisher identity shown on About / Privacy / Contact pages. */
   publisher: { name: string; country: Record<'en' | 'fr', string>; email: string };
@@ -29,6 +29,17 @@ export const DEFAULT_ENV: ToolvanceEnv = {
     email: 'contact@toolvance.tech',
   },
 };
+
+/** Production API host. The public site and the admin both call it (CORS). */
+export const PRODUCTION_API = 'https://api.toolvance.tech/api/v1';
+
+/**
+ * On a *.toolvance.tech host the API lives on api.toolvance.tech; anywhere else
+ * (localhost, previews) it is same-origin "/api/v1", proxied by the dev server.
+ */
+export function resolveApiBase(hostname: string | undefined): string {
+  return hostname === 'toolvance.tech' || hostname?.endsWith('.toolvance.tech') ? PRODUCTION_API : '/api/v1';
+}
 
 /** Replaces {{PUBLISHER_NAME}}, {{PUBLISHER_COUNTRY}} and {{CONTACT_EMAIL}} tokens. */
 export function fillPublisher(text: string, env: ToolvanceEnv, lang: 'en' | 'fr'): string {

@@ -4,7 +4,7 @@ from io import StringIO
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APIClient
 
@@ -223,3 +223,26 @@ class AdminApiTests(BaseAPITest):
 
         self.assertEqual(self.client.post("/api/v1/admin/auth/logout/").status_code, 204)
         self.assertIn(self.client.get("/api/v1/admin/sites/").status_code, (401, 403))
+
+
+@override_settings(CORS_ALLOWED_ORIGINS=["https://toolvance.tech", "https://admin.toolvance.tech"])
+class CorsTests(BaseAPITest):
+    """The API is served from api.toolvance.tech, so browsers send cross-origin requests."""
+
+    def preflight(self, origin, headers="content-type"):
+        return self.client.options(
+            "/api/v1/analytics/events/",
+            HTTP_ORIGIN=origin,
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+            HTTP_ACCESS_CONTROL_REQUEST_HEADERS=headers,
+        )
+
+    def test_allowed_origins_get_cached_preflight(self):
+        res = self.preflight("https://toolvance.tech")
+        self.assertEqual(res["Access-Control-Allow-Origin"], "https://toolvance.tech")
+        self.assertEqual(res["Access-Control-Max-Age"], "86400")
+        res = self.preflight("https://admin.toolvance.tech", headers="authorization,content-type")
+        self.assertIn("authorization", res["Access-Control-Allow-Headers"])
+
+    def test_unknown_origin_is_not_allowed(self):
+        self.assertNotIn("Access-Control-Allow-Origin", self.preflight("https://evil.example"))

@@ -28,8 +28,7 @@
         "styles": [
           "node_modules/@fontsource-variable/outfit/index.css",
           "apps/admin/src/styles.scss"
-        ],
-        "baseHref": "/admin/"
+        ]
       },
       "configurations": {
         "production": {

@@ -1,40 +1,62 @@
-# Déploiement
+# Déploiement (VPS + Docker)
 
-## 1. Préparer l'environnement
+| Adresse | Service |
+|---|---|
+| `https://toolvance.tech` | Site public (Angular SSR) ; `www` redirige vers cette adresse |
+| `https://api.toolvance.tech/api/v1/` | API Django (CORS limité au site et à l'admin) |
+| `https://admin.toolvance.tech` | Tableau de bord, et l'admin Django sur `/django-admin/` |
+
+Le serveur est **partagé** avec d'autres sites. Toolvance ne prend donc aucun port public :
+- **HTTPS** : le Nginx du système, avec Certbot, gère HTTPS pour les 4 noms ([deploy/host-nginx/toolvance.conf](../deploy/host-nginx/toolvance.conf)). Il transmet tout au conteneur `edge`, sur `127.0.0.1:8180`.
+- **Bases de données** : PostgreSQL et Redis tournent dans Docker, séparés de ceux déjà installés sur la machine.
+
+## Prérequis
+
+- **DNS** : enregistrements A pour `@`, `api` et `admin` vers l'IP du serveur, CNAME `www` vers `toolvance.tech`, et **aucun AAAA** vers un autre serveur (par exemple la page de parking Hostinger).
+- **Serveur** : Docker avec le plugin `compose`, Nginx et Certbot (`python3-certbot-nginx`).
+
+## Premier déploiement
 
 ```bash
-cp backend/.env.example backend/.env
-```
+ssh root@IP_DU_SERVEUR
+git clone https://github.com/Djanfarouhanif/toolvance.git /opt/toolvance && cd /opt/toolvance
 
-À renseigner au minimum dans `backend/.env` : `DJANGO_SECRET_KEY` (longue chaîne aléatoire), `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` et `CORS_ALLOWED_ORIGINS`.
-Variables lues par `docker-compose.yml` : `POSTGRES_PASSWORD`, `PUBLIC_ORIGIN` (`https://toolvance.tech` par défaut) et `ADSENSE_PUBLISHER_ID` (vide tant qu'AdSense n'a pas approuvé le site).
+# 1. Secrets (générer avec : openssl rand -base64 48)
+cp .env.example .env                     # POSTGRES_PASSWORD
+cp backend/.env.example backend/.env     # DJANGO_SECRET_KEY, etc.
 
-Pour un essai local en HTTP sur `http://localhost:8080`, ajouter `DJANGO_ALLOWED_HOSTS=localhost,backend` et `DJANGO_SECURE_SSL_REDIRECT=false`.
-
-## 2. Lancer
-
-```bash
-POSTGRES_PASSWORD='...' docker compose up --build -d
+# 2. Conteneurs
+docker compose up -d --build
 docker compose exec backend python manage.py createsuperuser
+
+# 3. Site Nginx du système + certificat (n'affecte pas les autres sites)
+cp deploy/host-nginx/toolvance.conf /etc/nginx/sites-available/toolvance
+ln -s /etc/nginx/sites-available/toolvance /etc/nginx/sites-enabled/toolvance
+nginx -t && systemctl reload nginx
+certbot --nginx -d toolvance.tech -d www.toolvance.tech -d api.toolvance.tech -d admin.toolvance.tech
 ```
 
-Au démarrage, `backend` applique les migrations, collecte les fichiers statiques et exécute `seed_toolvance`. Cette commande est idempotente et ne réactive jamais un outil désactivé par l'admin.
-`scheduler` agrège les statistiques et purge les anciens messages toutes les heures.
+## Mises à jour
 
-## 3. TLS et domaine
+```bash
+cd /opt/toolvance && ./deploy/deploy.sh   # git pull, rebuild, redémarrage, vérification des 3 URL
+```
 
-`edge` écoute en HTTP sur le port 8080. Placer devant lui un terminateur TLS (Cloudflare, load balancer ou Nginx/certbot de l'hôte) qui transmet `X-Forwarded-Proto: https`.
-Avec Cloudflare, le pays des visiteurs arrive dans l'en-tête `CF-IPCountry`, déjà lu par défaut (`ANALYTICS_COUNTRY_HEADER`).
-Le nombre de proxys devant Django (`NUM_PROXIES`) sert à identifier l'IP du client pour la limitation de débit : `1` derrière Nginx seul, `2` derrière Cloudflare puis Nginx.
+## Bon à savoir
 
-## 4. Après la mise en ligne
+- **Restreindre l'admin par IP** : modifier `frontend/deploy/admin-access.conf` (`allow <votre IP>; deny all;`), puis lancer `docker compose restart edge`.
+- **Renouvellement HTTPS** : c'est le minuteur `certbot.timer` du système, déjà actif pour les autres sites.
+- **Pays des visiteurs** : il n'est connu que derrière un CDN qui transmet l'en-tête `CF-IPCountry` (Cloudflare). Sans CDN, la colonne « pays » reste vide.
+- **`NUM_PROXIES`** : laisser `1`. Le conteneur `edge` transmet l'IP réelle reçue du Nginx du système. Passer à `2` uniquement si vous ajoutez Cloudflare devant.
+- **Sauvegarde de la base** : `docker compose exec db pg_dump -U toolvance toolvance | gzip > backup-$(date +%F).sql.gz`.
+- **Logs** : `docker compose logs -f edge backend ssr`.
 
-1. Google Search Console : vérifier le domaine, soumettre `https://toolvance.tech/sitemap.xml`.
-2. GA4 (facultatif) : dans l'admin Django, *Site configurations*, ajouter `"ga4_measurement_id": "G-XXXX"` dans `seo_settings` pour chaque langue.
+## Après la mise en ligne
+
+1. Google Search Console : vérifier `toolvance.tech` et soumettre `https://toolvance.tech/sitemap.xml`.
+2. GA4 (facultatif) : dans l'admin Django, *Site configurations*, ajouter `"ga4_measurement_id": "G-XXXX"` dans `seo_settings`.
 3. AdSense : suivre [adsense-checklist.md](adsense-checklist.md).
 
-## 5. Intégration continue
+## Intégration continue
 
-`.github/workflows/ci.yml` exécute :
-- **backend** : vérification des migrations, `check --deploy`, tests sur PostgreSQL 17 ;
-- **frontend** : lint (dont les frontières entre couches), tests unitaires, builds `main` et `admin`.
+`.github/workflows/ci.yml` exécute à chaque push : vérification des migrations, `check --deploy` et tests backend sur PostgreSQL, puis lint, tests et build du frontend.

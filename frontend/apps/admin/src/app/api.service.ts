@@ -1,8 +1,10 @@
 import { HttpClient, HttpInterceptorFn } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
+import { resolveApiBase } from '@toolvance/core';
 import { Observable, tap } from 'rxjs';
 
-const API = '/api/v1/admin';
+// admin.toolvance.tech -> https://api.toolvance.tech/api/v1/admin ; localhost -> /api/v1/admin (dev proxy)
+const API = `${resolveApiBase(globalThis.location?.hostname)}/admin`;
 const TOKEN_KEY = 'tv-admin-token';
 
 export interface Count {
@@ -106,5 +108,5 @@ export class ApiService {
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = inject(ApiService).token();
-  return next(token && req.url.startsWith('/api/') ? req.clone({ setHeaders: { Authorization: `Token ${token}` } }) : req);
+  return next(token && req.url.startsWith(API) ? req.clone({ setHeaders: { Authorization: `Token ${token}` } }) : req);
 };

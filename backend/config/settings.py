@@ -146,9 +146,12 @@ REST_FRAMEWORK = {
     "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "1")) if not DEBUG else None,
 }
 
-# --- CORS: only the Toolvance frontends may call the public API -------------
+# --- CORS: the API lives on api.toolvance.tech; only our own sites may call it -
+# Production: https://toolvance.tech,https://www.toolvance.tech,https://admin.toolvance.tech
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:4200,http://localhost:4300")
 CORS_URLS_REGEX = r"^/api/.*$"
+# Cache the browser's preflight for 24 h so analytics/contact POSTs cost one request.
+CORS_PREFLIGHT_MAX_AGE = 86400
 
 # --- Security hardening (active when DEBUG is off) --------------------------
 SESSION_COOKIE_HTTPONLY = True

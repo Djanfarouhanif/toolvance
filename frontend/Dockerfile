@@ -1,7 +1,7 @@
 # Toolvance frontend — Nx workspace (main SSR app + admin SPA)
 # Targets:
 #   ssr   -> Node server for the public site (prerendered pages + on-demand SSR)
-#   edge  -> Nginx serving the admin SPA and proxying everything else
+#   edge  -> Nginx (HTTP, behind the host proxy): site, api.* and admin.*
 
 FROM node:24-alpine AS build
 WORKDIR /workspace
@@ -22,4 +22,5 @@ CMD ["node", "dist/server/server.mjs"]
 FROM nginx:1.29-alpine AS edge
 COPY --from=build /workspace/dist/apps/admin/browser /usr/share/nginx/admin
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/admin-access.conf /etc/nginx/admin-access.conf
 EXPOSE 80
