@@ -18,7 +18,7 @@ const I18N = {
     maxWidthHint: 'Leave empty to keep the original dimensions. Images are never enlarged.',
     original: 'Original',
     compressed: 'Compressed',
-    saved: 'saved',
+    saved: 'Saved',
     larger: 'The result is larger than the original. Keep the original, or try WebP / a lower quality.',
     download: 'Download',
     another: 'Another image',
@@ -44,7 +44,7 @@ const I18N = {
     maxWidthHint: 'Laissez vide pour conserver les dimensions. Les images ne sont jamais agrandies.',
     original: 'Original',
     compressed: 'Compressée',
-    saved: "d'économie",
+    saved: 'Économie',
     larger: "Le résultat est plus lourd que l'original. Gardez l'original, ou essayez WebP / une qualité plus basse.",
     download: 'Télécharger',
     another: 'Autre image',
@@ -109,14 +109,19 @@ interface Result {
         <p class="hint">{{ format() === 'image/png' ? t().pngQuality : t().maxWidthHint }}</p>
 
         @if (originalUrl() && result(); as r) {
-          <div class="compare" [style.--pos.%]="slider()">
+          <!-- Sized to the image ratio (no letterboxing); the range input covers the whole
+               stage so you can drag anywhere, and stays keyboard-accessible. -->
+          <div class="compare" [style.--pos.%]="slider()" [style.aspect-ratio]="r.width + ' / ' + r.height"
+               [style.max-width.px]="(560 * r.width) / r.height">
             <img class="compare__img" [src]="r.url" [alt]="t().after" />
             <img class="compare__img compare__img--before" [src]="originalUrl()" [alt]="t().before" />
             <span class="compare__tag compare__tag--before">{{ t().before }}</span>
             <span class="compare__tag compare__tag--after">{{ t().after }}</span>
             <input type="range" class="compare__range" min="0" max="100" [value]="slider()" [attr.aria-label]="t().compare"
                    (input)="slider.set(+$any($event.target).value)" />
+            <span class="compare__handle" aria-hidden="true"></span>
           </div>
+          <p class="hint compare__hint">{{ t().compare }}</p>
         }
 
         <div aria-live="polite">
@@ -127,7 +132,7 @@ interface Result {
             <dl class="stats stats--inline">
               <div class="stat"><dt>{{ t().original }}</dt><dd>{{ bytes(file()!.size) }}</dd></div>
               <div class="stat"><dt>{{ t().compressed }}</dt><dd>{{ bytes(r.blob.size) }} · {{ r.width }}×{{ r.height }}</dd></div>
-              <div class="stat stat--lead"><dt>%</dt><dd>{{ percent() }} % {{ t().saved }}</dd></div>
+              <div class="stat stat--lead"><dt>{{ t().saved }}</dt><dd>{{ percent() }} %</dd></div>
             </dl>
             @if (r.blob.size >= file()!.size) {
               <p class="alert alert--warn">{{ t().larger }}</p>
