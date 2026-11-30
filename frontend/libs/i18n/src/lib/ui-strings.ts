@@ -173,7 +173,7 @@ export const UI = {
     },
     faqPage: {
       title: 'Questions fréquentes',
-      metaTitle: 'FAQ : outils en ligne gratuits, confidentialité, publicité | Toolvance',
+      metaTitle: 'FAQ : outils gratuits, confidentialité et publicité | Toolvance',
       metaDescription:
         'Réponses sur Toolvance : est-ce gratuit, mes fichiers sont-ils envoyés, pourquoi de la publicité, quels navigateurs, comment signaler un bug.',
     },

@@ -14,7 +14,7 @@ const META = {
       'Word counter, password generator, JSON formatter, QR code generator and image compressor. Free, no sign-up, processed on your device, with guides.',
   },
   fr: {
-    title: 'Toolvance — Outils en ligne gratuits et privés, dans votre navigateur',
+    title: 'Toolvance — Outils en ligne gratuits et privés',
     description:
       'Compteur de mots, générateur de mots de passe, formateur JSON, QR codes et compresseur d’images. Gratuits, sans inscription, traités sur votre appareil.',
   },
