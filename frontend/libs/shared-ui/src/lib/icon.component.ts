@@ -1,0 +1,41 @@
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+
+/** Thin line icons (1.5px stroke, 48×48 grid) matching the monochrome identity. */
+const ICONS: Record<string, string[]> = {
+  text: ['M8 10h32', 'M8 18h32', 'M8 26h24', 'M8 34h28', 'M36 30v10', 'M31 40h10'],
+  lock: ['M12 22h24v18H12z', 'M16 22v-6a8 8 0 0 1 16 0v6', 'M24 29v5', 'M22 29h4'],
+  braces: ['M18 8c-5 0-6 3-6 7v4c0 3-2 5-5 5 3 0 5 2 5 5v4c0 4 1 7 6 7', 'M30 8c5 0 6 3 6 7v4c0 3 2 5 5 5-3 0-5 2-5 5v4c0 4-1 7-6 7', 'M22 24h4'],
+  qr: ['M8 8h12v12H8z', 'M28 8h12v12H28z', 'M8 28h12v12H8z', 'M12 12h4v4h-4z', 'M32 12h4v4h-4z', 'M12 32h4v4h-4z', 'M28 28h4v4', 'M36 28h4', 'M28 36v4h4', 'M36 34v6h4'],
+  image: ['M6 10h36v28H6z', 'M6 32l10-10 8 8 6-6 12 12', 'M32 18a3 3 0 1 0 0.01 0'],
+  shield: ['M24 6l14 6v10c0 9-6 16-14 20-8-4-14-11-14-20V12z', 'M18 24l5 5 8-9'],
+  user: ['M24 22a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', 'M10 40c0-8 6-13 14-13s14 5 14 13'],
+  bolt: ['M26 6L12 26h11l-2 16 14-20H24z'],
+  book: ['M8 10c6-2 11-2 16 2 5-4 10-4 16-2v28c-6-2-11-2-16 2-5-4-10-4-16-2z', 'M24 12v28'],
+  arrow: ['M6 24h34', 'M32 16l8 8-8 8'],
+  copy: ['M16 16h22v24H16z', 'M10 32V8h22'],
+  download: ['M24 8v22', 'M16 22l8 8 8-8', 'M10 38h28'],
+  check: ['M10 25l9 9 19-20'],
+  menu: ['M8 14h32', 'M8 24h32', 'M8 34h32'],
+  close: ['M12 12l24 24', 'M36 12L12 36'],
+  refresh: ['M38 18A15 15 0 1 0 39 28', 'M38 8v10H28'],
+  upload: ['M24 34V12', 'M16 20l8-8 8 8', 'M10 38h28'],
+};
+
+@Component({
+  selector: 'tv-icon',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'tv-icon', 'aria-hidden': 'true' },
+  template: `
+    <svg viewBox="0 0 48 48" [attr.width]="size()" [attr.height]="size()" fill="none" stroke="currentColor"
+         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      @for (d of paths(); track $index) {
+        <path [attr.d]="d" />
+      }
+    </svg>
+  `,
+})
+export class IconComponent {
+  readonly name = input.required<string>();
+  readonly size = input(24);
+  protected readonly paths = computed(() => ICONS[this.name()] ?? []);
+}

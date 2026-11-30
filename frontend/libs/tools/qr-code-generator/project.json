@@ -1,0 +1,12 @@
+{
+  "name": "tool-qr-code-generator",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/tools/qr-code-generator/src",
+  "prefix": "tv",
+  "projectType": "library",
+  "tags": [
+    "type:tool"
+  ],
+  "// targets": "to see all targets run: nx show project tool-qr-code-generator --web",
+  "targets": {}
+}

@@ -1,0 +1,72 @@
+# Toolvance — full stack: PostgreSQL, Redis, Django API, Angular SSR, Nginx edge.
+#   cp backend/.env.example backend/.env   # then edit secrets
+#   docker compose up --build
+#   open http://localhost:8080/en          (admin: http://localhost:8080/admin/)
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: toolvance
+      POSTGRES_USER: toolvance
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U toolvance -d toolvance"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgres://toolvance:${POSTGRES_PASSWORD:-change-me}@db:5432/toolvance
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - django-static:/app/staticfiles
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    restart: unless-stopped
+
+  # Hourly maintenance: roll up analytics, enforce contact-message retention.
+  scheduler:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgres://toolvance:${POSTGRES_PASSWORD:-change-me}@db:5432/toolvance
+      REDIS_URL: redis://redis:6379/0
+      RUN_MIGRATIONS: "0"
+    command: ["sh", "-c", "while true; do python manage.py aggregate_analytics; python manage.py purge_contact_messages; sleep 3600; done"]
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  ssr:
+    build: { context: ./frontend, target: ssr }
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://toolvance.tech}
+      ADSENSE_PUBLISHER_ID: ${ADSENSE_PUBLISHER_ID:-}
+    restart: unless-stopped
+
+  edge:
+    build: { context: ./frontend, target: edge }
+    ports:
+      - "8080:80"
+    volumes:
+      - django-static:/srv/django-static:ro
+    depends_on:
+      - ssr
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  django-static:

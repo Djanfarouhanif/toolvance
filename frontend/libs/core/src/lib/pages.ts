@@ -1,0 +1,54 @@
+import { GUIDE_IDS, GUIDE_INDEX, GuideId, Lang, ToolId } from '@toolvance/content';
+import { TOOL_IDS } from './tools';
+
+export const LANGS: readonly Lang[] = ['en', 'fr'];
+
+export type StaticPage = 'home' | 'guides' | 'about' | 'contact' | 'privacy' | 'terms' | 'faq';
+export type PageKey = StaticPage | ToolId | `guide:${GuideId}`;
+
+/** Localized URL segment of every page. Changing one breaks indexed URLs: add a redirect. */
+const SEGMENTS: Record<StaticPage | ToolId, Record<Lang, string>> = {
+  home: { en: '', fr: '' },
+  guides: { en: 'guides', fr: 'guides' },
+  about: { en: 'about', fr: 'a-propos' },
+  contact: { en: 'contact', fr: 'contact' },
+  privacy: { en: 'privacy', fr: 'confidentialite' },
+  terms: { en: 'terms', fr: 'conditions-utilisation' },
+  faq: { en: 'faq', fr: 'faq' },
+  'word-counter': { en: 'word-counter', fr: 'compteur-de-mots' },
+  'password-generator': { en: 'password-generator', fr: 'generateur-mot-de-passe' },
+  'json-formatter': { en: 'json-formatter', fr: 'formateur-json' },
+  'qr-code-generator': { en: 'qr-code-generator', fr: 'generateur-qr-code' },
+  'image-compressor': { en: 'image-compressor', fr: 'compresseur-image' },
+};
+
+/** Route path (without leading slash) of a page in a language, e.g. "fr/compteur-de-mots". */
+export function routePath(page: PageKey, lang: Lang): string {
+  if (page.startsWith('guide:')) {
+    const id = page.slice('guide:'.length) as GuideId;
+    return `${lang}/guides/${GUIDE_INDEX[id][lang].slug}`;
+  }
+  const segment = SEGMENTS[page as StaticPage | ToolId][lang];
+  return segment ? `${lang}/${segment}` : lang;
+}
+
+/** Absolute URL path, e.g. "/fr/compteur-de-mots". */
+export function pageUrl(page: PageKey, lang: Lang): string {
+  return '/' + routePath(page, lang);
+}
+
+export const ALL_PAGES: PageKey[] = [
+  'home',
+  ...TOOL_IDS,
+  'guides',
+  ...GUIDE_IDS.map((id) => `guide:${id}` as PageKey),
+  'about',
+  'contact',
+  'faq',
+  'privacy',
+  'terms',
+];
+
+export function isLang(value: unknown): value is Lang {
+  return value === 'en' || value === 'fr';
+}

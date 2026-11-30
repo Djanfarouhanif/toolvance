@@ -1,0 +1,71 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "esnext",
+    "lib": [
+      "es2022",
+      "dom"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "paths": {
+      "@toolvance/shared-ui": [
+        "./libs/shared-ui/src/index.ts"
+      ],
+      "@toolvance/shared-layout": [
+        "./libs/shared-layout/src/index.ts"
+      ],
+      "@toolvance/seo": [
+        "./libs/seo/src/index.ts"
+      ],
+      "@toolvance/i18n": [
+        "./libs/i18n/src/index.ts"
+      ],
+      "@toolvance/analytics": [
+        "./libs/analytics/src/index.ts"
+      ],
+      "@toolvance/adsense": [
+        "./libs/adsense/src/index.ts"
+      ],
+      "@toolvance/content": [
+        "./libs/content/src/index.ts"
+      ],
+      "@toolvance/core": [
+        "./libs/core/src/index.ts"
+      ],
+      "@toolvance/tools/word-counter": [
+        "./libs/tools/word-counter/src/index.ts"
+      ],
+      "@toolvance/tools/password-generator": [
+        "./libs/tools/password-generator/src/index.ts"
+      ],
+      "@toolvance/tools/json-formatter": [
+        "./libs/tools/json-formatter/src/index.ts"
+      ],
+      "@toolvance/tools/qr-code-generator": [
+        "./libs/tools/qr-code-generator/src/index.ts"
+      ],
+      "@toolvance/tools/image-compressor": [
+        "./libs/tools/image-compressor/src/index.ts"
+      ],
+      "@toolvance/content/articles": [
+        "./libs/content/src/articles.ts"
+      ],
+      "@toolvance/content/pages": [
+        "./libs/content/src/pages.ts"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}

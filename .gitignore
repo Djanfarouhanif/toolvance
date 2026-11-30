@@ -1,0 +1,16 @@
+# Python / Django
+backend/.venv/
+__pycache__/
+*.py[cod]
+backend/db.sqlite3
+backend/staticfiles/
+.env
+!.env.example
+
+# Node / Nx (see frontend/.gitignore for the rest)
+node_modules/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/

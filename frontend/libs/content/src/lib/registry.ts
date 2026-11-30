@@ -1,0 +1,31 @@
+import { imageCompressionGuide } from './guides/image-compression.guide';
+import { jsonErrorsGuide } from './guides/json-errors.guide';
+import { qrPrintingGuide } from './guides/qr-printing.guide';
+import { strongPasswordGuide } from './guides/strong-password.guide';
+import { wordCountGuide } from './guides/word-count.guide';
+import { imageCompressorContent } from './tools/image-compressor.content';
+import { jsonFormatterContent } from './tools/json-formatter.content';
+import { passwordGeneratorContent } from './tools/password-generator.content';
+import { qrCodeGeneratorContent } from './tools/qr-code-generator.content';
+import { wordCounterContent } from './tools/word-counter.content';
+import { GuideContent, Lang, ToolContent, ToolId } from './types';
+
+export type FullGuideId = 'word-count' | 'strong-password' | 'json-errors' | 'qr-printing' | 'image-compression';
+
+/** Editorial content of each tool page, per language. */
+export const TOOL_CONTENT: Record<ToolId, Record<Lang, ToolContent>> = {
+  'word-counter': wordCounterContent,
+  'password-generator': passwordGeneratorContent,
+  'json-formatter': jsonFormatterContent,
+  'qr-code-generator': qrCodeGeneratorContent,
+  'image-compressor': imageCompressorContent,
+};
+
+/** Guides, in display order. */
+export const GUIDES: Record<FullGuideId, Record<Lang, GuideContent>> = {
+  'image-compression': imageCompressionGuide,
+  'strong-password': strongPasswordGuide,
+  'qr-printing': qrPrintingGuide,
+  'json-errors': jsonErrorsGuide,
+  'word-count': wordCountGuide,
+};

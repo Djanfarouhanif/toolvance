@@ -1,0 +1,12 @@
+{
+  "name": "adsense",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/adsense/src",
+  "prefix": "tv",
+  "projectType": "library",
+  "tags": [
+    "type:util"
+  ],
+  "// targets": "to see all targets run: nx show project adsense --web",
+  "targets": {}
+}

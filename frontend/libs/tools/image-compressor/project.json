@@ -1,0 +1,12 @@
+{
+  "name": "tool-image-compressor",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/tools/image-compressor/src",
+  "prefix": "tv",
+  "projectType": "library",
+  "tags": [
+    "type:tool"
+  ],
+  "// targets": "to see all targets run: nx show project tool-image-compressor --web",
+  "targets": {}
+}
