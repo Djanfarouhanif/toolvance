@@ -16,16 +16,16 @@ export const TOOLVANCE_ENV = new InjectionToken<ToolvanceEnv>('TOOLVANCE_ENV');
 
 /**
  * Default settings for toolvance.tech.
- * TODO(publisher): replace the publisher placeholders with the real legal identity
- * before submitting the site to AdSense — an identifiable owner is part of the review.
+ * The publisher identity appears on About / Privacy / Terms / Contact: an identifiable
+ * owner is part of the AdSense review, keep it accurate.
  */
 export const DEFAULT_ENV: ToolvanceEnv = {
   siteSlug: 'toolvance',
   origin: 'https://toolvance.tech',
   apiBase: '/api/v1',
   publisher: {
-    name: 'Toolvance',
-    country: { en: '[COUNTRY — TO SET]', fr: '[PAYS — À RENSEIGNER]' },
+    name: 'Hanif Djanfarou',
+    country: { en: 'Togo', fr: 'Togo' },
     email: 'contact@toolvance.tech',
   },
 };

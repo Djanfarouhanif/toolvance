@@ -4,7 +4,7 @@ Aucune de ces étapes ne garantit l'approbation (voir [badusecase.md](../badusec
 
 ## Bloquant : à faire avant la demande
 
-- [ ] **Identité de l'éditeur** : remplacer les valeurs provisoires de `DEFAULT_ENV.publisher` dans `frontend/libs/core/src/lib/env.ts` (nom, pays, e-mail de contact). Elles alimentent les pages À propos, Confidentialité, Conditions et Contact. Le pays affiche actuellement `[COUNTRY — TO SET]` / `[PAYS — À RENSEIGNER]`.
+- [x] **Identité de l'éditeur** : Hanif Djanfarou (Togo), dans `frontend/libs/core/src/lib/env.ts`. Vérifier que `contact@toolvance.tech` reçoit bien les e-mails.
 - [ ] **Relecture humaine des textes** (exigence du PRD) : les contenus EN/FR des 5 outils, 5 guides et pages institutionnelles ont été rédigés avec assistance. Les relire, vérifier les faits et les adapter à votre voix. Les pages Confidentialité et Conditions doivent être validées par une personne compétente en droit.
 - [ ] **CMP certifiée Google** : pour diffuser des annonces aux visiteurs de l'EEE, du Royaume-Uni et de la Suisse, Google exige une plateforme de gestion du consentement certifiée (par exemple « Confidentialité et messages » dans AdSense). Remplacer `ConsentService` (`frontend/libs/core/src/lib/consent.service.ts`), puisque le reste de l'application ne lit que `state()`.
 - [ ] **Image de partage** : créer un `og-image.png` de 1200×630 dans `frontend/apps/main/public/`, puis réactiver `og:image` dans `SeoService`.
