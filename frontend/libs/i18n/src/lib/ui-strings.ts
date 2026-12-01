@@ -109,6 +109,8 @@ export const UI = {
       networkWarning: 'Scripts may access the network (not available on the Claude API)',
       preview: 'Preview the instructions',
       source: 'View SKILL.md source',
+      author: 'author',
+      sourceLink: 'original source',
       contents: 'Contents',
       installTitle: 'How to install',
       install: {
@@ -324,6 +326,8 @@ export const UI = {
       networkWarning: 'Les scripts peuvent accéder au réseau (indisponible sur l’API Claude)',
       preview: 'Aperçu des instructions',
       source: 'Voir le code source de SKILL.md',
+      author: 'auteur',
+      sourceLink: 'source d’origine',
       contents: 'Contenu',
       installTitle: 'Installation',
       install: {

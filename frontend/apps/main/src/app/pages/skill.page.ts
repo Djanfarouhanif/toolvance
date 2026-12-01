@@ -46,6 +46,8 @@ type InstallTab = 'apps' | 'code' | 'api';
               <div><dt>name</dt><dd><code>{{ s.name }}</code></dd></div>
               <div><dt>description</dt><dd>{{ s.description }}</dd></div>
               @if (s.license) { <div><dt>license</dt><dd>{{ s.license }}</dd></div> }
+              <div><dt>{{ t().skills.author }}</dt><dd>{{ s.author }}
+                @if (s.source_url) { · <a [href]="s.source_url" target="_blank" rel="noopener nofollow">{{ t().skills.sourceLink }}</a> }</dd></div>
             </dl>
             <details class="encoded">
               <summary>{{ t().skills.preview }}</summary>
