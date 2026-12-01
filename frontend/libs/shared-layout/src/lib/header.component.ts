@@ -23,7 +23,9 @@ import { filter } from 'rxjs';
         </button>
         <nav id="main-nav" class="site-nav" [class.is-open]="open()" [attr.aria-label]="t().menu">
           <a [routerLink]="links().home" fragment="tools">{{ t().nav.tools }}</a>
+          <a [routerLink]="links().skills" routerLinkActive="is-active">{{ t().nav.skills }}</a>
           <a [routerLink]="links().guides" routerLinkActive="is-active">{{ t().nav.guides }}</a>
+          <a [routerLink]="links().blog" routerLinkActive="is-active">{{ t().nav.blog }}</a>
           <a [routerLink]="links().about" routerLinkActive="is-active">{{ t().nav.about }}</a>
           <a [routerLink]="links().faq" routerLinkActive="is-active">{{ t().nav.faq }}</a>
           <a class="site-nav__strong" [routerLink]="links().contact" routerLinkActive="is-active">{{ t().nav.contact }}</a>
@@ -44,10 +46,13 @@ export class HeaderComponent {
     return {
       home: pageUrl('home', lang),
       guides: pageUrl('guides', lang),
+      blog: pageUrl('blog', lang),
+      skills: pageUrl('skills', lang),
       about: pageUrl('about', lang),
       faq: pageUrl('faq', lang),
       contact: pageUrl('contact', lang),
-      otherLang: pageUrl(this.language.page(), this.otherLang()),
+      // Blog posts / skills publish their own translated URL; otherwise use the page registry.
+      otherLang: this.language.alternates()?.[this.otherLang()] ?? pageUrl(this.language.page(), this.otherLang()),
     };
   });
 

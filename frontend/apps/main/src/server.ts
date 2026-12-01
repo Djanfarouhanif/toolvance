@@ -7,7 +7,8 @@ import {
 import express from 'express';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ALL_PAGES, DEFAULT_ENV, LANGS, pageUrl } from '@toolvance/core';
+import { Lang } from '@toolvance/content';
+import { ALL_PAGES, DEFAULT_ENV, LANGS, blogPostUrl, pageUrl, skillUrl } from '@toolvance/core';
 
 const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
@@ -27,28 +28,77 @@ app.use((_req, res, next) => {
   next();
 });
 
-/** XML sitemap with hreflang alternates for every page in every language. */
-app.get('/sitemap.xml', (_req, res) => {
-  const urls = ALL_PAGES.flatMap((page) =>
-    LANGS.map((lang) => {
-      const alternates = LANGS.map(
-        (alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${ORIGIN}${pageUrl(page, alt)}"/>`,
-      ).join('\n');
-      return [
-        '  <url>',
-        `    <loc>${ORIGIN}${pageUrl(page, lang)}</loc>`,
-        `    <lastmod>${LAST_MOD}</lastmod>`,
-        alternates,
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${pageUrl(page, 'en')}"/>`,
-        '  </url>',
-      ].join('\n');
-    }),
+interface SitemapEntry {
+  loc: string;
+  lastmod: string;
+  alternates: Partial<Record<Lang, string>>;
+}
+
+interface ContentSitemap {
+  posts: { language: Lang; slug: string; updated_at: string; alternates: Partial<Record<Lang, string>> }[];
+  skills: { slug: string; updated_at: string }[];
+}
+
+const INTERNAL_API = process.env['INTERNAL_API_BASE'] || 'http://127.0.0.1:8000/api/v1';
+let contentCache: { at: number; data: ContentSitemap } | null = null;
+
+/** Blog posts and skills from the API (5 min cache; the static pages still render if the API is down). */
+async function contentSitemap(): Promise<ContentSitemap> {
+  if (contentCache && Date.now() - contentCache.at < 5 * 60_000) return contentCache.data;
+  try {
+    const res = await fetch(`${INTERNAL_API}/content/sitemap/`, {
+      headers: { 'X-Forwarded-Proto': 'https' },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    contentCache = { at: Date.now(), data: (await res.json()) as ContentSitemap };
+  } catch (error) {
+    console.error('sitemap: content API unavailable', error);
+    if (!contentCache) return { posts: [], skills: [] };
+  }
+  return contentCache!.data;
+}
+
+function urlXml(entry: SitemapEntry): string {
+  const langs = LANGS.filter((l) => entry.alternates[l]);
+  const lines = ['  <url>', `    <loc>${ORIGIN}${entry.loc}</loc>`, `    <lastmod>${entry.lastmod}</lastmod>`];
+  if (langs.length > 1) {
+    for (const l of langs) lines.push(`    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}${entry.alternates[l]}"/>`);
+    lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${entry.alternates.en ?? entry.loc}"/>`);
+  }
+  lines.push('  </url>');
+  return lines.join('\n');
+}
+
+/** XML sitemap with hreflang alternates: static pages, blog posts and skills. */
+app.get('/sitemap.xml', async (_req, res) => {
+  const entries: SitemapEntry[] = ALL_PAGES.flatMap((page) =>
+    LANGS.map((lang) => ({
+      loc: pageUrl(page, lang),
+      lastmod: LAST_MOD,
+      alternates: Object.fromEntries(LANGS.map((l) => [l, pageUrl(page, l)])),
+    })),
   );
+  const content = await contentSitemap();
+  for (const post of content.posts) {
+    const alternates = Object.fromEntries(
+      Object.entries(post.alternates).map(([l, slug]) => [l, blogPostUrl(l as Lang, slug as string)]),
+    );
+    entries.push({ loc: blogPostUrl(post.language, post.slug), lastmod: post.updated_at, alternates });
+  }
+  for (const skill of content.skills) {
+    const alternates = Object.fromEntries(LANGS.map((l) => [l, skillUrl(l, skill.slug)]));
+    for (const lang of LANGS) entries.push({ loc: skillUrl(lang, skill.slug), lastmod: skill.updated_at, alternates });
+  }
   res
     .type('application/xml')
-    .setHeader('Cache-Control', 'public, max-age=3600')
+    .setHeader('Cache-Control', 'public, max-age=900')
     .send(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`,
+      `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.map(urlXml).join('\n')}
+</urlset>
+`,
     );
 });
 

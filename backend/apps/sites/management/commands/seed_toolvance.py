@@ -57,6 +57,15 @@ PILOT_TOOLS = [
         "fr": {"name": "Compresseur d'images", "slug": "compresseur-image",
                "description": "Compressez des images JPG, PNG et WebP dans votre navigateur."},
     },
+    {
+        "slug": "claude-skills",
+        "name": "Claude Skills library",
+        "description": "Free, validated Claude Agent Skills to download as .zip files.",
+        "category": Tool.Category.DEVELOPER,
+        "configuration": {"max_archive_mb": 10},
+        "fr": {"name": "Bibliothèque de skills Claude", "slug": "skills-claude",
+               "description": "Des skills Claude gratuits et vérifiés à télécharger au format .zip."},
+    },
 ]
 
 SEO = {

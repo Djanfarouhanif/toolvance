@@ -14,3 +14,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Uploads (blog covers, skill archives)
+backend/media/
+backend/private_media/

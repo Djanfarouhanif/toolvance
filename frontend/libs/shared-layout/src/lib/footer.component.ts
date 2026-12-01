@@ -31,6 +31,8 @@ import { LogoComponent } from '@toolvance/shared-ui';
             <div>
               <p class="eyebrow">{{ t().footer.learn }}</p>
               <ul>
+                <li><a [routerLink]="url('skills')">{{ t().nav.skillsLong }}</a></li>
+                <li><a [routerLink]="url('blog')">{{ t().nav.blog }}</a></li>
                 <li><a [routerLink]="url('guides')">{{ t().nav.guides }}</a></li>
                 @for (id of guides.slice(0, 3); track id) {
                   <li><a [routerLink]="guideUrl(id)">{{ guideTitle(id) }}</a></li>

@@ -36,7 +36,7 @@ class PublicApiTests(BaseAPITest):
         Tool.objects.filter(slug="json-formatter").update(enabled=False)
         res = self.client.get("/api/v1/sites/toolvance/")
         slugs = [t["slug"] for t in res.json()["tools"]]
-        self.assertEqual(len(slugs), 4)
+        self.assertEqual(len(slugs), 5)
         self.assertNotIn("json-formatter", slugs)
 
     def test_tools_are_localized(self):
@@ -50,11 +50,11 @@ class PublicApiTests(BaseAPITest):
         self.assertEqual(self.client.get("/api/v1/tools/nope/").status_code, 404)
 
     def test_cache_is_invalidated_on_change(self):
-        self.assertEqual(len(self.client.get("/api/v1/sites/toolvance/tools/").json()), 5)
+        self.assertEqual(len(self.client.get("/api/v1/sites/toolvance/tools/").json()), 6)  # 5 tools + skills library
         tool = Tool.objects.get(slug="word-counter")
         tool.enabled = False
         tool.save()
-        self.assertEqual(len(self.client.get("/api/v1/sites/toolvance/tools/").json()), 4)
+        self.assertEqual(len(self.client.get("/api/v1/sites/toolvance/tools/").json()), 5)
 
     def test_health(self):
         self.assertEqual(self.client.get("/api/v1/health/").json(), {"status": "ok"})

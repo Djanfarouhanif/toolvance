@@ -1,5 +1,5 @@
 import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
-import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { Lang } from '@toolvance/content';
 import { filter } from 'rxjs';
 import { PageKey, isLang } from './pages';
@@ -10,9 +10,15 @@ export class LanguageService {
   private readonly document = inject(DOCUMENT);
   readonly lang = signal<Lang>('en');
   readonly page = signal<PageKey>('home');
+  /**
+   * Equivalent URL of the current page in each language, set by pages whose URL is not
+   * derived from the page registry (blog posts, skills). Reset on every navigation.
+   */
+  readonly alternates = signal<Partial<Record<Lang, string>> | null>(null);
 
   constructor() {
     const router = inject(Router);
+    router.events.pipe(filter((e) => e instanceof NavigationStart)).subscribe(() => this.alternates.set(null));
     router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
       let snapshot: ActivatedRouteSnapshot | null = router.routerState.snapshot.root;
       let lang: Lang | undefined;

@@ -14,6 +14,10 @@ function componentFor(page: PageKey): Pick<Route, 'loadComponent'> {
       return { loadComponent: () => import('./pages/home.page').then((m) => m.HomePage) };
     case 'guides':
       return { loadComponent: () => import('./pages/guides.page').then((m) => m.GuidesPage) };
+    case 'blog':
+      return { loadComponent: () => import('./pages/blog.page').then((m) => m.BlogPage) };
+    case 'skills':
+      return { loadComponent: () => import('./pages/skills.page').then((m) => m.SkillsPage) };
     case 'contact':
       return { loadComponent: () => import('./pages/contact.page').then((m) => m.ContactPage) };
     case 'faq':
@@ -37,9 +41,24 @@ const pageRoutes: Route[] = LANGS.flatMap((lang) =>
   })),
 );
 
+/** Content managed in the admin: /:lang/blog/:slug and /:lang/claude-skills/:slug. */
+const contentRoutes: Route[] = LANGS.flatMap((lang) => [
+  {
+    path: `${routePath('blog', lang)}/:slug`,
+    data: { lang, page: 'blog' },
+    loadComponent: () => import('./pages/blog-post.page').then((m) => m.BlogPostPage),
+  },
+  {
+    path: `${routePath('skills', lang)}/:slug`,
+    data: { lang, page: 'skills' },
+    loadComponent: () => import('./pages/skill.page').then((m) => m.SkillPage),
+  },
+]);
+
 export const appRoutes: Route[] = [
   { path: '', pathMatch: 'full', redirectTo: 'en' },
   ...pageRoutes,
+  ...contentRoutes,
   {
     path: 'fr/**',
     data: { lang: 'fr', page: 'home' },

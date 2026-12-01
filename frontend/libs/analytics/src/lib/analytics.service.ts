@@ -5,6 +5,8 @@ import { Lang, ToolId } from '@toolvance/content';
 import { ConsentService, SiteConfigService, TOOLVANCE_ENV } from '@toolvance/core';
 
 export type ToolEvent = 'tool_used' | 'download' | 'copy' | 'tool_error';
+/** Tool slugs known to the backend: the pilot tools plus the skills library. */
+export type TrackedTool = ToolId | 'claude-skills';
 
 declare global {
   interface Window {
@@ -28,7 +30,7 @@ export class AnalyticsService {
   private readonly siteConfig = inject(SiteConfigService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   /** One "tool_used" per tool and page view, to keep counts meaningful and cheap. */
-  private usedThisView = new Set<ToolId>();
+  private usedThisView = new Set<TrackedTool>();
   private gaLoaded = false;
 
   constructor() {
@@ -54,7 +56,7 @@ export class AnalyticsService {
     window.gtag?.('event', 'page_view', { page_path: path });
   }
 
-  track(event: ToolEvent, tool: ToolId, lang: Lang): void {
+  track(event: ToolEvent, tool: TrackedTool, lang: Lang): void {
     if (!this.isBrowser) return;
     if (event === 'tool_used') {
       if (this.usedThisView.has(tool)) return;

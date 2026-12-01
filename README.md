@@ -70,4 +70,5 @@ Premier déploiement, certificat HTTPS et mises à jour (`./deploy/deploy.sh`) :
 ## Architecture
 
 - [docs/architecture.md](docs/architecture.md) : structure du monorepo, couches Nx, API, flux de données, confidentialité.
+- [docs/contenu.md](docs/contenu.md) : écrire un article de blog et publier un skill Claude depuis l'admin.
 - [docs/adsense-checklist.md](docs/adsense-checklist.md) : ce qu'il reste à faire **avant** de soumettre le site à AdSense.

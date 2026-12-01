@@ -48,6 +48,8 @@ INSTALLED_APPS = [
     "apps.advertising",
     "apps.administration",
     "apps.contact",
+    "apps.blog",
+    "apps.skills",
 ]
 
 MIDDLEWARE = [
@@ -121,6 +123,22 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Public uploads (blog covers), served by Nginx on api.toolvance.tech/media/.
+MEDIA_URL = "/media/"
+MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))
+# Absolute prefix used in API responses (SSR pages must not point to an internal host).
+MEDIA_PUBLIC_URL = os.environ.get("MEDIA_PUBLIC_URL", "http://localhost:8000/media/")
+# Skill archives: never served directly, only through the counted download endpoint.
+PRIVATE_MEDIA_ROOT = Path(os.environ.get("PRIVATE_MEDIA_ROOT", BASE_DIR / "private_media"))
+FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
+DATA_UPLOAD_MAX_MEMORY_SIZE = 12 * 1024 * 1024
+
+# Public site, for "view on site" links in the admin.
+PUBLIC_SITE_URL = os.environ.get("PUBLIC_SITE_URL", "https://toolvance.tech")
+
+# Site whose blog / skills the public API serves.
+DEFAULT_SITE_SLUG = os.environ.get("DEFAULT_SITE_SLUG", "toolvance")
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # DailyStat relies on UNIQUE NULLS NOT DISTINCT (PostgreSQL 15+). SQLite is only a dev fallback.
@@ -142,6 +160,7 @@ REST_FRAMEWORK = {
         "analytics": os.environ.get("THROTTLE_ANALYTICS", "60/min"),
         "contact": os.environ.get("THROTTLE_CONTACT", "5/hour"),
         "login": os.environ.get("THROTTLE_LOGIN", "10/hour"),
+        "download": os.environ.get("THROTTLE_DOWNLOAD", "30/hour"),
     },
     "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "1")) if not DEBUG else None,
 }

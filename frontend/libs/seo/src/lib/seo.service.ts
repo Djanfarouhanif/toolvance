@@ -12,6 +12,12 @@ export interface SeoInput {
   /** Schema.org objects, rendered as JSON-LD. */
   jsonLd?: object[];
   noindex?: boolean;
+  /** URL path of this page when it is not derived from `page` (blog posts, skills). */
+  path?: string;
+  /** Path of this content in each available language (hreflang). Missing languages are omitted. */
+  alternates?: Partial<Record<Lang, string>>;
+  /** Absolute image URL for social previews. */
+  image?: string;
 }
 
 const OG_LOCALE: Record<Lang, string> = { en: 'en_US', fr: 'fr_FR' };
@@ -25,7 +31,10 @@ export class SeoService {
   private readonly env = inject(TOOLVANCE_ENV);
 
   update(input: SeoInput): void {
-    const url = this.env.origin + pageUrl(input.page, input.lang);
+    const path = input.path ?? pageUrl(input.page, input.lang);
+    const url = this.env.origin + path;
+    const alternates: Partial<Record<Lang, string>> =
+      input.alternates ?? Object.fromEntries(LANGS.map((lang) => [lang, pageUrl(input.page, lang)]));
     this.title.setTitle(input.title);
     this.setName('description', input.description);
     this.setName('robots', input.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
@@ -35,16 +44,23 @@ export class SeoService {
     this.setProperty('og:url', url);
     this.setProperty('og:site_name', 'Toolvance');
     this.setProperty('og:locale', OG_LOCALE[input.lang]);
-    // TODO: add a 1200×630 /og-image.png and set og:image + twitter:card=summary_large_image.
-    this.setName('twitter:card', 'summary');
+    if (input.image) {
+      this.setProperty('og:image', input.image);
+      this.setName('twitter:card', 'summary_large_image');
+    } else {
+      this.meta.removeTag("property='og:image'");
+      this.setName('twitter:card', 'summary');
+    }
 
     this.document.head.querySelectorAll('link[data-tv-seo], script[data-tv-seo]').forEach((el) => el.remove());
     if (!input.noindex) {
       this.addLink({ rel: 'canonical', href: url });
-      for (const lang of LANGS) {
-        this.addLink({ rel: 'alternate', hreflang: lang, href: this.env.origin + pageUrl(input.page, lang) });
+      const langs = LANGS.filter((lang) => alternates[lang]);
+      if (langs.length > 1) {
+        for (const lang of langs) this.addLink({ rel: 'alternate', hreflang: lang, href: this.env.origin + alternates[lang] });
+        const fallback = alternates.en ?? path;
+        this.addLink({ rel: 'alternate', hreflang: 'x-default', href: this.env.origin + fallback });
       }
-      this.addLink({ rel: 'alternate', hreflang: 'x-default', href: this.env.origin + pageUrl(input.page, 'en') });
     }
     for (const data of input.jsonLd ?? []) {
       const script = this.document.createElement('script');

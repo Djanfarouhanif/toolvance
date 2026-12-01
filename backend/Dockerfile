@@ -14,8 +14,8 @@ RUN pip install -r requirements.txt
 COPY . .
 
 RUN useradd --system --uid 10001 --home /app toolvance \
-    && mkdir -p /app/staticfiles \
-    && chown -R toolvance /app/staticfiles \
+    && mkdir -p /app/staticfiles /app/media /app/private_media \
+    && chown -R toolvance /app/staticfiles /app/media /app/private_media \
     && chmod +x /app/docker-entrypoint.sh
 USER toolvance
 

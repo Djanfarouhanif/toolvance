@@ -3,13 +3,15 @@ import { TOOL_IDS } from './tools';
 
 export const LANGS: readonly Lang[] = ['en', 'fr'];
 
-export type StaticPage = 'home' | 'guides' | 'about' | 'contact' | 'privacy' | 'terms' | 'faq';
+export type StaticPage = 'home' | 'guides' | 'blog' | 'skills' | 'about' | 'contact' | 'privacy' | 'terms' | 'faq';
 export type PageKey = StaticPage | ToolId | `guide:${GuideId}`;
 
 /** Localized URL segment of every page. Changing one breaks indexed URLs: add a redirect. */
 const SEGMENTS: Record<StaticPage | ToolId, Record<Lang, string>> = {
   home: { en: '', fr: '' },
   guides: { en: 'guides', fr: 'guides' },
+  blog: { en: 'blog', fr: 'blog' },
+  skills: { en: 'claude-skills', fr: 'skills-claude' },
   about: { en: 'about', fr: 'a-propos' },
   contact: { en: 'contact', fr: 'contact' },
   privacy: { en: 'privacy', fr: 'confidentialite' },
@@ -40,8 +42,10 @@ export function pageUrl(page: PageKey, lang: Lang): string {
 export const ALL_PAGES: PageKey[] = [
   'home',
   ...TOOL_IDS,
+  'skills',
   'guides',
   ...GUIDE_IDS.map((id) => `guide:${id}` as PageKey),
+  'blog',
   'about',
   'contact',
   'faq',
@@ -51,4 +55,17 @@ export const ALL_PAGES: PageKey[] = [
 
 export function isLang(value: unknown): value is Lang {
   return value === 'en' || value === 'fr';
+}
+
+/** Pages whose content comes from the API: rendered on request, not prerendered. */
+export const DYNAMIC_PAGES: PageKey[] = ['blog', 'skills'];
+
+/** URL of a blog post (slugs differ per language). */
+export function blogPostUrl(lang: Lang, slug: string): string {
+  return `${pageUrl('blog', lang)}/${slug}`;
+}
+
+/** URL of a skill page (the skill name is the slug in both languages). */
+export function skillUrl(lang: Lang, slug: string): string {
+  return `${pageUrl('skills', lang)}/${slug}`;
 }

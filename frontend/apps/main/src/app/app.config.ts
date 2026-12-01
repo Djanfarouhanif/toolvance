@@ -17,7 +17,11 @@ export const appConfig: ApplicationConfig = {
     ),
     {
       provide: TOOLVANCE_ENV,
-      useFactory: () => ({ ...DEFAULT_ENV, apiBase: resolveApiBase(inject(DOCUMENT).location?.hostname) }),
+      useFactory: () => {
+        const location = inject(DOCUMENT).location;
+        const apiBase = resolveApiBase(location?.hostname, location?.origin);
+        return { ...DEFAULT_ENV, apiBase, publicApiBase: apiBase };
+      },
     },
   ],
 };
