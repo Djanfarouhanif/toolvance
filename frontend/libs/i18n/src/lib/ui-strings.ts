@@ -74,7 +74,7 @@ export const UI = {
       title: 'Claude Skills library',
       metaTitle: 'Claude Skills library: free skills to download | Toolvance',
       metaDescription:
-        'Download free, reviewed Claude Agent Skills as .zip files. Every skill is checked against the SKILL.md rules, with install steps for Claude apps, Claude Code and the API.',
+        'Download free Claude Agent Skills as .zip files. Each skill is checked against the SKILL.md rules, with install steps for Claude apps, Claude Code and the API.',
       intro:
         'Ready-to-use skills that teach Claude a task. Each one is checked against the official SKILL.md rules before it is published, then you download the .zip and install it in a minute.',
       reviewed: 'Validated SKILL.md · no hidden uploads · free',
@@ -273,7 +273,7 @@ export const UI = {
     },
     blog: {
       title: 'Blog',
-      metaTitle: 'Blog : skills Claude, outils web et conseils pratiques | Toolvance',
+      metaTitle: 'Blog : skills Claude, outils web et conseils | Toolvance',
       metaDescription:
         'Articles sur les skills Claude, les outils web, la confidentialité et la productivité au quotidien, écrits par l’équipe de Toolvance. Concrets et testés.',
       intro: 'Les notes de l’équipe Toolvance : skills Claude, outils web et conseils pratiques.',
