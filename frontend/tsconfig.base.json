@@ -56,6 +56,9 @@
       "@toolvance/tools/image-compressor": [
         "./libs/tools/image-compressor/src/index.ts"
       ],
+      "@toolvance/tools/skill-validator": [
+        "./libs/tools/skill-validator/src/index.ts"
+      ],
       "@toolvance/content/articles": [
         "./libs/content/src/articles.ts"
       ],

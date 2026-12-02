@@ -1,5 +1,8 @@
 """Inspection of a Claude Agent Skill archive (.zip) before it is published.
 
+The public validator tool runs a TypeScript port of these rules in the browser:
+frontend/libs/tools/skill-validator/src/lib/skill-check.ts. Change both together.
+
 Rules follow Anthropic's documentation (checked 2026-12-01):
 - Agent Skills overview / best practices:
   https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview

@@ -11,7 +11,7 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 | Données | PostgreSQL (SQLite possible en développement), Redis (cache, limitation de débit) | |
 | Edge | Nginx + Let's Encrypt, Docker, GitHub Actions | [docker-compose.yml](docker-compose.yml), [frontend/deploy/nginx.conf](frontend/deploy/nginx.conf), [deploy/](deploy/), [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 
-## Les cinq outils pilotes
+## Les outils
 
 | Outil | EN | FR | Points clés |
 |---|---|---|---|
@@ -20,6 +20,7 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 | Formateur JSON | `/en/json-formatter` | `/fr/formateur-json` | Parseur natif, ligne et colonne de l'erreur, alerte sur les entiers > 2^53, tri des clés, `.json` |
 | Générateur de QR code | `/en/qr-code-generator` | `/fr/generateur-qr-code` | URL, texte, Wi-Fi (échappement), vCard 3.0, couleurs avec alerte de contraste, PNG et SVG |
 | Compresseur d'images | `/en/image-compressor` | `/fr/compresseur-image` | Canvas, JPG/PNG/WebP, 20 Mo max, redimensionnement, comparaison avant/après, suppression EXIF |
+| Validateur de skill Claude | `/en/claude-skill-validator` | `/fr/validateur-skill-claude` | .zip ou SKILL.md, règles officielles d'Anthropic (port de `apps/skills/validation.py`, à garder synchronisé), .zip corrigé reconstruit dans le navigateur |
 
 S'y ajoutent 5 guides par langue (un par outil), une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **34 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
 
@@ -35,7 +36,7 @@ python -m venv .venv
 pip install -r requirements.txt
 export DJANGO_DEBUG=true          # PowerShell : $env:DJANGO_DEBUG="true"
 python manage.py migrate
-python manage.py seed_toolvance   # site toolvance + 5 outils
+python manage.py seed_toolvance   # site toolvance + ses outils
 python manage.py createsuperuser  # compte pour l'admin
 python manage.py runserver 8000
 

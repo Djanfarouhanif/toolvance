@@ -1,4 +1,4 @@
-"""Create (or update) the toolvance.tech site and its five pilot tools.
+"""Create (or update) the toolvance.tech site and its tools.
 
 Idempotent: safe to run on every deployment.
 """
@@ -58,6 +58,15 @@ PILOT_TOOLS = [
                "description": "Compressez des images JPG, PNG et WebP dans votre navigateur."},
     },
     {
+        "slug": "skill-validator",
+        "name": "Claude Skill Validator",
+        "description": "Check a Claude skill (.zip or SKILL.md) against the official rules, in your browser.",
+        "category": Tool.Category.DEVELOPER,
+        "configuration": {"max_archive_mb": 10, "max_uncompressed_mb": 30, "max_files": 500},
+        "fr": {"name": "Validateur de skill Claude", "slug": "validateur-skill-claude",
+               "description": "Vérifiez un skill Claude (.zip ou SKILL.md) selon les règles officielles, dans votre navigateur."},
+    },
+    {
         "slug": "claude-skills",
         "name": "Claude Skills library",
         "description": "Free, validated Claude Agent Skills to download as .zip files.",
@@ -75,7 +84,7 @@ SEO = {
 
 
 class Command(BaseCommand):
-    help = "Seed the toolvance.tech site, its domains, configurations and the five pilot tools."
+    help = "Seed the toolvance.tech site, its domains, configurations and its tools."
 
     @transaction.atomic
     def handle(self, *args, **options):

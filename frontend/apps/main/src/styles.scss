@@ -1495,3 +1495,63 @@ select.input {
     margin-top: 2px;
   }
 }
+
+/* Claude Skill Validator */
+.surface dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.surface--ok dd {
+  color: var(--ok);
+}
+.surface--warn dd {
+  color: var(--warn);
+}
+.surface--fail dd {
+  color: var(--error);
+}
+.findings {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.finding {
+  border-left: 3px solid currentColor;
+  background: var(--band);
+  padding: 10px 14px;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+  p {
+    margin: 0;
+  }
+}
+.finding--error {
+  color: var(--error);
+}
+.finding--warning {
+  color: var(--warn);
+}
+.finding--info {
+  color: var(--muted);
+}
+.finding__text {
+  font-weight: 600;
+}
+.finding__fix {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  margin-top: 4px !important;
+}
+.finding code,
+.file-list code {
+  font-size: 0.88em;
+}
+.repack {
+  margin: 24px 0;
+  padding: 24px;
+  p {
+    margin: 0 0 12px;
+  }
+}

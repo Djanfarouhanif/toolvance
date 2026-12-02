@@ -12,13 +12,14 @@ export interface ToolMeta {
   related: ToolId[];
 }
 
-/** The five pilot tools, in display order. */
+/** The tools, in display order. */
 export const TOOLS: ToolMeta[] = [
   { id: 'word-counter', category: 'text', icon: 'text', sensitive: false, related: ['json-formatter', 'password-generator'] },
   { id: 'password-generator', category: 'generators', icon: 'lock', sensitive: true, related: ['qr-code-generator', 'word-counter'] },
-  { id: 'json-formatter', category: 'developer', icon: 'braces', sensitive: false, related: ['word-counter', 'qr-code-generator'] },
+  { id: 'json-formatter', category: 'developer', icon: 'braces', sensitive: false, related: ['skill-validator', 'word-counter'] },
   { id: 'qr-code-generator', category: 'generators', icon: 'qr', sensitive: false, related: ['image-compressor', 'password-generator'] },
   { id: 'image-compressor', category: 'images', icon: 'image', sensitive: false, related: ['qr-code-generator', 'json-formatter'] },
+  { id: 'skill-validator', category: 'developer', icon: 'file-check', sensitive: false, related: ['json-formatter', 'word-counter'] },
 ];
 
 export const TOOL_IDS = TOOLS.map((t) => t.id);

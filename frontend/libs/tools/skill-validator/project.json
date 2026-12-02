@@ -1,0 +1,12 @@
+{
+  "name": "tool-skill-validator",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/tools/skill-validator/src",
+  "prefix": "tv",
+  "projectType": "library",
+  "tags": [
+    "type:tool"
+  ],
+  "// targets": "to see all targets run: nx show project tool-skill-validator --web",
+  "targets": {}
+}

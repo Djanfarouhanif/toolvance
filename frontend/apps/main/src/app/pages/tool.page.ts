@@ -11,6 +11,7 @@ import { ImageCompressorComponent } from '@toolvance/tools/image-compressor';
 import { JsonFormatterComponent } from '@toolvance/tools/json-formatter';
 import { PasswordGeneratorComponent } from '@toolvance/tools/password-generator';
 import { QrCodeGeneratorComponent } from '@toolvance/tools/qr-code-generator';
+import { SkillValidatorComponent } from '@toolvance/tools/skill-validator';
 import { WordCounterComponent } from '@toolvance/tools/word-counter';
 
 @Component({
@@ -27,6 +28,7 @@ import { WordCounterComponent } from '@toolvance/tools/word-counter';
     JsonFormatterComponent,
     QrCodeGeneratorComponent,
     ImageCompressorComponent,
+    SkillValidatorComponent,
   ],
   template: `
     <section class="page-hero page-hero--tool">
@@ -47,6 +49,7 @@ import { WordCounterComponent } from '@toolvance/tools/word-counter';
           @case ('json-formatter') { <tv-json-formatter [lang]="lang()" /> }
           @case ('qr-code-generator') { <tv-qr-code-generator [lang]="lang()" /> }
           @case ('image-compressor') { <tv-image-compressor [lang]="lang()" /> }
+          @case ('skill-validator') { <tv-skill-validator [lang]="lang()" /> }
         }
       } @placeholder {
         <div class="tool tool--placeholder"><p class="hint">{{ t().tool.loading }}</p></div>

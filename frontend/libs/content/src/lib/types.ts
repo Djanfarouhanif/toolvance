@@ -9,7 +9,8 @@ export type ToolId =
   | 'password-generator'
   | 'json-formatter'
   | 'qr-code-generator'
-  | 'image-compressor';
+  | 'image-compressor'
+  | 'skill-validator';
 
 export interface Faq {
   q: string;

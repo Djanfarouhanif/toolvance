@@ -18,6 +18,7 @@ const ICONS: Record<string, string[]> = {
   menu: ['M8 14h32', 'M8 24h32', 'M8 34h32'],
   close: ['M12 12l24 24', 'M36 12L12 36'],
   refresh: ['M38 18A15 15 0 1 0 39 28', 'M38 8v10H28'],
+  'file-check': ['M12 6h18l8 8v28H12z', 'M30 6v8h8', 'M18 28l5 5 9-10'],
   upload: ['M24 34V12', 'M16 20l8-8 8 8', 'M10 38h28'],
 };
 

@@ -67,6 +67,7 @@ import { FaqListComponent, IconComponent, formatBytes, formatNumber } from '@too
         <h2>{{ t().tool.faq }}</h2>
         <tv-faq-list [items]="t().skills.faq" />
         <p><a class="link-arrow" [routerLink]="blogUrl()">{{ t().skills.readArticle }} →</a></p>
+        <p><a class="link-arrow" [routerLink]="validatorUrl()">{{ t().skills.validate }} →</a></p>
       </div>
     </section>
   `,
@@ -83,6 +84,7 @@ export class SkillsPage {
   protected readonly query = signal('');
   protected readonly category = signal('');
   protected readonly blogUrl = computed(() => pageUrl('blog', this.lang()));
+  protected readonly validatorUrl = computed(() => pageUrl('skill-validator', this.lang()));
   protected readonly categories = computed(() => [...new Set(this.skills().map((s) => s.category))].sort());
   protected readonly filtered = computed(() => {
     const q = this.query().trim().toLowerCase();

@@ -7,6 +7,7 @@ import { imageCompressorContent } from './tools/image-compressor.content';
 import { jsonFormatterContent } from './tools/json-formatter.content';
 import { passwordGeneratorContent } from './tools/password-generator.content';
 import { qrCodeGeneratorContent } from './tools/qr-code-generator.content';
+import { skillValidatorContent } from './tools/skill-validator.content';
 import { wordCounterContent } from './tools/word-counter.content';
 import { GuideContent, Lang, ToolContent, ToolId } from './types';
 
@@ -19,6 +20,7 @@ export const TOOL_CONTENT: Record<ToolId, Record<Lang, ToolContent>> = {
   'json-formatter': jsonFormatterContent,
   'qr-code-generator': qrCodeGeneratorContent,
   'image-compressor': imageCompressorContent,
+  'skill-validator': skillValidatorContent,
 };
 
 /** Guides, in display order. */
