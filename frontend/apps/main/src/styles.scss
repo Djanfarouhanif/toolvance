@@ -1548,6 +1548,20 @@ select.input {
 .file-list code {
   font-size: 0.88em;
 }
+/* Long paths have no spaces: let them wrap anywhere instead of overflowing the tool frame. */
+.file-list li code {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.file-list li span {
+  flex: none;
+}
+.surface dd,
+.tool .stat dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .repack {
   margin: 24px 0;
   padding: 24px;
