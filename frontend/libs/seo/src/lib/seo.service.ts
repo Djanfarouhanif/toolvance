@@ -22,6 +22,17 @@ export interface SeoInput {
 
 const OG_LOCALE: Record<Lang, string> = { en: 'en_US', fr: 'fr_FR' };
 
+/** Site-wide social card, served from apps/main/public/og-image.png. */
+const DEFAULT_IMAGE = {
+  path: '/og-image.png',
+  width: '1200',
+  height: '630',
+  alt: {
+    en: 'Toolvance: free online tools that run in your browser',
+    fr: 'Toolvance : outils en ligne gratuits qui fonctionnent dans votre navigateur',
+  } satisfies Record<Lang, string>,
+};
+
 /** Unique title/description, canonical, hreflang alternates, Open Graph and JSON-LD per page. */
 @Injectable({ providedIn: 'root' })
 export class SeoService {
@@ -44,12 +55,17 @@ export class SeoService {
     this.setProperty('og:url', url);
     this.setProperty('og:site_name', 'Toolvance');
     this.setProperty('og:locale', OG_LOCALE[input.lang]);
+    // Pages without their own image (everything but blog posts with a cover) share the site card.
+    this.setProperty('og:image', input.image ?? this.env.origin + DEFAULT_IMAGE.path);
+    this.setName('twitter:card', 'summary_large_image');
     if (input.image) {
-      this.setProperty('og:image', input.image);
-      this.setName('twitter:card', 'summary_large_image');
+      this.meta.removeTag("property='og:image:width'");
+      this.meta.removeTag("property='og:image:height'");
+      this.meta.removeTag("property='og:image:alt'");
     } else {
-      this.meta.removeTag("property='og:image'");
-      this.setName('twitter:card', 'summary');
+      this.setProperty('og:image:width', DEFAULT_IMAGE.width);
+      this.setProperty('og:image:height', DEFAULT_IMAGE.height);
+      this.setProperty('og:image:alt', DEFAULT_IMAGE.alt[input.lang]);
     }
 
     this.document.head.querySelectorAll('link[data-tv-seo], script[data-tv-seo]').forEach((el) => el.remove());
