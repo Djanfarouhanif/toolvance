@@ -1,161 +1,141 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe, PercentPipe } from '@angular/common';
 import { AdminTool, AnalyticsSummary, ApiService, ContactMessage } from './api.service';
+import { AdminIcon } from './icon';
 
 type Tab = 'overview' | 'tools' | 'messages';
+type Ranking = 'pages' | 'tools' | 'skills' | 'countries' | 'languages';
+
+interface Row {
+  label: string;
+  sub?: string;
+  count: number;
+}
+
+const PERIODS = [
+  { days: 7, label: '7D' },
+  { days: 30, label: '30D' },
+  { days: 90, label: '90D' },
+  { days: 365, label: '1Y' },
+];
+const RANKINGS: { id: Ranking; label: string }[] = [
+  { id: 'pages', label: 'Top pages' },
+  { id: 'tools', label: 'Top tools' },
+  { id: 'skills', label: 'Skill downloads' },
+  { id: 'countries', label: 'Countries' },
+  { id: 'languages', label: 'Languages' },
+];
+const CHART = { w: 600, h: 150, top: 14, bottom: 6 };
 
 @Component({
   selector: 'tva-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, DatePipe],
-  template: `
-    @if (!api.token()) {
-      <main class="login">
-        <form class="panel" (submit)="login($event)">
-          <h1>Toolvance <span>admin</span></h1>
-          <label>Username <input name="username" autocomplete="username" [value]="username()" (input)="username.set($any($event.target).value)" /></label>
-          <label>Password <input name="password" type="password" autocomplete="current-password" [value]="password()" (input)="password.set($any($event.target).value)" /></label>
-          @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
-          <button class="btn" type="submit" [disabled]="busy()">Sign in</button>
-          <p class="muted">Staff accounts only. Create one with <code>python manage.py createsuperuser</code>.</p>
-        </form>
-      </main>
-    } @else {
-      <header class="bar">
-        <strong>Toolvance admin</strong>
-        <nav>
-          @for (t of tabs; track t) {
-            <button type="button" [class.active]="tab() === t" (click)="tab.set(t)">{{ t }}</button>
-          }
-        </nav>
-        <a href="/django-admin/" target="_blank" rel="noopener">Django admin ↗</a>
-        <button type="button" class="link" (click)="api.logout()">Sign out</button>
-      </header>
-      <main class="wrap">
-        @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
-
-        @switch (tab()) {
-          @case ('overview') {
-            <div class="row">
-              <h1>Performance</h1>
-              <select [value]="days()" (change)="days.set(+$any($event.target).value)" aria-label="Period">
-                <option value="7">Last 7 days</option>
-                <option value="30">Last 30 days</option>
-                <option value="90">Last 90 days</option>
-                <option value="365">Last 12 months</option>
-              </select>
-            </div>
-            @if (summary(); as s) {
-              <section class="kpis">
-                <div><span>Page views</span><strong>{{ s.totals.page_view | number }}</strong></div>
-                <div><span>Tool uses</span><strong>{{ s.totals.tool_used | number }}</strong></div>
-                <div><span>Downloads</span><strong>{{ s.totals.download | number }}</strong></div>
-                <div><span>Copies</span><strong>{{ s.totals.copy | number }}</strong></div>
-                <div><span>Tool errors</span><strong>{{ s.totals.tool_error | number }}</strong></div>
-              </section>
-
-              <section class="panel">
-                <h2>Events per day</h2>
-                @if (s.by_day.length) {
-                  <div class="bars" role="img" [attr.aria-label]="'Events per day since ' + s.since">
-                    @for (d of s.by_day; track d.date) {
-                      <div class="bar-col" [title]="d.date + ': ' + d.count">
-                        <span [style.height.%]="(d.count / maxDay()) * 100"></span>
-                      </div>
-                    }
-                  </div>
-                  <p class="muted">{{ s.by_day[0].date }} → {{ s.by_day[s.by_day.length - 1].date }} · max {{ maxDay() | number }}</p>
-                } @else {
-                  <p class="muted">No data for this period yet.</p>
-                }
-              </section>
-
-              <div class="grid">
-                <section class="panel">
-                  <h2>By tool</h2>
-                  <table>
-                    @for (r of s.by_tool; track r.tool) { <tr><td>{{ r.tool }}</td><td>{{ r.count | number }}</td></tr> }
-                  </table>
-                </section>
-                <section class="panel">
-                  <h2>By language</h2>
-                  <table>
-                    @for (r of s.by_language; track r.language) { <tr><td>{{ r.language }}</td><td>{{ r.count | number }}</td></tr> }
-                  </table>
-                  <h2>Top countries</h2>
-                  <table>
-                    @for (r of s.by_country; track r.country) { <tr><td>{{ r.country }}</td><td>{{ r.count | number }}</td></tr> }
-                  </table>
-                </section>
-                <section class="panel wide">
-                  <h2>Top pages</h2>
-                  <table>
-                    @for (r of s.top_pages; track r.page) { <tr><td><code>{{ r.page }}</code></td><td>{{ r.count | number }}</td></tr> }
-                  </table>
-                </section>
-              </div>
-            }
-          }
-          @case ('tools') {
-            <h1>Tools</h1>
-            <p class="muted">Disabling a tool removes it from the public API immediately (cache is invalidated).</p>
-            <table class="panel">
-              <tr><th>Tool</th><th>Category</th><th>Processing</th><th>Enabled</th></tr>
-              @for (t of tools(); track t.id) {
-                <tr>
-                  <td><strong>{{ t.name }}</strong><br /><code>{{ t.slug }}</code></td>
-                  <td>{{ t.category }}</td>
-                  <td>{{ t.processing }}</td>
-                  <td><input type="checkbox" [checked]="t.enabled" [attr.aria-label]="'Enable ' + t.name" (change)="toggle(t, $any($event.target).checked)" /></td>
-                </tr>
-              }
-            </table>
-          }
-          @case ('messages') {
-            <h1>Contact messages <small>(unhandled)</small></h1>
-            @for (m of messages(); track m.id) {
-              <article class="panel message">
-                <p class="muted">{{ m.created_at | date: 'medium' }} · {{ m.topic }} · {{ m.language }}</p>
-                <h3>{{ m.name }} — <a [href]="'mailto:' + m.email">{{ m.email }}</a></h3>
-                <p class="body">{{ m.message }}</p>
-                <button class="btn" type="button" (click)="handle(m)">Mark as handled</button>
-              </article>
-            } @empty {
-              <p class="muted">Inbox zero.</p>
-            }
-          }
-        }
-      </main>
-    }
-  `,
-  styles: `
-    :host { display: block; }
-  `,
+  imports: [DecimalPipe, DatePipe, PercentPipe, AdminIcon],
+  templateUrl: './app.html',
 })
 export class App {
   protected readonly api = inject(ApiService);
-  protected readonly tabs: Tab[] = ['overview', 'tools', 'messages'];
+  protected readonly periods = PERIODS;
+  protected readonly rankings = RANKINGS;
+  protected readonly nav: { id: Tab; icon: string; label: string }[] = [
+    { id: 'overview', icon: 'grid', label: 'Overview' },
+    { id: 'tools', icon: 'tools', label: 'Tools' },
+    { id: 'messages', icon: 'mail', label: 'Messages' },
+  ];
+  protected readonly titles: Record<Tab, string> = { overview: 'Overview', tools: 'Tools', messages: 'Messages' };
+
   protected readonly tab = signal<Tab>('overview');
   protected readonly username = signal('');
   protected readonly password = signal('');
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly days = signal(30);
+  protected readonly ranking = signal<Ranking>('pages');
   protected readonly summary = signal<AnalyticsSummary | null>(null);
   protected readonly tools = signal<AdminTool[]>([]);
   protected readonly messages = signal<ContactMessage[]>([]);
-  protected readonly maxDay = computed(() => Math.max(1, ...(this.summary()?.by_day.map((d) => d.count) ?? [1])));
+  protected readonly hover = signal<number | null>(null);
+  private readonly reload = signal(0);
+
+  /** One point per calendar day of the period, days without events count as zero. */
+  protected readonly series = computed(() => {
+    const s = this.summary();
+    if (!s) return [];
+    const counts = new Map(s.by_day.map((d) => [d.date, d.count]));
+    const out: { date: string; count: number }[] = [];
+    const day = new Date(`${s.since}T00:00:00Z`);
+    for (let i = 0; i < s.days; i++) {
+      const key = day.toISOString().slice(0, 10);
+      out.push({ date: key, count: counts.get(key) ?? 0 });
+      day.setUTCDate(day.getUTCDate() + 1);
+    }
+    return out;
+  });
+
+  protected readonly chart = computed(() => {
+    const pts = this.series();
+    if (pts.length < 2) return null;
+    const max = Math.max(1, ...pts.map((p) => p.count));
+    const span = CHART.h - CHART.top - CHART.bottom;
+    const xy = pts.map((p, i) => ({
+      x: (i / (pts.length - 1)) * CHART.w,
+      y: CHART.top + span - (p.count / max) * span,
+    }));
+    const line = xy.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    return { line, area: `${line} L${CHART.w} ${CHART.h} L0 ${CHART.h} Z`, xy, max, w: CHART.w, h: CHART.h };
+  });
+
+  protected readonly tip = computed(() => {
+    const i = this.hover();
+    const c = this.chart();
+    const pts = this.series();
+    if (i === null || !c || !pts[i]) return null;
+    return { ...pts[i], left: (c.xy[i].x / c.w) * 100, top: (c.xy[i].y / c.h) * 100 };
+  });
+
+  protected readonly rows = computed<Row[]>(() => {
+    const s = this.summary();
+    if (!s) return [];
+    switch (this.ranking()) {
+      case 'pages':
+        return s.top_pages.map((r) => ({ label: r.page, count: r.count }));
+      case 'tools':
+        return s.by_tool.map((r) => ({ label: r.tool, count: r.count }));
+      case 'skills':
+        return s.skills.top.map((r) => ({ label: r.name, sub: r.slug, count: r.downloads }));
+      case 'countries':
+        return s.by_country.map((r) => ({ label: r.country, count: r.count }));
+      case 'languages':
+        return s.by_language.map((r) => ({ label: r.language || '—', count: r.count }));
+    }
+  });
+  protected readonly rowsTotal = computed(() => this.rows().reduce((n, r) => n + r.count, 0) || 1);
+  protected readonly rowsMax = computed(() => Math.max(1, ...this.rows().map((r) => r.count)));
+  protected readonly unhandled = computed(() => this.summary()?.unhandled_messages ?? this.messages().length);
 
   constructor() {
     effect(() => {
       if (!this.api.token()) return;
       const tab = this.tab();
+      this.reload();
       this.error.set('');
       if (tab === 'overview') this.api.analytics(this.days()).subscribe({ next: (s) => this.summary.set(s), error: (e) => this.fail(e) });
       if (tab === 'tools') this.api.tools().subscribe({ next: (p) => this.tools.set(p.results), error: (e) => this.fail(e) });
       if (tab === 'messages') this.api.messages(false).subscribe({ next: (p) => this.messages.set(p.results), error: (e) => this.fail(e) });
     });
+  }
+
+  protected refresh(): void {
+    this.reload.update((n) => n + 1);
+  }
+
+  protected onChartMove(event: PointerEvent): void {
+    const pts = this.series();
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    if (!pts.length || !box.width) return;
+    const ratio = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+    this.hover.set(Math.round(ratio * (pts.length - 1)));
   }
 
   protected login(event: Event): void {
@@ -183,7 +163,10 @@ export class App {
 
   protected handle(message: ContactMessage): void {
     this.api.markHandled(message.id).subscribe({
-      next: () => this.messages.update((list) => list.filter((m) => m.id !== message.id)),
+      next: () => {
+        this.messages.update((list) => list.filter((m) => m.id !== message.id));
+        this.summary.update((s) => (s ? { ...s, unhandled_messages: Math.max(0, s.unhandled_messages - 1) } : s));
+      },
       error: (e) => this.fail(e),
     });
   }

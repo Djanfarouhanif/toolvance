@@ -230,6 +230,8 @@ class AdminApiTests(BaseAPITest):
         summary = self.client.get("/api/v1/admin/analytics/?site=toolvance&days=7").json()
         self.assertEqual(summary["totals"]["page_view"], 1)
         self.assertEqual(summary["top_pages"][0]["page"], "/en/")
+        self.assertEqual(summary["skills"], {"published": 0, "downloads": 0, "top": []})
+        self.assertEqual(summary["unhandled_messages"], 0)
 
         self.assertEqual(self.client.post("/api/v1/admin/auth/logout/").status_code, 204)
         self.assertIn(self.client.get("/api/v1/admin/sites/").status_code, (401, 403))

@@ -6,6 +6,7 @@ import { Observable, tap } from 'rxjs';
 // admin.toolvance.tech -> https://api.toolvance.tech/api/v1/admin ; localhost -> /api/v1/admin (dev proxy)
 const API = `${resolveApiBase(globalThis.location?.hostname)}/admin`;
 const TOKEN_KEY = 'tv-admin-token';
+const USER_KEY = 'tv-admin-user';
 
 export interface Count {
   count: number;
@@ -19,6 +20,9 @@ export interface AnalyticsSummary {
   by_language: ({ language: string } & Count)[];
   by_country: ({ country: string } & Count)[];
   top_pages: ({ page: string } & Count)[];
+  /** All-time counters: skill downloads have no per-day history. */
+  skills: { published: number; downloads: number; top: { slug: string; name: string; downloads: number }[] };
+  unhandled_messages: number;
 }
 export interface AdminSite {
   id: number;
@@ -59,11 +63,14 @@ interface Page<T> {
 export class ApiService {
   private readonly http = inject(HttpClient);
   readonly token = signal<string | null>(sessionStorage.getItem(TOKEN_KEY));
+  readonly user = signal<string>(sessionStorage.getItem(USER_KEY) ?? '');
 
   login(username: string, password: string): Observable<{ token: string }> {
     return this.http.post<{ token: string }>(`${API}/auth/token/`, { username, password }).pipe(
       tap(({ token }) => {
         sessionStorage.setItem(TOKEN_KEY, token);
+        sessionStorage.setItem(USER_KEY, username);
+        this.user.set(username);
         this.token.set(token);
       }),
     );
@@ -76,6 +83,7 @@ export class ApiService {
 
   clear(): void {
     sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(USER_KEY);
     this.token.set(null);
   }
 

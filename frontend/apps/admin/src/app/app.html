@@ -1,0 +1,188 @@
+@if (!api.token()) {
+  <main class="login">
+    <form class="login-card" (submit)="login($event)">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 8h30M11 8l9 24 9-24" /></svg></span>
+      <h1>Toolvance admin</h1>
+      <p class="muted">Sign in with a staff account.</p>
+      <label>Username <input name="username" autocomplete="username" [value]="username()" (input)="username.set($any($event.target).value)" /></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" [value]="password()" (input)="password.set($any($event.target).value)" /></label>
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      <button class="btn" type="submit" [disabled]="busy()">Sign in</button>
+    </form>
+  </main>
+} @else {
+  <div class="shell">
+    <aside class="side" aria-label="Main">
+      <span class="logo" title="Toolvance"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h30M11 8l9 24 9-24" /></svg></span>
+      <nav>
+        @for (n of nav; track n.id) {
+          <button type="button" [class.active]="tab() === n.id" [attr.aria-current]="tab() === n.id ? 'page' : null"
+                  [attr.aria-label]="n.label" [title]="n.label" (click)="tab.set(n.id)">
+            <tva-icon [name]="n.icon" />
+            @if (n.id === 'messages' && unhandled()) { <span class="dot" aria-hidden="true"></span> }
+          </button>
+        }
+        <a href="/django-admin/" target="_blank" rel="noopener" title="Django admin" aria-label="Django admin (new tab)"><tva-icon name="external" /></a>
+      </nav>
+      <button type="button" class="out" title="Sign out" aria-label="Sign out" (click)="api.logout()"><tva-icon name="logout" /></button>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <h1>{{ titles[tab()] }}</h1>
+        <div class="top-actions">
+          <button type="button" class="round" title="Refresh" aria-label="Refresh" (click)="refresh()"><tva-icon name="refresh" [size]="18" /></button>
+          <button type="button" class="round" title="Messages" aria-label="Messages" (click)="tab.set('messages')">
+            <tva-icon name="mail" [size]="18" />
+            @if (unhandled()) { <span class="dot" aria-hidden="true"></span> }
+          </button>
+          <span class="chip"><span class="avatar" aria-hidden="true">{{ (api.user() || 'A')[0].toUpperCase() }}</span>{{ api.user() || 'Admin' }}</span>
+        </div>
+      </header>
+
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+      @switch (tab()) {
+        @case ('overview') {
+          @if (summary(); as s) {
+            <div class="row-1">
+              <section>
+                <h2>Traffic</h2>
+                <div class="traffic">
+                  <strong class="big">{{ s.totals.page_view | number }}</strong>
+                  <span class="label">Page views · last {{ s.days }} days</span>
+                  <div class="chart" (pointermove)="onChartMove($event)" (pointerleave)="hover.set(null)">
+                    @if (chart(); as c) {
+                      <svg [attr.viewBox]="'0 0 ' + c.w + ' ' + c.h" preserveAspectRatio="none" role="img"
+                           [attr.aria-label]="'All events per day since ' + s.since + ', peak ' + c.max">
+                        <path class="area" [attr.d]="c.area" />
+                        <path class="line" [attr.d]="c.line" vector-effect="non-scaling-stroke" />
+                      </svg>
+                      @if (tip(); as t) {
+                        <span class="guide" [style.left.%]="t.left"></span>
+                        <span class="point" [style.left.%]="t.left" [style.top.%]="t.top"></span>
+                        <span class="tip" [style.left.%]="t.left" [style.top.%]="t.top">{{ t.count | number }} <small>{{ t.date | date: 'MMM d' : 'UTC' }}</small></span>
+                      }
+                    }
+                  </div>
+                  <div class="periods" role="group" aria-label="Period">
+                    @for (p of periods; track p.days) {
+                      <button type="button" [class.active]="days() === p.days" [attr.aria-pressed]="days() === p.days" (click)="days.set(p.days)">{{ p.label }}</button>
+                    }
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h2>Activity</h2>
+                <div class="cards">
+                  <article class="card purple">
+                    <strong>{{ s.totals.tool_used | number }}</strong>
+                    <span>Tool uses</span>
+                    <footer><span class="ic"><tva-icon name="cursor" /></span><em>{{ s.totals.tool_error | number }} errors</em></footer>
+                  </article>
+                  <article class="card green">
+                    <strong>{{ s.totals.download | number }}</strong>
+                    <span>File downloads</span>
+                    <footer><span class="ic"><tva-icon name="download" /></span><em>{{ s.totals.copy | number }} copies</em></footer>
+                  </article>
+                  <article class="card yellow">
+                    <strong>{{ s.skills.downloads | number }}</strong>
+                    <span>Skill downloads</span>
+                    <footer><span class="ic"><tva-icon name="package" /></span><em>all time · {{ s.skills.published }} skills</em></footer>
+                  </article>
+                </div>
+              </section>
+            </div>
+
+            <div class="row-2">
+              <section class="ranking">
+                <div class="ranking-head">
+                  <h2>{{ s.totals.page_view | number }} views in {{ s.days }} days</h2>
+                  <label class="pill-select">
+                    <span class="sr">Ranking</span>
+                    <select [value]="ranking()" (change)="ranking.set($any($event.target).value)">
+                      @for (r of rankings; track r.id) { <option [value]="r.id">{{ r.label }}</option> }
+                    </select>
+                    <tva-icon name="chevron" [size]="16" />
+                  </label>
+                </div>
+                <table>
+                  <thead><tr><th>Name</th><th>{{ ranking() === 'skills' ? 'Downloads' : 'Events' }}</th><th>Share</th><th class="bar-th"><span class="sr">Relative size</span></th></tr></thead>
+                  <tbody>
+                    @for (r of rows().slice(0, 8); track r.label; let i = $index) {
+                      <tr>
+                        <td>
+                          <span class="name"><span class="badge">{{ i + 1 }}</span>
+                            <span><b>{{ r.label }}</b>@if (r.sub) { <small>{{ r.sub }}</small> }</span>
+                          </span>
+                        </td>
+                        <td>{{ r.count | number }}</td>
+                        <td class="share">{{ r.count / rowsTotal() | percent: '1.0-1' }}</td>
+                        <td class="meter"><span [style.width.%]="(r.count / rowsMax()) * 100"></span></td>
+                      </tr>
+                    } @empty {
+                      <tr><td colspan="4" class="muted">No data for this period yet.</td></tr>
+                    }
+                  </tbody>
+                </table>
+                @if (ranking() === 'skills') { <p class="muted note">Skill downloads are counted since launch, whatever the period.</p> }
+              </section>
+
+              <aside class="inbox">
+                <h2>
+                  @if (s.unhandled_messages) { You have <span class="ring">{{ s.unhandled_messages }}</span> unread message{{ s.unhandled_messages > 1 ? 's' : '' }} }
+                  @else { Inbox <span class="ring">zero</span> }
+                </h2>
+                <p>Questions, bug reports and tool ideas sent through the contact form.</p>
+                <button type="button" class="pill" (click)="tab.set('messages')">Open inbox</button>
+                <span class="deco" aria-hidden="true"></span>
+              </aside>
+            </div>
+          } @else if (!error()) {
+            <p class="muted">Loading…</p>
+          }
+        }
+
+        @case ('tools') {
+          <section class="ranking">
+            <p class="muted">Disabling a tool removes it from the public API immediately (cache is invalidated).</p>
+            <table>
+              <thead><tr><th>Tool</th><th>Category</th><th>Processing</th><th>Enabled</th></tr></thead>
+              <tbody>
+                @for (t of tools(); track t.id) {
+                  <tr>
+                    <td><span class="name"><span class="badge">{{ t.name[0] }}</span><span><b>{{ t.name }}</b><small>{{ t.slug }}</small></span></span></td>
+                    <td>{{ t.category }}</td>
+                    <td>{{ t.processing }}</td>
+                    <td>
+                      <label class="switch">
+                        <input type="checkbox" [checked]="t.enabled" [attr.aria-label]="'Enable ' + t.name" (change)="toggle(t, $any($event.target).checked)" />
+                        <span></span>
+                      </label>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+        }
+
+        @case ('messages') {
+          <div class="messages">
+            @for (m of messages(); track m.id) {
+              <article class="message">
+                <p class="muted">{{ m.created_at | date: 'medium' }} · {{ m.topic }} · {{ m.language }}</p>
+                <h3>{{ m.name }} — <a [href]="'mailto:' + m.email">{{ m.email }}</a></h3>
+                <p class="body">{{ m.message }}</p>
+                <button class="pill dark" type="button" (click)="handle(m)">Mark as handled</button>
+              </article>
+            } @empty {
+              <p class="muted">Inbox zero.</p>
+            }
+          </div>
+        }
+      }
+    </main>
+  </div>
+}

@@ -1,3 +1,4 @@
+from django.db.models import Sum
 from django.shortcuts import get_object_or_404
 from rest_framework import mixins, serializers, viewsets
 from rest_framework.authtoken.models import Token
@@ -11,6 +12,7 @@ from apps.contact.models import ContactMessage
 from apps.core.throttles import LoginThrottle
 from apps.sites.models import Site, Tool
 from apps.sites.serializers import AdminSiteSerializer, AdminToolSerializer
+from apps.skills.models import Skill
 
 
 class AdminTokenView(ObtainAuthToken):
@@ -49,7 +51,19 @@ class AdminAnalyticsView(APIView):
             days = 30
         site_slug = request.query_params.get("site")
         site = get_object_or_404(Site, slug=site_slug) if site_slug else None
-        return Response(summarize(site=site, days=days))
+        data = summarize(site=site, days=days)
+        skills = Skill.objects.all() if site is None else Skill.objects.filter(site=site)
+        messages = ContactMessage.objects.filter(handled=False)
+        if site is not None:
+            messages = messages.filter(site=site)
+        # Skill downloads are an all-time counter on Skill (no per-day history), unlike the events above.
+        data["skills"] = {
+            "published": skills.filter(status=Skill.Status.PUBLISHED).count(),
+            "downloads": skills.aggregate(n=Sum("downloads"))["n"] or 0,
+            "top": list(skills.filter(downloads__gt=0).order_by("-downloads", "slug").values("slug", "name", "downloads")[:5]),
+        }
+        data["unhandled_messages"] = messages.count()
+        return Response(data)
 
 
 class AdminSiteViewSet(
