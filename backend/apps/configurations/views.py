@@ -33,6 +33,7 @@ def build_ads_payload(site: Site, overrides: dict) -> dict:
         "enabled": enabled,
         "publisher_id": settings_obj.publisher_id if enabled else "",
         "require_consent": settings_obj.require_consent if settings_obj else True,
+        "consent_mode": settings_obj.consent_mode if settings_obj else AdSettings.ConsentMode.BUILTIN,
         "placements": placements,
         "excluded_paths": [p for p in overrides.get("excluded_paths", []) if isinstance(p, str)][:50],
     }

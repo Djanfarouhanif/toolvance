@@ -16,8 +16,22 @@ class AdSettings(models.Model):
         help_text="Only enable once the site's domain has been approved in AdSense.",
     )
     publisher_id = models.CharField(max_length=32, blank=True, validators=[publisher_id_validator])
+    class ConsentMode(models.TextChoices):
+        BUILTIN = "builtin", "Toolvance banner (all visitors)"
+        GOOGLE = "google", "Google Privacy & messaging (certified CMP)"
+
     require_consent = models.BooleanField(
-        default=True, help_text="Load the AdSense script only after the visitor's consent."
+        default=True, help_text="Toolvance banner only: load the AdSense script only after the visitor's consent."
+    )
+    consent_mode = models.CharField(
+        max_length=10,
+        choices=ConsentMode.choices,
+        default=ConsentMode.BUILTIN,
+        help_text=(
+            "Google: hides the Toolvance banner and lets the AdSense script show Google's consent message "
+            "(EEA, UK, Switzerland). Switch only after publishing a European regulations message in "
+            "AdSense > Privacy & messaging."
+        ),
     )
     updated_at = models.DateTimeField(auto_now=True)
 

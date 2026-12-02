@@ -19,6 +19,8 @@ export interface SiteConfig {
     enabled: boolean;
     publisher_id: string;
     require_consent: boolean;
+    /** 'google': Google's certified CMP (delivered by the AdSense script) replaces the Toolvance banner. */
+    consent_mode?: 'builtin' | 'google';
     placements: AdPlacementConfig[];
     excluded_paths: string[];
   };

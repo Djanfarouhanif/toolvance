@@ -11,7 +11,7 @@ declare global {
 /**
  * Central AdSense control. Ads render only when ALL of these hold:
  *  - the backend says ads are enabled (publisher id set AND domain approved by AdSense),
- *  - the visitor consented (when consent is required),
+ *  - the visitor consented through the Toolvance banner (when required), or Google's CMP handles consent,
  *  - the current page is not excluded and no sensitive operation is running.
  * The script is never loaded otherwise.
  */
@@ -30,7 +30,10 @@ export class AdsenseService {
   readonly active = computed(() => {
     const ads = this.ads();
     if (!this.isBrowser || !ads?.enabled || !ads.publisher_id) return false;
-    if (ads.require_consent && !this.consent.state()?.ads) return false;
+    // With Google's CMP, the AdSense script itself asks for consent where the law requires it
+    // and serves ads according to the answer (TCF), so it must load before any choice.
+    const googleCmp = this.consent.mode() === 'google';
+    if (!googleCmp && ads.require_consent && !this.consent.state()?.ads) return false;
     if (this.suppressors().size > 0) return false;
     const path = this.document.location.pathname;
     return !ads.excluded_paths.some((p) => path.startsWith(p));

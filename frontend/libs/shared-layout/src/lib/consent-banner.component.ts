@@ -4,7 +4,10 @@ import { RouterLink } from '@angular/router';
 import { ConsentService, LanguageService, pageUrl } from '@toolvance/core';
 import { ui } from '@toolvance/i18n';
 
-/** Consent dialog: shown in the browser until a choice is made, reopened from the footer. */
+/**
+ * Consent dialog: shown in the browser until a choice is made, reopened from the footer.
+ * Hidden when Google's CMP handles consent, and until the site configuration says which mode applies.
+ */
 @Component({
   selector: 'tv-consent-banner',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,7 +56,10 @@ export class ConsentBannerComponent {
   protected readonly ads = signal(false);
 
   protected readonly visible = computed(
-    () => this.isBrowser && (this.consent.state() === null || this.consent.settingsOpen()),
+    () =>
+      this.isBrowser &&
+      this.consent.mode() === 'builtin' &&
+      (this.consent.state() === null || this.consent.settingsOpen()),
   );
 
   protected customize(): void {

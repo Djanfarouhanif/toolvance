@@ -74,6 +74,14 @@ class ConfigurationAndAdsTests(BaseAPITest):
         self.assertEqual(data["language"], "fr")
         self.assertFalse(data["ads"]["enabled"])
         self.assertEqual(data["ads"]["publisher_id"], "")
+        self.assertEqual(data["ads"]["consent_mode"], "builtin")
+
+    def test_consent_mode_is_public_even_while_ads_are_off(self):
+        AdSettings.objects.filter(site=self.site).update(consent_mode=AdSettings.ConsentMode.GOOGLE)
+        cache.clear()
+        ads = self.client.get("/api/v1/sites/toolvance/configuration/").json()["ads"]
+        self.assertEqual(ads["consent_mode"], "google")
+        self.assertFalse(ads["enabled"])
 
     def test_ads_require_domain_approval(self):
         self.configure_ads()

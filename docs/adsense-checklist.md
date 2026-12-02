@@ -6,7 +6,7 @@ Aucune de ces étapes ne garantit l'approbation (voir [badusecase.md](../badusec
 
 - [x] **Identité de l'éditeur** : Hanif Djanfarou (Togo), dans `frontend/libs/core/src/lib/env.ts`. Vérifier que `contact@toolvance.tech` reçoit bien les e-mails.
 - [ ] **Relecture humaine des textes** (exigence du PRD) : les contenus EN/FR des 5 outils, 5 guides et pages institutionnelles ont été rédigés avec assistance. Les relire, vérifier les faits et les adapter à votre voix. Les pages Confidentialité et Conditions doivent être validées par une personne compétente en droit.
-- [ ] **CMP certifiée Google** : pour diffuser des annonces aux visiteurs de l'EEE, du Royaume-Uni et de la Suisse, Google exige une plateforme de gestion du consentement certifiée (par exemple « Confidentialité et messages » dans AdSense). Remplacer `ConsentService` (`frontend/libs/core/src/lib/consent.service.ts`), puisque le reste de l'application ne lit que `state()`.
+- [x] **CMP certifiée Google** : intégrée. Dans AdSense, *Confidentialité et messages* → *Réglementations européennes* : créer et publier le message pour `toolvance.tech` (EN + FR). Puis, dans l'admin Django (*AdSense settings*), passer `consent_mode` à **Google Privacy & messaging** : le bandeau Toolvance disparaît et le script AdSense affiche le message de Google (EEE, Royaume-Uni, Suisse). Le lien « Paramètres des cookies » rouvre alors ce message. GA4 n'est chargé qu'en mode bandeau Toolvance.
 - [x] **Image de partage** : créer un `og-image.png` de 1200×630 dans `frontend/apps/main/public/`, puis réactiver `og:image` dans `SeoService`.
 - [ ] Site en ligne en HTTPS, pages accessibles sans connexion, `robots.txt` sans blocage (déjà le cas).
 
@@ -21,7 +21,7 @@ Aucune de ces étapes ne garantit l'approbation (voir [badusecase.md](../badusec
 ## Après approbation
 
 1. *Domains* : `adsense_status = approved`.
-2. *AdSense settings* : cocher `enabled`.
+2. *AdSense settings* : cocher `enabled` et vérifier que `consent_mode` vaut **Google Privacy & messaging**.
 3. *Ad placements* : créer les blocs d'annonces dans AdSense, puis déclarer :
    - `below-tool-content` : sur les pages d'outils, après le contenu éditorial et avant la FAQ, loin des boutons ;
    - `guide-inline` : au milieu des guides.

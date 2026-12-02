@@ -19,7 +19,8 @@ declare global {
  * Two layers:
  *  1. First-party, cookieless, anonymous counters sent to Django (page, event, language).
  *     Never includes tool input, file names or query strings.
- *  2. Google Analytics 4, loaded only after explicit consent, with Consent Mode v2.
+ *  2. Google Analytics 4, loaded only after explicit consent through the Toolvance banner, with
+ *     Consent Mode v2. When Google's CMP handles consent the banner is hidden, so GA4 stays off.
  */
 @Injectable({ providedIn: 'root' })
 export class AnalyticsService {

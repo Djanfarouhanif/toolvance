@@ -193,7 +193,7 @@ export const privacyPage: Record<Lang, PageContent> = {
     metaDescription:
       "How Toolvance handles your data: tool inputs stay in your browser, anonymous usage statistics, contact messages, optional Google cookies and your GDPR rights.",
     intro: [
-      "Last updated: 2026-11-30.",
+      "Last updated: 2026-12-02.",
       "This policy explains what data is processed when you use Toolvance (toolvance.tech), why, for how long, and what your rights are. The short version: what you type, paste or drop into our tools stays in your browser. We only collect what we need to run the site, answer your messages and understand which tools are useful.",
       "The site is published by {{PUBLISHER_NAME}}, based in {{PUBLISHER_COUNTRY}}, who is the data controller for the processing described below. You can reach the publisher at {{CONTACT_EMAIL}}.",
     ],
@@ -232,13 +232,20 @@ export const privacyPage: Record<Lang, PageContent> = {
         ],
       },
       {
-        heading: "4. Google Analytics and Google AdSense (only with your consent)",
+        heading: "4. Google Analytics and Google AdSense",
         paragraphs: [
-          "Toolvance is free and is funded by advertising. When you first visit the site, a consent banner lets you accept or refuse optional third-party services. Only if you give your consent may the following services set cookies and process data, as independent third parties:",
+          "Toolvance is free and is funded by advertising. The following optional services, provided by Google as an independent third party, may set cookies and process data:",
         ],
         list: [
           "Google Analytics 4, an audience measurement service that helps us understand how the site is used in more detail.",
           "Google AdSense, the advertising service that displays the ads on the site. Depending on the choices you make, ads may be personalized based on your interests, or non-personalized.",
+        ],
+      },
+      {
+        heading: "How we ask for your consent",
+        paragraphs: [
+          "If you are in the European Economic Area, the United Kingdom or Switzerland, these services do not use cookies for analytics or personalized advertising until you have given your consent. Your choice is collected either by the Toolvance consent banner or by Google's consent message, a consent management platform certified under the IAB Transparency & Consent Framework, which also lists Google's advertising partners. Google Analytics 4 is only used with the Toolvance banner.",
+          "In other regions, the Toolvance banner may still ask for your choice. Where Google's consent message is used instead, ads may be shown without a prior request, in line with the law that applies to you.",
         ],
       },
       {
@@ -293,7 +300,7 @@ export const privacyPage: Record<Lang, PageContent> = {
     metaDescription:
       "Comment Toolvance traite vos données : saisies traitées dans votre navigateur, statistiques anonymes, formulaire de contact, cookies Google et droits RGPD.",
     intro: [
-      "Dernière mise à jour : 2026-11-30.",
+      "Dernière mise à jour : 2026-12-02.",
       "Cette politique explique quelles données sont traitées lorsque vous utilisez Toolvance (toolvance.tech), pourquoi, pendant combien de temps et quels sont vos droits. En résumé : ce que vous saisissez, collez ou déposez dans nos outils reste dans votre navigateur. Nous ne collectons que ce qui est nécessaire pour faire fonctionner le site, répondre à vos messages et savoir quels outils sont utiles.",
       "Le site est édité par {{PUBLISHER_NAME}} ({{PUBLISHER_COUNTRY}}), responsable des traitements décrits ci-dessous. Vous pouvez joindre l'éditeur à l'adresse {{CONTACT_EMAIL}}.",
     ],
@@ -332,13 +339,20 @@ export const privacyPage: Record<Lang, PageContent> = {
         ],
       },
       {
-        heading: "4. Google Analytics et Google AdSense (uniquement avec votre consentement)",
+        heading: "4. Google Analytics et Google AdSense",
         paragraphs: [
-          "Toolvance est gratuit et financé par la publicité. Lors de votre première visite, un bandeau de consentement vous permet d'accepter ou de refuser les services tiers facultatifs. C'est seulement si vous donnez votre consentement que les services suivants peuvent déposer des cookies et traiter des données, en tant que tiers indépendants :",
+          "Toolvance est gratuit et financé par la publicité. Les services facultatifs suivants, fournis par Google en tant que tiers indépendant, peuvent déposer des cookies et traiter des données :",
         ],
         list: [
           "Google Analytics 4, un service de mesure d'audience qui nous aide à comprendre plus finement l'utilisation du site.",
           "Google AdSense, le service publicitaire qui affiche les annonces du site. Selon les choix que vous faites, les annonces peuvent être personnalisées en fonction de vos centres d'intérêt, ou non personnalisées.",
+        ],
+      },
+      {
+        heading: "Comment nous recueillons votre consentement",
+        paragraphs: [
+          "Si vous vous trouvez dans l'Espace économique européen, au Royaume-Uni ou en Suisse, ces services n'utilisent pas de cookies de mesure d'audience ni de publicité personnalisée tant que vous n'avez pas donné votre consentement. Votre choix est recueilli soit par le bandeau de consentement de Toolvance, soit par le message de consentement de Google, une plateforme de gestion du consentement certifiée selon le Transparency & Consent Framework de l'IAB, qui présente aussi les partenaires publicitaires de Google. Google Analytics 4 n'est utilisé qu'avec le bandeau de Toolvance.",
+          "Dans les autres régions, le bandeau de Toolvance peut aussi vous demander votre choix. Lorsque le message de Google est utilisé à la place, des annonces peuvent être affichées sans demande préalable, dans le respect de la loi qui vous est applicable.",
         ],
       },
       {
@@ -598,7 +612,7 @@ export const siteFaq: Record<Lang, Faq[]> = {
     },
     {
       q: "How is my data used?",
-      a: "We record anonymous, aggregated statistics (pages viewed, tools used, language and country) without storing your IP address and without any tool content. Messages sent through the contact form are used only to reply to you. Google cookies for analytics and ads are only set if you consent. All the details are in our privacy policy.",
+      a: "We record anonymous, aggregated statistics (pages viewed, tools used, language and country) without storing your IP address and without any tool content. Messages sent through the contact form are used only to reply to you. In the European Economic Area, the United Kingdom and Switzerland, Google cookies for analytics and personalized ads are only set if you consent. All the details are in our privacy policy.",
     },
     {
       q: "How do I change my cookie choices?",
@@ -644,7 +658,7 @@ export const siteFaq: Record<Lang, Faq[]> = {
     },
     {
       q: "Comment mes données sont-elles utilisées ?",
-      a: "Nous enregistrons des statistiques anonymes et agrégées (pages vues, outils utilisés, langue et pays), sans conserver votre adresse IP ni aucun contenu saisi dans les outils. Les messages envoyés via le formulaire de contact servent uniquement à vous répondre. Les cookies Google de mesure d'audience et de publicité ne sont déposés qu'avec votre consentement. Tous les détails figurent dans notre politique de confidentialité.",
+      a: "Nous enregistrons des statistiques anonymes et agrégées (pages vues, outils utilisés, langue et pays), sans conserver votre adresse IP ni aucun contenu saisi dans les outils. Les messages envoyés via le formulaire de contact servent uniquement à vous répondre. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, les cookies Google de mesure d'audience et de publicité personnalisée ne sont déposés qu'avec votre consentement. Tous les détails figurent dans notre politique de confidentialité.",
     },
     {
       q: "Comment modifier mes choix en matière de cookies ?",

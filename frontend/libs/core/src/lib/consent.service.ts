@@ -1,5 +1,6 @@
-import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
+import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { SiteConfigService } from './site-config.service';
 
 export interface ConsentState {
   /** Google Analytics 4 audience measurement. */
@@ -8,21 +9,36 @@ export interface ConsentState {
   ads: boolean;
 }
 
+export type ConsentMode = 'builtin' | 'google';
+
+declare global {
+  interface Window {
+    googlefc?: { callbackQueue?: unknown[]; showRevocationMessage?: () => void };
+  }
+}
+
 const STORAGE_KEY = 'tv-consent-v1';
 
 /**
- * Minimal consent manager. Nothing from Google is loaded before a choice is made.
- *
- * Note: to serve personalized AdSense ads to EEA/UK/CH visitors, Google requires a
- * Google-certified CMP (e.g. Google "Privacy & messaging"). Swap this service for it
- * before enabling ads in those regions — the rest of the app only reads `state()`.
+ * Consent, in one of two modes chosen in the backend (AdSettings.consent_mode):
+ *  - 'builtin': the Toolvance banner asks every visitor; nothing from Google loads before a choice.
+ *  - 'google': Google's certified CMP ("Privacy & messaging"), delivered by the AdSense script,
+ *    asks visitors in the EEA, UK and Switzerland. The Toolvance banner stays hidden.
+ * The mode is unknown until the site configuration arrives, so nothing is shown before that.
  */
 @Injectable({ providedIn: 'root' })
 export class ConsentService {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  /** null = the visitor has not chosen yet. */
+  private readonly siteConfig = inject(SiteConfigService);
+  /** null = the visitor has not chosen yet (Toolvance banner). */
   readonly state = signal<ConsentState | null>(null);
   readonly settingsOpen = signal(false);
+  /** null until the site configuration is loaded. */
+  readonly mode = computed<ConsentMode | null>(() => {
+    const config = this.siteConfig.config();
+    if (!config) return null;
+    return config.ads?.consent_mode === 'google' ? 'google' : 'builtin';
+  });
 
   constructor() {
     if (!this.isBrowser) return;
@@ -48,7 +64,17 @@ export class ConsentService {
     }
   }
 
+  /** Footer "Cookie settings" link. */
   openSettings(): void {
-    this.settingsOpen.set(true);
+    if (this.mode() !== 'google') {
+      this.settingsOpen.set(true);
+      return;
+    }
+    if (!this.isBrowser) return;
+    // Google's documented way to reopen its consent message. It only appears where Google
+    // asks for consent (EEA, UK, Switzerland) and once the AdSense script has loaded.
+    window.googlefc = window.googlefc || {};
+    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+    window.googlefc.callbackQueue.push(() => window.googlefc?.showRevocationMessage?.());
   }
 }
