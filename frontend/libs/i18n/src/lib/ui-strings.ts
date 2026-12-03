@@ -18,6 +18,7 @@ export const UI = {
       'skill-validator': 'Claude Skill Validator',
       'qr-code-generator': 'QR Code Generator',
       'image-compressor': 'Image Compressor',
+      'invoice-generator': 'Invoice Generator',
     },
     toolSummaries: {
       'word-counter': 'Words, characters, sentences, reading and speaking time — live as you type.',
@@ -26,6 +27,7 @@ export const UI = {
       'skill-validator': 'Check a Claude skill (.zip or SKILL.md) against the official rules before you upload it.',
       'qr-code-generator': 'QR codes for links, text, Wi-Fi and contact cards. PNG and SVG.',
       'image-compressor': 'Shrink JPG, PNG and WebP images without uploading them.',
+      'invoice-generator': 'Invoices, quotes and receipts as clean PDFs, with tax and totals calculated for you.',
     },
     categories: { text: 'Text', generators: 'Generators', developer: 'Developers', images: 'Images' },
     home: {
@@ -238,6 +240,7 @@ export const UI = {
       'skill-validator': 'Validateur de skill Claude',
       'qr-code-generator': 'Générateur de QR code',
       'image-compressor': "Compresseur d'images",
+      'invoice-generator': 'Générateur de factures',
     },
     toolSummaries: {
       'word-counter': 'Mots, caractères, phrases, temps de lecture et de parole, en direct.',
@@ -246,6 +249,7 @@ export const UI = {
       'skill-validator': 'Vérifiez un skill Claude (.zip ou SKILL.md) selon les règles officielles avant de l’importer.',
       'qr-code-generator': 'QR codes pour liens, texte, Wi-Fi et fiches contact. PNG et SVG.',
       'image-compressor': 'Allégez vos images JPG, PNG et WebP sans les envoyer sur Internet.',
+      'invoice-generator': 'Factures, devis et reçus en PDF, avec TVA et totaux calculés automatiquement.',
     },
     categories: { text: 'Texte', generators: 'Générateurs', developer: 'Développeurs', images: 'Images' },
     home: {

@@ -10,7 +10,8 @@ export type ToolId =
   | 'json-formatter'
   | 'qr-code-generator'
   | 'image-compressor'
-  | 'skill-validator';
+  | 'skill-validator'
+  | 'invoice-generator';
 
 export interface Faq {
   q: string;

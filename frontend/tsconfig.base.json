@@ -50,6 +50,9 @@
       "@toolvance/tools/json-formatter": [
         "./libs/tools/json-formatter/src/index.ts"
       ],
+      "@toolvance/tools/invoice-generator": [
+        "./libs/tools/invoice-generator/src/index.ts"
+      ],
       "@toolvance/tools/qr-code-generator": [
         "./libs/tools/qr-code-generator/src/index.ts"
       ],

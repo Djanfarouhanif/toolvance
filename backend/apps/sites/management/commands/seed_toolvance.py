@@ -67,6 +67,15 @@ PILOT_TOOLS = [
                "description": "Vérifiez un skill Claude (.zip ou SKILL.md) selon les règles officielles, dans votre navigateur."},
     },
     {
+        "slug": "invoice-generator",
+        "name": "Invoice Generator",
+        "description": "Create invoices, quotes and receipts as PDF, with tax and totals calculated in your browser.",
+        "category": Tool.Category.GENERATORS,
+        "configuration": {"max_logo_mb": 1},
+        "fr": {"name": "Générateur de factures", "slug": "generateur-facture",
+               "description": "Créez factures, devis et reçus en PDF, avec TVA et totaux calculés dans votre navigateur."},
+    },
+    {
         "slug": "claude-skills",
         "name": "Claude Skills library",
         "description": "Free, validated Claude Agent Skills to download as .zip files.",

@@ -20,6 +20,7 @@ const ICONS: Record<string, string[]> = {
   refresh: ['M38 18A15 15 0 1 0 39 28', 'M38 8v10H28'],
   'file-check': ['M12 6h18l8 8v28H12z', 'M30 6v8h8', 'M18 28l5 5 9-10'],
   upload: ['M24 34V12', 'M16 20l8-8 8 8', 'M10 38h28'],
+  receipt: ['M12 6h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z', 'M18 15h12', 'M18 22h12', 'M18 29h7'],
 };
 
 @Component({

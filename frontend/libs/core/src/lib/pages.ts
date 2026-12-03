@@ -23,6 +23,7 @@ const SEGMENTS: Record<StaticPage | ToolId, Record<Lang, string>> = {
   'qr-code-generator': { en: 'qr-code-generator', fr: 'generateur-qr-code' },
   'image-compressor': { en: 'image-compressor', fr: 'compresseur-image' },
   'skill-validator': { en: 'claude-skill-validator', fr: 'validateur-skill-claude' },
+  'invoice-generator': { en: 'invoice-generator', fr: 'generateur-facture' },
 };
 
 /** Route path (without leading slash) of a page in a language, e.g. "fr/compteur-de-mots". */

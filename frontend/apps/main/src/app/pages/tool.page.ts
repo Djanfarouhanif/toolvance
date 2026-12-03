@@ -7,6 +7,7 @@ import { TOOLVANCE_ENV, pageUrl, toolMeta } from '@toolvance/core';
 import { ui } from '@toolvance/i18n';
 import { SeoService } from '@toolvance/seo';
 import { ContentSectionsComponent, FaqListComponent, IconComponent } from '@toolvance/shared-ui';
+import { InvoiceGeneratorComponent } from '@toolvance/tools/invoice-generator';
 import { ImageCompressorComponent } from '@toolvance/tools/image-compressor';
 import { JsonFormatterComponent } from '@toolvance/tools/json-formatter';
 import { PasswordGeneratorComponent } from '@toolvance/tools/password-generator';
@@ -29,6 +30,7 @@ import { WordCounterComponent } from '@toolvance/tools/word-counter';
     QrCodeGeneratorComponent,
     ImageCompressorComponent,
     SkillValidatorComponent,
+    InvoiceGeneratorComponent,
   ],
   template: `
     <section class="page-hero page-hero--tool">
@@ -50,6 +52,7 @@ import { WordCounterComponent } from '@toolvance/tools/word-counter';
           @case ('qr-code-generator') { <tv-qr-code-generator [lang]="lang()" /> }
           @case ('image-compressor') { <tv-image-compressor [lang]="lang()" /> }
           @case ('skill-validator') { <tv-skill-validator [lang]="lang()" /> }
+          @case ('invoice-generator') { <tv-invoice-generator [lang]="lang()" /> }
         }
       } @placeholder {
         <div class="tool tool--placeholder"><p class="hint">{{ t().tool.loading }}</p></div>

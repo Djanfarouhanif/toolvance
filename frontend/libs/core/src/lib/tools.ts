@@ -19,6 +19,7 @@ export const TOOLS: ToolMeta[] = [
   { id: 'json-formatter', category: 'developer', icon: 'braces', sensitive: false, related: ['skill-validator', 'word-counter'] },
   { id: 'qr-code-generator', category: 'generators', icon: 'qr', sensitive: false, related: ['image-compressor', 'password-generator'] },
   { id: 'image-compressor', category: 'images', icon: 'image', sensitive: false, related: ['qr-code-generator', 'json-formatter'] },
+  { id: 'invoice-generator', category: 'generators', icon: 'receipt', sensitive: false, related: ['qr-code-generator', 'word-counter'] },
   { id: 'skill-validator', category: 'developer', icon: 'file-check', sensitive: false, related: ['json-formatter', 'word-counter'] },
 ];
 
