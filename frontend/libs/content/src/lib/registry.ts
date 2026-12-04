@@ -5,6 +5,7 @@ import { strongPasswordGuide } from './guides/strong-password.guide';
 import { cvLengthGuide } from './guides/cv-length.guide';
 import { wordCountGuide } from './guides/word-count.guide';
 import { invoiceGeneratorContent } from './tools/invoice-generator.content';
+import { imageToPdfContent, mergePdfContent, rotatePdfContent, splitPdfContent } from './tools/pdf-tools.content';
 import { imageCompressorContent } from './tools/image-compressor.content';
 import { jsonFormatterContent } from './tools/json-formatter.content';
 import { passwordGeneratorContent } from './tools/password-generator.content';
@@ -24,6 +25,10 @@ export const TOOL_CONTENT: Record<ToolId, Record<Lang, ToolContent>> = {
   'image-compressor': imageCompressorContent,
   'skill-validator': skillValidatorContent,
   'invoice-generator': invoiceGeneratorContent,
+  'merge-pdf': mergePdfContent,
+  'split-pdf': splitPdfContent,
+  'rotate-pdf': rotatePdfContent,
+  'image-to-pdf': imageToPdfContent,
 };
 
 /** Guides, in display order. */

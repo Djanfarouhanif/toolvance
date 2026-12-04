@@ -1,6 +1,6 @@
 import { ToolId } from '@toolvance/content';
 
-export type ToolCategory = 'text' | 'generators' | 'developer' | 'images';
+export type ToolCategory = 'text' | 'generators' | 'developer' | 'images' | 'pdf';
 
 export interface ToolMeta {
   id: ToolId;
@@ -19,7 +19,11 @@ export const TOOLS: ToolMeta[] = [
   { id: 'json-formatter', category: 'developer', icon: 'braces', sensitive: false, related: ['skill-validator', 'word-counter'] },
   { id: 'qr-code-generator', category: 'generators', icon: 'qr', sensitive: false, related: ['image-compressor', 'password-generator'] },
   { id: 'image-compressor', category: 'images', icon: 'image', sensitive: false, related: ['qr-code-generator', 'json-formatter'] },
-  { id: 'invoice-generator', category: 'generators', icon: 'receipt', sensitive: false, related: ['qr-code-generator', 'word-counter'] },
+  { id: 'invoice-generator', category: 'generators', icon: 'receipt', sensitive: false, related: ['merge-pdf', 'qr-code-generator'] },
+  { id: 'merge-pdf', category: 'pdf', icon: 'pdf-merge', sensitive: false, related: ['split-pdf', 'image-to-pdf'] },
+  { id: 'split-pdf', category: 'pdf', icon: 'pdf-split', sensitive: false, related: ['merge-pdf', 'rotate-pdf'] },
+  { id: 'rotate-pdf', category: 'pdf', icon: 'pdf-rotate', sensitive: false, related: ['split-pdf', 'merge-pdf'] },
+  { id: 'image-to-pdf', category: 'pdf', icon: 'file-image', sensitive: false, related: ['merge-pdf', 'image-compressor'] },
   { id: 'skill-validator', category: 'developer', icon: 'file-check', sensitive: false, related: ['json-formatter', 'word-counter'] },
 ];
 

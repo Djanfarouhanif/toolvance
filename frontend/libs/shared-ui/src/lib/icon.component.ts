@@ -21,6 +21,13 @@ const ICONS: Record<string, string[]> = {
   'file-check': ['M12 6h18l8 8v28H12z', 'M30 6v8h8', 'M18 28l5 5 9-10'],
   upload: ['M24 34V12', 'M16 20l8-8 8 8', 'M10 38h28'],
   receipt: ['M12 6h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z', 'M18 15h12', 'M18 22h12', 'M18 29h7'],
+  'file-pdf': ['M12 6h18l8 8v28H12z', 'M30 6v8h8', 'M17 26h14', 'M17 32h14', 'M17 38h8'],
+  'file-image': ['M12 6h18l8 8v28H12z', 'M30 6v8h8', 'M17 36l6-8 5 5 3-3 4 6z', 'M20 20a2 2 0 1 0 0.01 0'],
+  'pdf-merge': ['M6 6h14v18H6z', 'M28 6h14v18H28z', 'M13 24v4h22v-4', 'M24 28v6', 'M18 34h12v8H18z'],
+  'pdf-split': ['M17 6h14v18H17z', 'M24 24v4', 'M13 32v-4h22v4', 'M6 32h14v10H6z', 'M28 32h14v10H28z'],
+  'pdf-rotate': ['M20 16h18v26H20z', 'M8 30V14a8 8 0 0 1 8-8h6', 'M18 2l4 4-4 4'],
+  'chevron-up': ['M14 30l10-10 10 10'],
+  'chevron-down': ['M14 18l10 10 10-10'],
 };
 
 @Component({

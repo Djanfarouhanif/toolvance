@@ -21,9 +21,13 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 | Générateur de QR code | `/en/qr-code-generator` | `/fr/generateur-qr-code` | URL, texte, Wi-Fi (échappement), vCard 3.0, couleurs avec alerte de contraste, PNG et SVG |
 | Compresseur d'images | `/en/image-compressor` | `/fr/compresseur-image` | Canvas, JPG/PNG/WebP, 20 Mo max, redimensionnement, comparaison avant/après, suppression EXIF |
 | Générateur de factures | `/en/invoice-generator` | `/fr/generateur-facture` | Facture, devis, reçu ; montants en unités mineures, TVA par taux, 19 devises, logo, PDF via jsPDF (chargé à la demande), coordonnées mémorisables en localStorage |
+| Fusionner des PDF | `/en/merge-pdf` | `/fr/fusionner-pdf` | pdf-lib (`@cantoo/pdf-lib`, chargé à la demande), 30 fichiers / 100 Mo par fichier, réordonnancement, pages copiées sans recompression |
+| Diviser un PDF | `/en/split-pdf` | `/fr/diviser-pdf` | Extraction de pages (ordre libre), un PDF par plage ou par page (.zip via fflate) |
+| Faire pivoter un PDF | `/en/rotate-pdf` | `/fr/pivoter-pdf` | 90/180/270°, toutes les pages ou une sélection, rotation sans perte (attribut /Rotate) |
+| Image en PDF | `/en/image-to-pdf` | `/fr/image-en-pdf` | JPG/PNG intégrés sans recompression, orientation EXIF corrigée, WebP converti en JPEG, A4 / Letter / taille de l'image |
 | Validateur de skill Claude | `/en/claude-skill-validator` | `/fr/validateur-skill-claude` | .zip ou SKILL.md, règles officielles d'Anthropic (port de `apps/skills/validation.py`, à garder synchronisé), .zip corrigé reconstruit dans le navigateur |
 
-S'y ajoutent 6 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **40 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
+S'y ajoutent 6 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **48 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
 
 ## Démarrage en développement
 

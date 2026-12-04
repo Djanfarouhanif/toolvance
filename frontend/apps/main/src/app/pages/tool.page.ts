@@ -9,6 +9,7 @@ import { SeoService } from '@toolvance/seo';
 import { ContentSectionsComponent, FaqListComponent, IconComponent } from '@toolvance/shared-ui';
 import { InvoiceGeneratorComponent } from '@toolvance/tools/invoice-generator';
 import { ImageCompressorComponent } from '@toolvance/tools/image-compressor';
+import { PdfToolsComponent } from '@toolvance/tools/pdf-tools';
 import { JsonFormatterComponent } from '@toolvance/tools/json-formatter';
 import { PasswordGeneratorComponent } from '@toolvance/tools/password-generator';
 import { QrCodeGeneratorComponent } from '@toolvance/tools/qr-code-generator';
@@ -31,6 +32,7 @@ import { WordCounterComponent } from '@toolvance/tools/word-counter';
     ImageCompressorComponent,
     SkillValidatorComponent,
     InvoiceGeneratorComponent,
+    PdfToolsComponent,
   ],
   template: `
     <section class="page-hero page-hero--tool">
@@ -53,6 +55,10 @@ import { WordCounterComponent } from '@toolvance/tools/word-counter';
           @case ('image-compressor') { <tv-image-compressor [lang]="lang()" /> }
           @case ('skill-validator') { <tv-skill-validator [lang]="lang()" /> }
           @case ('invoice-generator') { <tv-invoice-generator [lang]="lang()" /> }
+          @case ('merge-pdf') { <tv-pdf-tools mode="merge" [lang]="lang()" /> }
+          @case ('split-pdf') { <tv-pdf-tools mode="split" [lang]="lang()" /> }
+          @case ('rotate-pdf') { <tv-pdf-tools mode="rotate" [lang]="lang()" /> }
+          @case ('image-to-pdf') { <tv-pdf-tools mode="images" [lang]="lang()" /> }
         }
       } @placeholder {
         <div class="tool tool--placeholder"><p class="hint">{{ t().tool.loading }}</p></div>

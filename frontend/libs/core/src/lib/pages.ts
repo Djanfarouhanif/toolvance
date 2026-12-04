@@ -24,6 +24,10 @@ const SEGMENTS: Record<StaticPage | ToolId, Record<Lang, string>> = {
   'image-compressor': { en: 'image-compressor', fr: 'compresseur-image' },
   'skill-validator': { en: 'claude-skill-validator', fr: 'validateur-skill-claude' },
   'invoice-generator': { en: 'invoice-generator', fr: 'generateur-facture' },
+  'merge-pdf': { en: 'merge-pdf', fr: 'fusionner-pdf' },
+  'split-pdf': { en: 'split-pdf', fr: 'diviser-pdf' },
+  'rotate-pdf': { en: 'rotate-pdf', fr: 'pivoter-pdf' },
+  'image-to-pdf': { en: 'image-to-pdf', fr: 'image-en-pdf' },
 };
 
 /** Route path (without leading slash) of a page in a language, e.g. "fr/compteur-de-mots". */

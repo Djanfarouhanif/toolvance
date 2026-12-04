@@ -11,7 +11,11 @@ export type ToolId =
   | 'qr-code-generator'
   | 'image-compressor'
   | 'skill-validator'
-  | 'invoice-generator';
+  | 'invoice-generator'
+  | 'merge-pdf'
+  | 'split-pdf'
+  | 'rotate-pdf'
+  | 'image-to-pdf';
 
 export interface Faq {
   q: string;
