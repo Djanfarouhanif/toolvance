@@ -26,6 +26,7 @@ import { filter } from 'rxjs';
           <a [routerLink]="links().skills" routerLinkActive="is-active">{{ t().nav.skills }}</a>
           <a [routerLink]="links().guides" routerLinkActive="is-active">{{ t().nav.guides }}</a>
           <a [routerLink]="links().blog" routerLinkActive="is-active">{{ t().nav.blog }}</a>
+          <a [routerLink]="links().recommended" routerLinkActive="is-active">{{ t().nav.recommendedShort }}</a>
           <a [routerLink]="links().about" routerLinkActive="is-active">{{ t().nav.about }}</a>
           <a [routerLink]="links().faq" routerLinkActive="is-active">{{ t().nav.faq }}</a>
           <a class="site-nav__strong" [routerLink]="links().contact" routerLinkActive="is-active">{{ t().nav.contact }}</a>
@@ -47,6 +48,7 @@ export class HeaderComponent {
       home: pageUrl('home', lang),
       guides: pageUrl('guides', lang),
       blog: pageUrl('blog', lang),
+      recommended: pageUrl('recommended', lang),
       skills: pageUrl('skills', lang),
       about: pageUrl('about', lang),
       faq: pageUrl('faq', lang),

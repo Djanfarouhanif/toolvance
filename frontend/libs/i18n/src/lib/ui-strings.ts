@@ -7,7 +7,7 @@ import { Lang } from '@toolvance/content';
 export const UI = {
   en: {
     skipToContent: 'Skip to content',
-    nav: { tools: 'Tools', skills: 'Skills', skillsLong: 'Claude Skills library', guides: 'Guides', blog: 'Blog', recommended: 'Recommended tools', about: 'About', faq: 'FAQ', contact: 'Get in touch' },
+    nav: { tools: 'Tools', skills: 'Skills', skillsLong: 'Claude Skills library', guides: 'Guides', blog: 'Blog', recommended: 'Recommended tools', recommendedShort: 'Recommended', about: 'About', faq: 'FAQ', contact: 'Get in touch' },
     menu: 'Menu',
     switchLanguage: 'Français',
     switchLanguageLabel: 'Lire cette page en français',
@@ -237,7 +237,7 @@ export const UI = {
   },
   fr: {
     skipToContent: 'Aller au contenu',
-    nav: { tools: 'Outils', skills: 'Skills', skillsLong: 'Bibliothèque de skills Claude', guides: 'Guides', blog: 'Blog', recommended: 'Outils recommandés', about: 'À propos', faq: 'FAQ', contact: 'Nous écrire' },
+    nav: { tools: 'Outils', skills: 'Skills', skillsLong: 'Bibliothèque de skills Claude', guides: 'Guides', blog: 'Blog', recommended: 'Outils recommandés', recommendedShort: 'Recommandés', about: 'À propos', faq: 'FAQ', contact: 'Nous écrire' },
     menu: 'Menu',
     switchLanguage: 'English',
     switchLanguageLabel: 'Read this page in English',
