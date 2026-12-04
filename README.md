@@ -23,7 +23,7 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 | Générateur de factures | `/en/invoice-generator` | `/fr/generateur-facture` | Facture, devis, reçu ; montants en unités mineures, TVA par taux, 19 devises, logo, PDF via jsPDF (chargé à la demande), coordonnées mémorisables en localStorage |
 | Validateur de skill Claude | `/en/claude-skill-validator` | `/fr/validateur-skill-claude` | .zip ou SKILL.md, règles officielles d'Anthropic (port de `apps/skills/validation.py`, à garder synchronisé), .zip corrigé reconstruit dans le navigateur |
 
-S'y ajoutent 5 guides par langue (un par outil), une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **38 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
+S'y ajoutent 6 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **40 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
 
 ## Démarrage en développement
 
