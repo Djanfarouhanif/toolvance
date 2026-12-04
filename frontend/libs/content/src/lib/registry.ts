@@ -3,6 +3,7 @@ import { jsonErrorsGuide } from './guides/json-errors.guide';
 import { qrPrintingGuide } from './guides/qr-printing.guide';
 import { strongPasswordGuide } from './guides/strong-password.guide';
 import { cvLengthGuide } from './guides/cv-length.guide';
+import { mergePdfGuide } from './guides/merge-pdf.guide';
 import { wordCountGuide } from './guides/word-count.guide';
 import { invoiceGeneratorContent } from './tools/invoice-generator.content';
 import { imageToPdfContent, mergePdfContent, rotatePdfContent, splitPdfContent } from './tools/pdf-tools.content';
@@ -14,7 +15,7 @@ import { skillValidatorContent } from './tools/skill-validator.content';
 import { wordCounterContent } from './tools/word-counter.content';
 import { GuideContent, Lang, ToolContent, ToolId } from './types';
 
-export type FullGuideId = 'word-count' | 'cv-length' | 'strong-password' | 'json-errors' | 'qr-printing' | 'image-compression';
+export type FullGuideId = 'word-count' | 'cv-length' | 'merge-pdf' | 'strong-password' | 'json-errors' | 'qr-printing' | 'image-compression';
 
 /** Editorial content of each tool page, per language. */
 export const TOOL_CONTENT: Record<ToolId, Record<Lang, ToolContent>> = {
@@ -39,4 +40,5 @@ export const GUIDES: Record<FullGuideId, Record<Lang, GuideContent>> = {
   'json-errors': jsonErrorsGuide,
   'word-count': wordCountGuide,
   'cv-length': cvLengthGuide,
+  'merge-pdf': mergePdfGuide,
 };
