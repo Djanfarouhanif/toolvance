@@ -65,7 +65,21 @@ export interface SkillDetail extends SkillSummary {
   translated: boolean;
 }
 
-/** Blog and skills library (content managed in the Django admin). */
+/** A partner offer on the Recommended tools page. */
+export interface OfferSummary {
+  slug: string;
+  partner: string;
+  title: string;
+  description: string;
+  perk: string;
+  code: string;
+  cta: string;
+  ends_at: string | null;
+  /** Tracked redirect, relative to the API base. */
+  go_path: string;
+}
+
+/** Blog, skills library and offers (content managed in the Django admin). */
 @Injectable({ providedIn: 'root' })
 export class ContentApiService {
   private readonly http = inject(HttpClient);
@@ -87,6 +101,15 @@ export class ContentApiService {
 
   skill(slug: string, lang: Lang): Observable<SkillDetail> {
     return this.http.get<SkillDetail>(`${this.env.apiBase}/skills/${encodeURIComponent(slug)}/`, { params: { lang } });
+  }
+
+  offers(lang: Lang): Observable<OfferSummary[]> {
+    return this.http.get<OfferSummary[]>(`${this.env.apiBase}/offers/`, { params: { lang } });
+  }
+
+  /** Public URL of an offer's tracked redirect (counts the click, then goes to the partner). */
+  offerUrl(goPath: string): string {
+    return `${this.env.publicApiBase ?? this.env.apiBase}${goPath}`;
   }
 
   /** Direct download URL (the API counts it and sends the .zip as an attachment). */

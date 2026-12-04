@@ -43,6 +43,7 @@ import { LogoComponent } from '@toolvance/shared-ui';
               <p class="eyebrow">{{ t().footer.company }}</p>
               <ul>
                 <li><a [routerLink]="url('about')">{{ t().nav.about }}</a></li>
+                <li><a [routerLink]="url('recommended')">{{ t().nav.recommended }}</a></li>
                 <li><a [routerLink]="url('faq')">{{ t().nav.faq }}</a></li>
                 <li><a [routerLink]="url('contact')">{{ t().nav.contact }}</a></li>
               </ul>

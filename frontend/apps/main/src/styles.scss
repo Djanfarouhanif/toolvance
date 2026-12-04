@@ -1302,6 +1302,45 @@ select.input {
     box-shadow: var(--focus);
   }
 }
+/* Recommended tools page */
+.offer-disclosure {
+  margin-bottom: 32px;
+  line-height: 1.55;
+}
+.offer-card {
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  padding: clamp(20px, 3vw, 32px);
+  margin-bottom: 24px;
+  p {
+    line-height: 1.6;
+  }
+}
+.offer-card__title {
+  font: 600 1.5rem/1.25 var(--sans);
+  margin: 4px 0 12px;
+}
+.offer-card__perk {
+  margin: 8px 0;
+}
+.offer-card__code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 16px 0 4px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--ink);
+  background: var(--band);
+}
+.offer-card__code-value {
+  font: 600 1.1rem var(--mono, monospace);
+  letter-spacing: 0.06em;
+}
+.offer-how {
+  margin-top: 40px;
+}
+
 /* PDF tools: ordered file list */
 .pdf-tool__drop {
   outline: 1.5px dashed var(--ink);

@@ -29,6 +29,8 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 
 S'y ajoutent 11 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **58 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
 
+La page **Outils recommandés** (`/en/recommended-tools`, `/fr/outils-recommandes`) liste les offres partenaires gérées dans le Django admin (app `offers` : liens de parrainage, code promo facultatif, dates de début et de fin, textes FR/EN). Elle est rendue à la demande, comme le blog. Les liens passent par `/api/v1/offers/<slug>/go/`, qui compte le clic (sans aucune donnée sur le visiteur) puis redirige vers le partenaire ; ils portent `rel="sponsored"` et la page affiche une mention de transparence.
+
 ## Démarrage en développement
 
 Prérequis : Python 3.12+ et Node 24.

@@ -1,5 +1,8 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { ALL_PAGES, DYNAMIC_PAGES, LANGS, routePath } from '@toolvance/core';
+import { ALL_PAGES, DYNAMIC_PAGES, LANGS, PageKey, routePath } from '@toolvance/core';
+
+/** Dynamic pages that also have /:slug detail pages. */
+const DETAIL_PAGES: PageKey[] = ['blog', 'skills'];
 
 /**
  * Every public page is prerendered to static HTML at build time, so crawlers
@@ -8,11 +11,13 @@ import { ALL_PAGES, DYNAMIC_PAGES, LANGS, routePath } from '@toolvance/core';
  */
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Server, status: 302, headers: { Location: '/en' } },
-  // Blog and skills change without a rebuild: rendered on each request (still full HTML for crawlers).
+  // Blog, skills and offers change without a rebuild: rendered on each request (still full HTML for crawlers).
   ...LANGS.flatMap((lang) =>
     DYNAMIC_PAGES.flatMap((page) => [
       { path: routePath(page, lang), renderMode: RenderMode.Server } as ServerRoute,
-      { path: `${routePath(page, lang)}/:slug`, renderMode: RenderMode.Server } as ServerRoute,
+      ...(DETAIL_PAGES.includes(page)
+        ? [{ path: `${routePath(page, lang)}/:slug`, renderMode: RenderMode.Server } as ServerRoute]
+        : []),
     ]),
   ),
   ...LANGS.flatMap((lang) =>

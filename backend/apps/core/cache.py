@@ -55,11 +55,12 @@ def _connect():
     from apps.configurations.models import SiteConfiguration
     from apps.domains.models import Domain
     from apps.blog.models import Post, PostTranslation
+    from apps.offers.models import Offer, OfferTranslation
     from apps.sites.models import Site, Tool
     from apps.skills.models import Skill, SkillTranslation
 
     for model in (Site, Tool, Domain, SiteConfiguration, AdSettings, AdPlacement, Post, PostTranslation, Skill,
-                  SkillTranslation):
+                  SkillTranslation, Offer, OfferTranslation):
         post_save.connect(bump_version, sender=model, dispatch_uid=f"bump-{model.__name__}-save")
         post_delete.connect(bump_version, sender=model, dispatch_uid=f"bump-{model.__name__}-delete")
 

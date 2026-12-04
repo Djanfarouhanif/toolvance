@@ -16,6 +16,8 @@ function componentFor(page: PageKey): Pick<Route, 'loadComponent'> {
       return { loadComponent: () => import('./pages/guides.page').then((m) => m.GuidesPage) };
     case 'blog':
       return { loadComponent: () => import('./pages/blog.page').then((m) => m.BlogPage) };
+    case 'recommended':
+      return { loadComponent: () => import('./pages/recommended.page').then((m) => m.RecommendedPage) };
     case 'skills':
       return { loadComponent: () => import('./pages/skills.page').then((m) => m.SkillsPage) };
     case 'contact':

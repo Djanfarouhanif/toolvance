@@ -8,6 +8,7 @@ from apps.blog import views as blog_views
 from apps.blog.sitemap import ContentSitemapView
 from apps.configurations.views import SiteConfigurationView
 from apps.contact.views import ContactMessageCreateView
+from apps.offers import views as offer_views
 from apps.sites import views as site_views
 from apps.skills import views as skill_views
 
@@ -28,6 +29,8 @@ api_v1 = [
     path("skills/", skill_views.SkillListView.as_view(), name="skills"),
     path("skills/<slug:slug>/", skill_views.SkillDetailView.as_view(), name="skill-detail"),
     path("skills/<slug:slug>/download/", skill_views.SkillDownloadView.as_view(), name="skill-download"),
+    path("offers/", offer_views.OfferListView.as_view(), name="offers"),
+    path("offers/<slug:slug>/go/", offer_views.OfferGoView.as_view(), name="offer-go"),
     path("content/sitemap/", ContentSitemapView.as_view(), name="content-sitemap"),
     path("admin/", include("apps.administration.urls")),
 ]
