@@ -27,7 +27,7 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 | Image en PDF | `/en/image-to-pdf` | `/fr/image-en-pdf` | JPG/PNG intégrés sans recompression, orientation EXIF corrigée, WebP converti en JPEG, A4 / Letter / taille de l'image |
 | Validateur de skill Claude | `/en/claude-skill-validator` | `/fr/validateur-skill-claude` | .zip ou SKILL.md, règles officielles d'Anthropic (port de `apps/skills/validation.py`, à garder synchronisé), .zip corrigé reconstruit dans le navigateur |
 
-S'y ajoutent 9 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **54 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
+S'y ajoutent 10 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **56 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
 
 ## Démarrage en développement
 

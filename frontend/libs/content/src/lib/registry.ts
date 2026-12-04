@@ -6,6 +6,7 @@ import { cvLengthGuide } from './guides/cv-length.guide';
 import { mergePdfGuide } from './guides/merge-pdf.guide';
 import { imageToPdfGuide } from './guides/image-to-pdf.guide';
 import { splitPdfGuide } from './guides/split-pdf.guide';
+import { rotatePdfGuide } from './guides/rotate-pdf.guide';
 import { wordCountGuide } from './guides/word-count.guide';
 import { invoiceGeneratorContent } from './tools/invoice-generator.content';
 import { imageToPdfContent, mergePdfContent, rotatePdfContent, splitPdfContent } from './tools/pdf-tools.content';
@@ -17,7 +18,7 @@ import { skillValidatorContent } from './tools/skill-validator.content';
 import { wordCounterContent } from './tools/word-counter.content';
 import { GuideContent, Lang, ToolContent, ToolId } from './types';
 
-export type FullGuideId = 'word-count' | 'cv-length' | 'merge-pdf' | 'image-to-pdf' | 'split-pdf' | 'strong-password' | 'json-errors' | 'qr-printing' | 'image-compression';
+export type FullGuideId = 'word-count' | 'cv-length' | 'merge-pdf' | 'image-to-pdf' | 'split-pdf' | 'rotate-pdf' | 'strong-password' | 'json-errors' | 'qr-printing' | 'image-compression';
 
 /** Editorial content of each tool page, per language. */
 export const TOOL_CONTENT: Record<ToolId, Record<Lang, ToolContent>> = {
@@ -45,4 +46,5 @@ export const GUIDES: Record<FullGuideId, Record<Lang, GuideContent>> = {
   'merge-pdf': mergePdfGuide,
   'image-to-pdf': imageToPdfGuide,
   'split-pdf': splitPdfGuide,
+  'rotate-pdf': rotatePdfGuide,
 };
