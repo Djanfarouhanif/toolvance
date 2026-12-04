@@ -26,7 +26,8 @@ const RANKINGS: { id: Ranking; label: string }[] = [
   { id: 'countries', label: 'Countries' },
   { id: 'languages', label: 'Languages' },
 ];
-const CHART = { w: 600, h: 150, top: 14, bottom: 6 };
+const THEME_KEY = 'tv-admin-theme';
+type Theme = 'light' | 'dark';
 
 @Component({
   selector: 'tva-root',
@@ -56,6 +57,7 @@ export class App {
   protected readonly tools = signal<AdminTool[]>([]);
   protected readonly messages = signal<ContactMessage[]>([]);
   protected readonly hover = signal<number | null>(null);
+  protected readonly theme = signal<Theme>(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
   private readonly reload = signal(0);
 
   /** One point per calendar day of the period, days without events count as zero. */
@@ -73,26 +75,39 @@ export class App {
     return out;
   });
 
-  protected readonly chart = computed(() => {
+  /** Daily bars of the traffic panel, height relative to the busiest day. */
+  protected readonly bars = computed(() => {
     const pts = this.series();
-    if (pts.length < 2) return null;
     const max = Math.max(1, ...pts.map((p) => p.count));
-    const span = CHART.h - CHART.top - CHART.bottom;
-    const xy = pts.map((p, i) => ({
-      x: (i / (pts.length - 1)) * CHART.w,
-      y: CHART.top + span - (p.count / max) * span,
-    }));
-    const line = xy.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-    return { line, area: `${line} L${CHART.w} ${CHART.h} L0 ${CHART.h} Z`, xy, max, w: CHART.w, h: CHART.h };
+    return { max, items: pts.map((p) => ({ ...p, height: p.count ? Math.max(6, (p.count / max) * 100) : 3 })) };
   });
 
   protected readonly tip = computed(() => {
     const i = this.hover();
-    const c = this.chart();
     const pts = this.series();
-    if (i === null || !c || !pts[i]) return null;
-    return { ...pts[i], left: (c.xy[i].x / c.w) * 100, top: (c.xy[i].y / c.h) * 100 };
+    return i === null || !pts[i] ? null : pts[i];
   });
+
+  /** The last seven days of the period, for the calendar strip. */
+  protected readonly week = computed(() => {
+    const pts = this.series().slice(-7);
+    const last = pts.length - 1;
+    return pts.map((p, i) => {
+      const d = new Date(`${p.date}T00:00:00Z`);
+      return {
+        ...p,
+        weekday: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),
+        day: d.getUTCDate(),
+        today: i === last,
+      };
+    });
+  });
+  protected readonly month = computed(() => {
+    const last = this.series().at(-1)?.date;
+    const d = last ? new Date(`${last}T00:00:00Z`) : new Date();
+    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  });
+  protected readonly weekTotal = computed(() => this.week().reduce((n, d) => n + d.count, 0));
 
   protected readonly rows = computed<Row[]>(() => {
     const s = this.summary();
@@ -110,6 +125,7 @@ export class App {
         return s.by_language.map((r) => ({ label: r.language || '—', count: r.count }));
     }
   });
+  protected readonly rankingLabel = computed(() => ({ pages: 'pages', tools: 'tools', skills: 'skills', countries: 'countries', languages: 'languages' })[this.ranking()]);
   protected readonly rowsTotal = computed(() => this.rows().reduce((n, r) => n + r.count, 0) || 1);
   protected readonly rowsMax = computed(() => Math.max(1, ...this.rows().map((r) => r.count)));
   protected readonly unhandled = computed(() => this.summary()?.unhandled_messages ?? this.messages().length);
@@ -120,22 +136,22 @@ export class App {
       const tab = this.tab();
       this.reload();
       this.error.set('');
-      if (tab === 'overview') this.api.analytics(this.days()).subscribe({ next: (s) => this.summary.set(s), error: (e) => this.fail(e) });
+      if (tab === 'overview') {
+        this.api.analytics(this.days()).subscribe({ next: (s) => this.summary.set(s), error: (e) => this.fail(e) });
+        this.api.messages(false).subscribe({ next: (p) => this.messages.set(p.results), error: (e) => this.fail(e) });
+      }
       if (tab === 'tools') this.api.tools().subscribe({ next: (p) => this.tools.set(p.results), error: (e) => this.fail(e) });
       if (tab === 'messages') this.api.messages(false).subscribe({ next: (p) => this.messages.set(p.results), error: (e) => this.fail(e) });
+    });
+    effect(() => {
+      const theme = this.theme();
+      document.documentElement.dataset['theme'] = theme;
+      localStorage.setItem(THEME_KEY, theme);
     });
   }
 
   protected refresh(): void {
     this.reload.update((n) => n + 1);
-  }
-
-  protected onChartMove(event: PointerEvent): void {
-    const pts = this.series();
-    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    if (!pts.length || !box.width) return;
-    const ratio = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
-    this.hover.set(Math.round(ratio * (pts.length - 1)));
   }
 
   protected login(event: Event): void {
