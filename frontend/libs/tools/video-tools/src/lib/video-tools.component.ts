@@ -64,6 +64,8 @@ const I18N = {
     opening: 'Opening the video…',
     replace: 'Choose another video',
     noPreview: 'This browser cannot play this video for preview, but the tool may still be able to process it.',
+    resultTitle: 'Result',
+    resultNoPreview: 'This browser cannot play this file for preview, but the downloaded file is fine and plays in other apps.',
     duration: 'Duration',
     size: 'Size',
     resolution: 'Resolution',
@@ -144,6 +146,8 @@ const I18N = {
     opening: 'Ouverture de la vidéo…',
     replace: 'Choisir une autre vidéo',
     noPreview: "Ce navigateur ne peut pas lire cette vidéo pour l'aperçu, mais l'outil pourra peut-être quand même la traiter.",
+    resultTitle: 'Résultat',
+    resultNoPreview: "Ce navigateur ne peut pas lire ce fichier pour l'aperçu, mais le fichier téléchargé est correct et se lit dans d'autres applications.",
     duration: 'Durée',
     size: 'Taille',
     resolution: 'Résolution',
@@ -226,8 +230,8 @@ interface Loaded {
 interface Result {
   blob: Blob;
   name: string;
-  /** Object URL, GIF only (shown as a preview). */
-  preview?: string;
+  /** Object URL of the result, shown as a preview under the tool. */
+  preview: string;
   audioDropped: boolean;
 }
 
@@ -439,9 +443,24 @@ interface Result {
           @if (notSmaller()) {
             <p class="alert alert--warn">{{ t().notSmaller }}</p>
           }
-          @if (r.preview) {
-            <img class="video-tool__gif" [src]="r.preview" alt="" />
-          }
+          <div class="video-tool__result">
+            <p class="tool__subtitle">{{ t().resultTitle }}</p>
+            @switch (mode()) {
+              @case ('gif') {
+                <img class="video-tool__gif" [src]="r.preview" [alt]="t().resultTitle + ' : ' + r.name" />
+              }
+              @case ('audio') {
+                <audio class="video-tool__audio" [src]="r.preview" controls preload="metadata" (error)="resultNoPreview.set(true)"></audio>
+              }
+              @default {
+                <video class="video-tool__player" [src]="r.preview" controls playsinline preload="metadata"
+                       (error)="resultNoPreview.set(true)"></video>
+              }
+            }
+            @if (resultNoPreview()) {
+              <p class="hint">{{ t().resultNoPreview }}</p>
+            }
+          </div>
         }
       </div>
       @if (error()) {
@@ -498,6 +517,8 @@ export class VideoToolsComponent implements OnDestroy {
   protected readonly notice = signal('');
   protected readonly result = signal<Result | null>(null);
   protected readonly dragOver = signal(false);
+  /** The browser cannot play the result (e.g. MKV), the file itself is fine. */
+  protected readonly resultNoPreview = signal(false);
 
   private static readonly ICONS: Record<VideoToolMode, string> = {
     cut: 'video-cut',
@@ -772,7 +793,7 @@ export class VideoToolsComponent implements OnDestroy {
         blob: out.blob,
         name,
         audioDropped: out.audioDropped,
-        preview: mode === 'gif' ? URL.createObjectURL(out.blob) : undefined,
+        preview: URL.createObjectURL(out.blob),
       });
       downloadBlob(out.blob, name);
       this.analytics.track('tool_used', tool, this.lang());
@@ -826,7 +847,8 @@ export class VideoToolsComponent implements OnDestroy {
 
   private clearResult(): void {
     const r = this.result();
-    if (r?.preview) URL.revokeObjectURL(r.preview);
+    if (r) URL.revokeObjectURL(r.preview);
+    this.resultNoPreview.set(false);
     this.result.set(null);
   }
 

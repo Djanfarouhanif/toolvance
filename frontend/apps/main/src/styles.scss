@@ -1427,6 +1427,39 @@ select.input {
   }
 }
 
+/* PDF tools: page thumbnails of the result */
+.pdf-preview {
+  margin: 8px 0 4px;
+}
+.pdf-preview__grid {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+.pdf-preview__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  text-align: center;
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    background: #fff;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+  }
+  .hint {
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Video tools: player, time selection, progress */
 .video-tool__stage {
   background: #000;
@@ -1489,6 +1522,20 @@ select.input {
     background: var(--ink);
     transition: width 0.2s;
   }
+}
+.video-tool__result {
+  margin: 8px 0 4px;
+  .tool__subtitle {
+    margin-top: 16px;
+  }
+  .video-tool__player {
+    max-height: 50vh;
+  }
+}
+.video-tool__audio {
+  display: block;
+  width: 100%;
+  max-width: 560px;
 }
 .video-tool__gif {
   display: block;

@@ -4,6 +4,7 @@ import { AnalyticsService } from '@toolvance/analytics';
 import { Lang, ToolId } from '@toolvance/content';
 import { IconComponent, downloadBlob, formatBytes } from '@toolvance/shared-ui';
 import { zipSync } from 'fflate';
+import type { PreviewSource, Thumbnail } from './pdf-preview';
 import {
   Angle,
   ImageKind,
@@ -28,6 +29,11 @@ import {
 
 /** pdf-lib (about 600 KB) is only downloaded once a PDF tool actually needs it. */
 const loadOps = () => import('./pdf-ops');
+/** pdf.js renders the result's pages; loaded once a result exists. */
+const loadPreview = () => import('./pdf-preview');
+
+/** Thumbnails shown at most, to stay fast on long documents. */
+const MAX_THUMBS = 12;
 
 export type PdfToolMode = 'merge' | 'split' | 'rotate' | 'images';
 
@@ -80,6 +86,12 @@ const I18N = {
     working: 'Working…',
     done: (name: string, size: string) => `Done: ${name} (${size}) has been downloaded.`,
     again: 'Download again',
+    preview: 'Preview',
+    previewing: 'Preparing the preview…',
+    pageOf: (page: number, label?: string) => label ?? `Page ${page}`,
+    morePages: (n: number) => (n === 1 ? '1 more page not shown.' : `${n} more pages not shown.`),
+    moreFiles: (n: number) => (n === 1 ? '1 more file in the archive, not shown.' : `${n} more files in the archive, not shown.`),
+    previewFailed: 'The preview could not be displayed, but the downloaded file is fine.',
     errType: { pdf: 'This is not a PDF file.', image: 'Use JPG, PNG or WebP images.' },
     errSize: 'This file is too large.',
     errTotal: 'The files are too large together. Process them in several batches.',
@@ -133,6 +145,12 @@ const I18N = {
     working: 'Traitement…',
     done: (name: string, size: string) => `Terminé : ${name} (${size}) a été téléchargé.`,
     again: 'Télécharger à nouveau',
+    preview: 'Aperçu',
+    previewing: "Préparation de l'aperçu…",
+    pageOf: (page: number, label?: string) => label ?? `Page ${page}`,
+    morePages: (n: number) => (n === 1 ? '1 autre page non affichée.' : `${n} autres pages non affichées.`),
+    moreFiles: (n: number) => (n === 1 ? "1 autre fichier dans l'archive, non affiché." : `${n} autres fichiers dans l'archive, non affichés.`),
+    previewFailed: "L'aperçu n'a pas pu être affiché, mais le fichier téléchargé est correct.",
     errType: { pdf: "Ce fichier n'est pas un PDF.", image: 'Utilisez des images JPG, PNG ou WebP.' },
     errSize: 'Ce fichier est trop volumineux.',
     errTotal: 'Les fichiers sont trop volumineux ensemble. Traitez-les en plusieurs fois.',
@@ -161,6 +179,8 @@ interface Item {
 interface Result {
   blob: Blob;
   name: string;
+  /** The PDF(s) inside the result, for the preview. */
+  sources: PreviewSource[];
 }
 
 @Component({
@@ -310,6 +330,27 @@ interface Result {
         }
         @if (result(); as r) {
           <p class="alert alert--ok">{{ t().done(r.name, bytes(r.blob.size)) }}</p>
+          <div class="pdf-preview">
+            <p class="tool__subtitle">{{ t().preview }}</p>
+            @if (previewing()) {
+              <p class="hint">{{ t().previewing }}</p>
+            } @else if (previewFailed()) {
+              <p class="hint">{{ t().previewFailed }}</p>
+            }
+            @if (thumbs().length) {
+              <ul class="pdf-preview__grid">
+                @for (th of thumbs(); track th.url) {
+                  <li class="pdf-preview__item">
+                    <img [src]="th.url" [width]="th.width" [height]="th.height" [alt]="t().pageOf(th.page, th.label)" />
+                    <span class="hint">{{ t().pageOf(th.page, th.label) }}</span>
+                  </li>
+                }
+              </ul>
+              @if (hiddenPages()) {
+                <p class="hint">{{ r.sources.length > 1 ? t().moreFiles(hiddenPages()) : t().morePages(hiddenPages()) }}</p>
+              }
+            }
+          </div>
         }
       </div>
       @if (error()) {
@@ -357,6 +398,11 @@ export class PdfToolsComponent implements OnDestroy {
   protected readonly notices = signal<string[]>([]);
   protected readonly result = signal<Result | null>(null);
   protected readonly dragOver = signal(false);
+  protected readonly thumbs = signal<Thumbnail[]>([]);
+  protected readonly hiddenPages = signal(0);
+  protected readonly previewing = signal(false);
+  protected readonly previewFailed = signal(false);
+  private previewAbort: AbortController | null = null;
 
   protected readonly isImages = computed(() => this.mode() === 'images');
   protected readonly multi = computed(() => this.mode() === 'merge' || this.mode() === 'images');
@@ -526,6 +572,7 @@ export class PdfToolsComponent implements OnDestroy {
       const result = await this.produce();
       this.result.set(result);
       downloadBlob(result.blob, result.name);
+      void this.showPreview(result.sources);
       this.analytics.track('tool_used', tool, this.lang());
       this.analytics.track('download', tool, this.lang());
     } catch (e) {
@@ -546,26 +593,31 @@ export class PdfToolsComponent implements OnDestroy {
     switch (this.mode()) {
       case 'merge': {
         const out = await mergePdfs(items.map((i) => i.bytes as Uint8Array));
-        return { blob: pdfBlob(out.bytes), name: fr ? 'fusion.pdf' : 'merged.pdf' };
+        return { blob: pdfBlob(out.bytes), name: fr ? 'fusion.pdf' : 'merged.pdf', sources: [{ bytes: out.bytes }] };
       }
       case 'split': {
         const parts = await splitPdf(first.bytes as Uint8Array, this.splitMode(), ranges?.ok ? ranges.ranges : []);
         const base = baseName(first.file.name);
-        if (parts.length === 1) return { blob: pdfBlob(parts[0].bytes), name: pdfName(base, parts[0].label) };
+        if (parts.length === 1) return { blob: pdfBlob(parts[0].bytes), name: pdfName(base, parts[0].label), sources: [{ bytes: parts[0].bytes }] };
         const zip = zipSync(Object.fromEntries(parts.map((p) => [pdfName(base, p.label), p.bytes])), { level: 0 });
-        return { blob: new Blob([zip as BlobPart], { type: 'application/zip' }), name: `${base}-${fr ? 'pages' : 'split'}.zip` };
+        return {
+          blob: new Blob([zip as BlobPart], { type: 'application/zip' }),
+          name: `${base}-${fr ? 'pages' : 'split'}.zip`,
+          // One thumbnail per file of the archive: its first page, labelled with the file name.
+          sources: parts.map((p) => ({ bytes: p.bytes, label: pdfName(base, p.label), pages: [1] })),
+        };
       }
       case 'rotate': {
         const indices = this.scope() === 'some' && ranges?.ok ? rangeIndices(ranges.ranges) : null;
         const out = await rotatePdf(first.bytes as Uint8Array, this.angle(), indices);
-        return { blob: pdfBlob(out.bytes), name: pdfName(baseName(first.file.name), fr ? 'pivote' : 'rotated') };
+        return { blob: pdfBlob(out.bytes), name: pdfName(baseName(first.file.name), fr ? 'pivote' : 'rotated'), sources: [{ bytes: out.bytes }] };
       }
       case 'images': {
         const images: PdfImage[] = [];
         for (const item of items) images.push(await toPdfImage(item.file, item.kind ?? 'jpg'));
         const bytes = await imagesToPdf(images, this.format(), this.margin());
         const name = items.length === 1 ? pdfName(baseName(items[0].file.name)) : 'images.pdf';
-        return { blob: pdfBlob(bytes), name };
+        return { blob: pdfBlob(bytes), name, sources: [{ bytes }] };
       }
     }
   }
@@ -597,7 +649,37 @@ export class PdfToolsComponent implements OnDestroy {
     return e.code === 'encrypted' ? t.errEncrypted : e.code === 'empty' ? t.errEmpty : this.isImages() ? t.errImage : t.errInvalid;
   }
 
+  private async showPreview(sources: PreviewSource[]): Promise<void> {
+    const abort = new AbortController();
+    this.previewAbort = abort;
+    this.previewing.set(true);
+    try {
+      const { renderThumbnails } = await loadPreview();
+      const { thumbs, hidden } = await renderThumbnails(sources, MAX_THUMBS, 160, abort.signal);
+      if (abort.signal.aborted) {
+        for (const th of thumbs) URL.revokeObjectURL(th.url);
+        return;
+      }
+      this.thumbs.set(thumbs);
+      this.hiddenPages.set(hidden);
+    } catch {
+      if (!abort.signal.aborted) this.previewFailed.set(true);
+    } finally {
+      if (this.previewAbort === abort) {
+        this.previewAbort = null;
+        this.previewing.set(false);
+      }
+    }
+  }
+
   private clearResult(): void {
+    this.previewAbort?.abort();
+    this.previewAbort = null;
+    this.previewing.set(false);
+    this.previewFailed.set(false);
+    for (const th of this.thumbs()) URL.revokeObjectURL(th.url);
+    this.thumbs.set([]);
+    this.hiddenPages.set(0);
     this.result.set(null);
   }
 
@@ -606,6 +688,7 @@ export class PdfToolsComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.clearResult();
     this.releaseItems();
   }
 }
