@@ -30,7 +30,7 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 | Vidéo en GIF | `/en/video-to-gif` | `/fr/video-en-gif` | 20 s maximum, 320/480/640 px, 10 ou 15 img/s, palette de 256 couleurs par image (gifenc), délais exacts au centième |
 | Validateur de skill Claude | `/en/claude-skill-validator` | `/fr/validateur-skill-claude` | .zip ou SKILL.md, règles officielles d'Anthropic (port de `apps/skills/validation.py`, à garder synchronisé), .zip corrigé reconstruit dans le navigateur |
 
-S'y ajoutent 11 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **64 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
+S'y ajoutent 14 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **70 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
 
 La page **Outils recommandés** (`/en/recommended-tools`, `/fr/outils-recommandes`) liste les offres partenaires gérées dans le Django admin (app `offers` : liens de parrainage, code promo facultatif, dates de début et de fin, textes FR/EN). Elle est rendue à la demande, comme le blog. Les liens passent par `/api/v1/offers/<slug>/go/`, qui compte le clic (sans aucune donnée sur le visiteur) puis redirige vers le partenaire ; ils portent `rel="sponsored"` et la page affiche une mention de transparence.
 
