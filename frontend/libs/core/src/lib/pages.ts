@@ -32,6 +32,8 @@ const SEGMENTS: Record<StaticPage | ToolId, Record<Lang, string>> = {
   'video-cutter': { en: 'video-cutter', fr: 'couper-video' },
   'video-compressor': { en: 'video-compressor', fr: 'compresser-video' },
   'video-to-gif': { en: 'video-to-gif', fr: 'video-en-gif' },
+  'mute-video': { en: 'remove-audio-from-video', fr: 'supprimer-son-video' },
+  'extract-audio': { en: 'extract-audio-from-video', fr: 'extraire-audio-video' },
 };
 
 /** Route path (without leading slash) of a page in a language, e.g. "fr/compteur-de-mots". */

@@ -14,11 +14,13 @@ import { AnalyticsService } from '@toolvance/analytics';
 import { Lang, ToolId } from '@toolvance/content';
 import { IconComponent, downloadBlob, formatBytes } from '@toolvance/shared-ui';
 import {
+  AudioFormat,
   CompressLevel,
   GifFps,
   GifWidth,
   MAX_GIF_SECONDS,
   MAX_VIDEO_BYTES,
+  Mp3Bitrate,
   Resolution,
   SelectionError,
   VideoErrorCode,
@@ -33,6 +35,8 @@ import {
   frameTimestamps,
   gifSize,
   isVideoFile,
+  mp3Bytes,
+  originalAudioExtension,
   outputName,
   targetSize,
 } from './video-utils';
@@ -40,12 +44,14 @@ import {
 /** Mediabunny and the GIF encoder are only downloaded once a video is dropped. */
 const loadOps = () => import('./video-ops');
 
-export type VideoToolMode = 'cut' | 'compress' | 'gif';
+export type VideoToolMode = 'cut' | 'compress' | 'gif' | 'mute' | 'audio';
 
 const TOOL_ID: Record<VideoToolMode, ToolId> = {
   cut: 'video-cutter',
   compress: 'video-compressor',
   gif: 'video-to-gif',
+  mute: 'mute-video',
+  audio: 'extract-audio',
 };
 
 const I18N = {
@@ -92,8 +98,20 @@ const I18N = {
     gifFps: 'Frames per second',
     gifFpsOptions: { 10: '10 (lighter)', 15: '15 (smoother)' },
     gifInfo: (w: number, h: number, frames: number) => `${w} × ${h} px · ${frames} frames · loops forever`,
-    run: { cut: 'Cut video', compress: 'Compress video', gif: 'Create GIF' } satisfies Record<VideoToolMode, string>,
-    working: { cut: 'Cutting…', compress: 'Compressing…', gif: 'Creating the GIF…' } satisfies Record<VideoToolMode, string>,
+    audioFormat: 'Audio format',
+    audioFormats: { mp3: 'MP3', original: 'Original', wav: 'WAV' } satisfies Record<AudioFormat, string>,
+    audioHints: {
+      mp3: 'Plays everywhere: phones, cars, editing software. Re-encoded at the chosen quality.',
+      original: (codec: string, ext: string) => `The ${codec.toUpperCase()} track is copied as it is into a .${ext} file: no quality loss, and very fast.`,
+      wav: 'Uncompressed: perfect for editing or transcription software, but about 10 MB per minute.',
+    },
+    originalUnavailable: 'The sound of this video cannot be copied as it is into a common audio file. Choose MP3 or WAV.',
+    bitrate: 'MP3 quality',
+    bitrates: { 128: '128 kbit/s (speech, podcasts)', 192: '192 kbit/s (recommended)', 320: '320 kbit/s (best)' } satisfies Record<Mp3Bitrate, string>,
+    audioEstimate: (size: string) => `Estimated size: about ${size}.`,
+    muteInfo: 'The image is copied as it is: no quality loss, and it only takes a moment. All sound is removed.',
+    run: { cut: 'Cut video', compress: 'Compress video', gif: 'Create GIF', mute: 'Remove audio', audio: 'Extract audio' } satisfies Record<VideoToolMode, string>,
+    working: { cut: 'Cutting…', compress: 'Compressing…', gif: 'Creating the GIF…', mute: 'Removing the sound…', audio: 'Extracting the audio…' } satisfies Record<VideoToolMode, string>,
     keepOpen: 'Keep this tab open until it finishes.',
     cancel: 'Cancel',
     canceled: 'Canceled.',
@@ -109,12 +127,13 @@ const I18N = {
     errors: {
       unsupported: 'This video format could not be read. Use an MP4, MOV, WebM or MKV file.',
       'no-video': 'This file has no video track.',
+      'no-audio': 'This video has no sound track: there is no audio to remove or extract.',
       undecodable: 'This browser cannot decode this video (its codec is not supported here). Try in Chrome or Edge, or convert it to MP4 (H.264) first.',
       'no-encoder': 'This browser cannot encode video in a compatible format. Try in a recent version of Chrome or Edge.',
       'too-large': 'Not enough memory to finish. Try a shorter selection, a lower resolution, or a computer instead of a phone.',
       unknown: 'Something went wrong while processing the video.',
     } satisfies Record<VideoErrorCode, string>,
-    suffix: { cut: 'cut', compress: 'compressed', gif: '' },
+    suffix: { cut: 'cut', compress: 'compressed', gif: '', mute: 'muted', audio: '' } satisfies Record<VideoToolMode, string>,
   },
   fr: {
     drop: 'Déposez une vidéo ici',
@@ -159,8 +178,20 @@ const I18N = {
     gifFps: 'Images par seconde',
     gifFpsOptions: { 10: '10 (plus léger)', 15: '15 (plus fluide)' },
     gifInfo: (w: number, h: number, frames: number) => `${w} × ${h} px · ${frames} images · lecture en boucle`,
-    run: { cut: 'Couper la vidéo', compress: 'Compresser la vidéo', gif: 'Créer le GIF' } satisfies Record<VideoToolMode, string>,
-    working: { cut: 'Découpage…', compress: 'Compression…', gif: 'Création du GIF…' } satisfies Record<VideoToolMode, string>,
+    audioFormat: 'Format audio',
+    audioFormats: { mp3: 'MP3', original: 'Original', wav: 'WAV' } satisfies Record<AudioFormat, string>,
+    audioHints: {
+      mp3: 'Se lit partout : téléphones, voitures, logiciels de montage. Réencodé dans la qualité choisie.',
+      original: (codec: string, ext: string) => `La piste ${codec.toUpperCase()} est copiée telle quelle dans un fichier .${ext} : aucune perte de qualité, et c'est très rapide.`,
+      wav: 'Non compressé : idéal pour les logiciels de montage ou de transcription, mais environ 10 Mo par minute.',
+    },
+    originalUnavailable: "Le son de cette vidéo ne peut pas être copié tel quel dans un fichier audio courant. Choisissez MP3 ou WAV.",
+    bitrate: 'Qualité MP3',
+    bitrates: { 128: '128 kbit/s (voix, podcasts)', 192: '192 kbit/s (recommandé)', 320: '320 kbit/s (meilleure)' } satisfies Record<Mp3Bitrate, string>,
+    audioEstimate: (size: string) => `Poids estimé : environ ${size}.`,
+    muteInfo: "L'image est copiée telle quelle : aucune perte de qualité, et c'est l'affaire d'un instant. Tout le son est supprimé.",
+    run: { cut: 'Couper la vidéo', compress: 'Compresser la vidéo', gif: 'Créer le GIF', mute: 'Supprimer le son', audio: "Extraire l'audio" } satisfies Record<VideoToolMode, string>,
+    working: { cut: 'Découpage…', compress: 'Compression…', gif: 'Création du GIF…', mute: 'Suppression du son…', audio: "Extraction de l'audio…" } satisfies Record<VideoToolMode, string>,
     keepOpen: "Gardez cet onglet ouvert jusqu'à la fin.",
     cancel: 'Annuler',
     canceled: 'Annulé.',
@@ -176,12 +207,13 @@ const I18N = {
     errors: {
       unsupported: "Ce format vidéo n'a pas pu être lu. Utilisez un fichier MP4, MOV, WebM ou MKV.",
       'no-video': "Ce fichier ne contient pas de piste vidéo.",
+      'no-audio': "Cette vidéo n'a pas de piste son : il n'y a pas d'audio à supprimer ni à extraire.",
       undecodable: "Ce navigateur ne sait pas décoder cette vidéo (son codec n'est pas pris en charge ici). Essayez avec Chrome ou Edge, ou convertissez-la d'abord en MP4 (H.264).",
       'no-encoder': 'Ce navigateur ne sait pas encoder de vidéo dans un format compatible. Essayez avec une version récente de Chrome ou Edge.',
       'too-large': "Mémoire insuffisante pour terminer. Essayez une sélection plus courte, une résolution plus basse, ou un ordinateur plutôt qu'un téléphone.",
       unknown: 'Un problème est survenu pendant le traitement de la vidéo.',
     } satisfies Record<VideoErrorCode, string>,
-    suffix: { cut: 'extrait', compress: 'compresse', gif: '' },
+    suffix: { cut: 'extrait', compress: 'compresse', gif: '', mute: 'sans-son', audio: '' } satisfies Record<VideoToolMode, string>,
   },
 };
 
@@ -245,7 +277,7 @@ interface Result {
                  [disabled]="working()" (change)="onPick($any($event.target))" />
         </label>
 
-        @if (mode() !== 'compress') {
+        @if (hasSelection()) {
           <fieldset class="video-tool__range">
             <div class="tool__grid">
               <div class="field">
@@ -317,6 +349,44 @@ interface Result {
             }
             @if (estimate(); as e) {
               <p class="hint">{{ t().estimate(bytes(e.bytes), e.pct) }}</p>
+            }
+          }
+          @case ('mute') {
+            <p class="hint">{{ t().muteInfo }}</p>
+          }
+          @case ('audio') {
+            <fieldset class="pdf-tool__options">
+              <legend class="field__label">{{ t().audioFormat }}</legend>
+              <div class="segmented" role="radiogroup" [attr.aria-label]="t().audioFormat">
+                @for (f of audioFormats; track f) {
+                  <button type="button" role="radio" [attr.aria-checked]="audioFormat() === f" [class.is-active]="audioFormat() === f"
+                          (click)="setAudioFormat(f)">{{ t().audioFormats[f] }}</button>
+                }
+              </div>
+              <p class="hint">
+                @switch (audioFormat()) {
+                  @case ('mp3') { {{ t().audioHints.mp3 }} }
+                  @case ('wav') { {{ t().audioHints.wav }} }
+                  @case ('original') {
+                    @if (originalExt(); as ext) { {{ t().audioHints.original(v.info.audioCodec ?? '', ext) }} } @else { {{ t().originalUnavailable }} }
+                  }
+                }
+              </p>
+            </fieldset>
+            @if (audioFormat() === 'mp3') {
+              <div class="tool__grid">
+                <div class="field">
+                  <label class="field__label" for="mp3-bitrate">{{ t().bitrate }}</label>
+                  <select id="mp3-bitrate" class="input" (change)="setBitrate(+$any($event.target).value)">
+                    @for (b of mp3Bitrates; track b) {
+                      <option [value]="b" [selected]="b === bitrate()">{{ t().bitrates[b] }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+              @if (selection(); as s) {
+                <p class="hint">{{ t().audioEstimate(bytes(mp3Estimate(s.end - s.start))) }}</p>
+              }
             }
           }
           @case ('gif') {
@@ -407,6 +477,8 @@ export class VideoToolsComponent implements OnDestroy {
   protected readonly levels: CompressLevel[] = ['strong', 'balanced', 'light'];
   protected readonly gifWidths: GifWidth[] = [320, 480, 640];
   protected readonly gifFpsOptions: GifFps[] = [10, 15];
+  protected readonly audioFormats: AudioFormat[] = ['mp3', 'original', 'wav'];
+  protected readonly mp3Bitrates: Mp3Bitrate[] = [128, 192, 320];
 
   protected readonly video = signal<Loaded | null>(null);
   protected readonly opening = signal(false);
@@ -418,6 +490,8 @@ export class VideoToolsComponent implements OnDestroy {
   protected readonly resolution = signal<Resolution>('original');
   protected readonly gifWidth = signal<GifWidth>(480);
   protected readonly gifFps = signal<GifFps>(10);
+  protected readonly audioFormat = signal<AudioFormat>('mp3');
+  protected readonly bitrate = signal<Mp3Bitrate>(192);
   protected readonly working = signal(false);
   protected readonly progress = signal(0);
   protected readonly error = signal('');
@@ -425,7 +499,18 @@ export class VideoToolsComponent implements OnDestroy {
   protected readonly result = signal<Result | null>(null);
   protected readonly dragOver = signal(false);
 
-  protected readonly icon = computed(() => (this.mode() === 'gif' ? 'video-gif' : this.mode() === 'compress' ? 'video-compress' : 'video-cut'));
+  private static readonly ICONS: Record<VideoToolMode, string> = {
+    cut: 'video-cut',
+    compress: 'video-compress',
+    gif: 'video-gif',
+    mute: 'video-mute',
+    audio: 'audio-extract',
+  };
+  protected readonly icon = computed(() => VideoToolsComponent.ICONS[this.mode()]);
+  /** Modes that work on a start / end passage. */
+  protected readonly hasSelection = computed(() => this.mode() === 'cut' || this.mode() === 'gif' || this.mode() === 'audio');
+  /** Extension of the audio track copied as is, null when it cannot be copied. */
+  protected readonly originalExt = computed(() => originalAudioExtension(this.video()?.info.audioCodec ?? null));
   protected readonly percent = computed(() => Math.min(100, Math.floor(this.progress() * 100)));
 
   /** Resolutions offered: only those smaller than the video. */
@@ -437,7 +522,7 @@ export class VideoToolsComponent implements OnDestroy {
 
   private readonly checked = computed(() => {
     const v = this.video();
-    if (!v || this.mode() === 'compress') return null;
+    if (!v || !this.hasSelection()) return null;
     return checkSelection(this.startText(), this.endText(), v.info.duration, this.mode() === 'gif' ? MAX_GIF_SECONDS : Infinity);
   });
   protected readonly selection = computed(() => {
@@ -494,8 +579,18 @@ export class VideoToolsComponent implements OnDestroy {
   });
 
   protected readonly canRun = computed(() => {
-    if (this.working() || !this.video()) return false;
-    return this.mode() === 'compress' || !!this.selection();
+    const v = this.video();
+    if (this.working() || !v) return false;
+    switch (this.mode()) {
+      case 'compress':
+        return true;
+      case 'mute':
+        return v.info.hasAudio;
+      case 'audio':
+        return v.info.hasAudio && !!this.selection() && (this.audioFormat() !== 'original' || !!this.originalExt());
+      default:
+        return !!this.selection();
+    }
   });
 
   private abort: AbortController | null = null;
@@ -537,6 +632,10 @@ export class VideoToolsComponent implements OnDestroy {
     this.opening.set(true);
     try {
       const info = await (await loadOps()).probeVideo(file);
+      if (!info.hasAudio && (this.mode() === 'mute' || this.mode() === 'audio')) {
+        this.fail(t.errors['no-audio'], tool);
+        return;
+      }
       this.release();
       this.noPreview.set(false);
       this.video.set({ file, url: URL.createObjectURL(file), info });
@@ -617,6 +716,20 @@ export class VideoToolsComponent implements OnDestroy {
     this.clearResult();
   }
 
+  protected setAudioFormat(value: AudioFormat): void {
+    this.audioFormat.set(value);
+    this.clearResult();
+  }
+
+  protected setBitrate(value: number): void {
+    this.bitrate.set(value === 128 || value === 320 ? value : 192);
+    this.clearResult();
+  }
+
+  protected mp3Estimate(duration: number): number {
+    return mp3Bytes(this.bitrate(), duration);
+  }
+
   protected setGifFps(value: number): void {
     this.gifFps.set(value === 15 ? 15 : 10);
     this.clearResult();
@@ -644,13 +757,17 @@ export class VideoToolsComponent implements OnDestroy {
       const ops = await loadOps();
       const s = this.selection();
       const out =
-        mode === 'cut' && s
+        mode === 'mute'
+          ? await ops.muteVideo(v.file, onProgress, abort.signal)
+          : mode === 'audio' && s
+            ? await ops.extractAudio(v.file, v.info, { start: s.start, end: s.end, format: this.audioFormat(), bitrate: this.bitrate() }, onProgress, abort.signal)
+            : mode === 'cut' && s
           ? await ops.cutVideo(v.file, { start: s.start, end: s.end, mute: this.mute() }, onProgress, abort.signal)
           : mode === 'gif' && s
             ? await ops.videoToGif(v.file, v.info, { start: s.start, end: s.end, width: this.gifWidth(), fps: this.gifFps() }, onProgress, abort.signal)
             : await ops.compressVideo(v.file, v.info, { level: this.level(), resolution: this.resolution(), mute: this.mute() }, onProgress, abort.signal);
       const base = baseName(v.file.name);
-      const name = mode === 'gif' ? `${base}.gif` : outputName(base, t.suffix[mode], out.extension);
+      const name = mode === 'gif' || mode === 'audio' ? `${base}.${out.extension}` : outputName(base, t.suffix[mode], out.extension);
       this.result.set({
         blob: out.blob,
         name,

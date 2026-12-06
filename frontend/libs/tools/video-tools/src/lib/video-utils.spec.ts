@@ -9,6 +9,8 @@ import {
   gifDelays,
   gifSize,
   isVideoFile,
+  mp3Bytes,
+  originalAudioExtension,
   outputName,
   parseTime,
   targetSize,
@@ -142,5 +144,22 @@ describe('file names', () => {
   it('builds download names', () => {
     expect(outputName(baseName('Holiday 2026.MOV'), 'cut', '.mp4')).toBe('Holiday 2026-cut.mp4');
     expect(baseName('.mp4')).toBe('video');
+  });
+});
+
+describe('audio helpers', () => {
+  it.each([
+    ['aac', 'm4a'],
+    ['mp3', 'mp3'],
+    ['opus', 'opus'],
+    ['vorbis', 'ogg'],
+    ['flac', 'flac'],
+    ['pcm-s16', 'wav'],
+    ['ac3', null],
+    [null, null],
+  ])('copies %s into .%s', (codec, ext) => expect(originalAudioExtension(codec)).toBe(ext));
+
+  it('computes the size of a constant-bitrate MP3', () => {
+    expect(mp3Bytes(192, 60)).toBe(1_440_000);
   });
 });

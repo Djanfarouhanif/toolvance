@@ -340,3 +340,217 @@ export const videoToGifContent: Record<Lang, ToolContent> = {
     ],
   },
 };
+
+export const muteVideoContent: Record<Lang, ToolContent> = {
+  en: {
+    title: `Remove Audio from Video`,
+    metaTitle: `Remove Audio from Video Online, Free | Toolvance`,
+    metaDescription: `Mute a video in seconds: the sound is removed and the image is copied without re-encoding, so quality is unchanged. Free, private, nothing uploaded.`,
+    tagline: `Drop a video and get the same video without its sound. The image is not touched, and nothing is uploaded.`,
+    sections: [
+      {
+        heading: `What this tool does`,
+        paragraphs: [
+          `This tool removes the sound track from a video. The image is copied as it is, without being decoded or re-encoded, so the result has exactly the same quality as the original and is ready in a moment, even for a long video. MP4 and MOV files give an MP4; WebM files stay WebM.`,
+          `Common reasons are background noise or private conversations captured while filming, music you do not have the right to publish, a clip meant to play silently on a website or in a presentation, or a video you want to put new music or a voice-over on in an editor.`,
+        ],
+      },
+      {
+        heading: `How to remove the sound from a video`,
+        ordered: true,
+        list: [
+          `Drop your video on the area above, or click to choose it.`,
+          `Check the video in the player. Its duration, resolution and size are shown underneath.`,
+          `Click Remove audio. The silent video is downloaded as name-muted.mp4 (or .webm).`,
+        ],
+      },
+      {
+        heading: `Privacy: the video stays on your device`,
+        paragraphs: [PRIVACY_EN],
+      },
+      {
+        heading: `Limits and good to know`,
+        list: [
+          FORMATS_EN,
+          `All audio tracks are removed, including secondary languages and commentaries. Subtitles are not kept either.`,
+          `The file gets lighter by the weight of the sound, usually a few percent: the image makes up most of a video. To reduce the size further, use the video compressor.`,
+          `To keep the sound but drop part of the video, use the video cutter instead; it also has a Remove the sound option for a silent clip.`,
+          BROWSER_EN,
+        ],
+      },
+    ],
+    faq: [
+      { q: `Is it free? Is there a watermark?`, a: `It is free, without an account, and no watermark is added.` },
+      { q: `Will the image quality change?`, a: `No. The image is copied without re-encoding, bit for bit, so the video looks exactly the same as the original.` },
+      { q: `Is my video uploaded?`, a: `No. The sound is removed by your browser, on your device. Toolvance never receives the video.` },
+      { q: `Can I remove only part of the sound, or lower its volume?`, a: `No, this tool removes all of the sound. To silence only a passage or adjust the volume, use a video editor such as Clipchamp on Windows, iMovie on a Mac or the editor of your phone.` },
+      { q: `Can I keep the sound as a separate file?`, a: `Yes: use Extract Audio from Video first to save the sound as an MP3, then remove it here.` },
+    ],
+  },
+  fr: {
+    title: `Supprimer le son d'une vidéo`,
+    metaTitle: `Supprimer le son d'une vidéo en ligne, gratuit | Toolvance`,
+    metaDescription: `Rendez une vidéo muette en quelques secondes : le son est retiré et l'image copiée sans réencodage, la qualité ne change pas. Gratuit, privé, sans envoi.`,
+    tagline: `Déposez une vidéo et récupérez la même vidéo sans son. L'image n'est pas modifiée, et rien n'est envoyé.`,
+    sections: [
+      {
+        heading: `À quoi sert cet outil`,
+        paragraphs: [
+          `Cet outil retire la piste son d'une vidéo. L'image est copiée telle quelle, sans être décodée ni réencodée : le résultat a exactement la même qualité que l'original et il est prêt en un instant, même pour une longue vidéo. Les fichiers MP4 et MOV donnent un MP4 ; les fichiers WebM restent en WebM.`,
+          `Raisons courantes : un bruit de fond ou une conversation privée enregistrés pendant le tournage, une musique que vous n'avez pas le droit de publier, un extrait destiné à tourner sans son sur un site ou dans une présentation, ou une vidéo sur laquelle vous voulez poser une nouvelle musique ou une voix off dans un logiciel de montage.`,
+        ],
+      },
+      {
+        heading: `Supprimer le son d'une vidéo, étape par étape`,
+        ordered: true,
+        list: [
+          `Déposez votre vidéo dans la zone ci-dessus, ou cliquez pour la choisir.`,
+          `Vérifiez la vidéo dans le lecteur. Sa durée, sa résolution et son poids s'affichent en dessous.`,
+          `Cliquez sur Supprimer le son. La vidéo muette est téléchargée sous le nom nom-sans-son.mp4 (ou .webm).`,
+        ],
+      },
+      {
+        heading: `Confidentialité : la vidéo reste sur votre appareil`,
+        paragraphs: [PRIVACY_FR],
+      },
+      {
+        heading: `Limites et bon à savoir`,
+        list: [
+          FORMATS_FR,
+          `Toutes les pistes audio sont retirées, y compris les autres langues et les commentaires. Les sous-titres ne sont pas conservés non plus.`,
+          `Le fichier s'allège du poids du son, en général quelques pour cent : c'est l'image qui fait l'essentiel du poids d'une vidéo. Pour réduire davantage, utilisez le compresseur vidéo.`,
+          `Pour garder le son mais retirer une partie de la vidéo, utilisez plutôt l'outil Couper une vidéo ; il propose aussi une option Supprimer le son pour un extrait muet.`,
+          BROWSER_FR,
+        ],
+      },
+    ],
+    faq: [
+      { q: `Est-ce gratuit ? Y a-t-il un filigrane ?`, a: `C'est gratuit, sans compte, et aucun filigrane n'est ajouté.` },
+      { q: `La qualité de l'image va-t-elle changer ?`, a: `Non. L'image est copiée sans réencodage, à l'identique : la vidéo est exactement la même que l'original.` },
+      { q: `Ma vidéo est-elle envoyée sur Internet ?`, a: `Non. Le son est retiré par votre navigateur, sur votre appareil. Toolvance ne reçoit jamais la vidéo.` },
+      { q: `Puis-je retirer seulement une partie du son, ou baisser le volume ?`, a: `Non, cet outil retire tout le son. Pour couper le son d'un seul passage ou régler le volume, utilisez un logiciel de montage comme Clipchamp sous Windows, iMovie sur Mac ou l'éditeur de votre téléphone.` },
+      { q: `Puis-je garder le son dans un fichier à part ?`, a: `Oui : utilisez d'abord l'outil Extraire l'audio d'une vidéo pour enregistrer le son en MP3, puis retirez-le ici.` },
+    ],
+  },
+};
+
+export const extractAudioContent: Record<Lang, ToolContent> = {
+  en: {
+    title: `Extract Audio from Video`,
+    metaTitle: `Extract Audio from Video to MP3, Free | Toolvance`,
+    metaDescription: `Save the sound of a video as MP3, WAV or the original audio track, whole or just a passage. Free, no sign-up, and the video never leaves your browser.`,
+    tagline: `Turn the sound of a video into an audio file: MP3, WAV or the original track, without uploading anything.`,
+    sections: [
+      {
+        heading: `What this tool does`,
+        paragraphs: [
+          `This tool saves the sound of a video as an audio file. You can keep the whole sound track or only a passage, and choose between three formats.`,
+          `It is useful to listen to a recorded talk, lesson or meeting on the go, to send an interview to a transcription service, to keep the music of a video you made, or to work on the sound alone in an audio editor.`,
+        ],
+      },
+      {
+        heading: `Which format to choose`,
+        list: [
+          `MP3: plays on every phone, computer, car radio and editing software. The sound is re-encoded at the quality you choose: 128 kbit/s is plenty for speech, 192 kbit/s suits music, 320 kbit/s is the highest MP3 quality.`,
+          `Original: the sound track is copied as it is, without any loss and almost instantly. Phone videos usually contain AAC sound, saved as an .m4a file that plays on all recent devices; WebM videos give an .opus or .ogg file.`,
+          `WAV: uncompressed sound, accepted by every audio editor and transcription tool, but heavy, about 10 MB per minute in stereo.`,
+        ],
+      },
+      {
+        heading: `How to extract the audio`,
+        ordered: true,
+        list: [
+          `Drop your video on the area above, or click to choose it. The whole duration is selected.`,
+          `To keep only a passage, set the start and the end by typing the times or with Set to current position while the video is paused.`,
+          `Choose MP3, Original or WAV. For MP3, choose the quality; the estimated size is shown.`,
+          `Click Extract audio. The audio file is downloaded with the name of the video.`,
+        ],
+      },
+      {
+        heading: `Privacy: the video stays on your device`,
+        paragraphs: [
+          PRIVACY_EN,
+          `MP3 encoding uses LAME, the reference open-source MP3 encoder, compiled to run in your browser. It is downloaded only when you choose MP3.`,
+        ],
+      },
+      {
+        heading: `Limits and good to know`,
+        list: [
+          FORMATS_EN,
+          `Only the main sound track is extracted. Videos with several languages or a commentary track give the first one.`,
+          `Re-encoding cannot add quality: converting a low-quality sound to 320 kbit/s gives a heavier file, not a better one. Choose Original to keep the sound exactly as it is.`,
+          `Some codecs, such as the AC-3 sound of certain films, cannot be copied into a common audio file; the tool then suggests MP3 or WAV.`,
+          `Only extract audio from videos you made or are allowed to reuse.`,
+          BROWSER_EN,
+        ],
+      },
+    ],
+    faq: [
+      { q: `Is it free?`, a: `Yes, without an account and without a daily limit.` },
+      { q: `Is my video uploaded?`, a: `No. The sound is extracted and encoded by your browser. Toolvance never receives the video or the audio.` },
+      { q: `Which MP3 quality should I choose?`, a: `192 kbit/s for music and general use. 128 kbit/s is enough for speech, lessons and podcasts, and gives smaller files. 320 kbit/s only makes sense if the original sound is of very high quality.` },
+      { q: `What is the difference between MP3 and Original?`, a: `Original copies the sound as it is, without loss and almost instantly, but its format depends on the video (often .m4a). MP3 is re-encoded, takes a little longer and loses a little quality, but plays absolutely everywhere.` },
+      { q: `Can I extract the audio of only one passage?`, a: `Yes. Set the start and the end before extracting; only that passage is saved.` },
+      { q: `Can I extract audio from a YouTube video?`, a: `The tool works with video files on your device. Downloading videos from YouTube is not allowed by its terms of service, except where YouTube offers it.` },
+    ],
+  },
+  fr: {
+    title: `Extraire l'audio d'une vidéo`,
+    metaTitle: `Extraire l'audio d'une vidéo en MP3, gratuit | Toolvance`,
+    metaDescription: `Enregistrez le son d'une vidéo en MP3, en WAV ou dans son format d'origine, en entier ou un passage. Gratuit, sans inscription, sans envoi de la vidéo.`,
+    tagline: `Transformez le son d'une vidéo en fichier audio : MP3, WAV ou piste d'origine, sans rien envoyer.`,
+    sections: [
+      {
+        heading: `À quoi sert cet outil`,
+        paragraphs: [
+          `Cet outil enregistre le son d'une vidéo dans un fichier audio. Vous pouvez garder toute la bande son ou un seul passage, et choisir entre trois formats.`,
+          `C'est utile pour écouter une conférence, un cours ou une réunion enregistrés en déplacement, pour envoyer une interview à un service de transcription, pour garder la musique d'une vidéo que vous avez faite, ou pour travailler le son seul dans un logiciel audio.`,
+        ],
+      },
+      {
+        heading: `Quel format choisir`,
+        list: [
+          `MP3 : se lit sur tous les téléphones, ordinateurs, autoradios et logiciels de montage. Le son est réencodé dans la qualité choisie : 128 kbit/s suffisent largement pour la voix, 192 kbit/s conviennent à la musique, 320 kbit/s est la meilleure qualité MP3.`,
+          `Original : la piste son est copiée telle quelle, sans aucune perte et presque instantanément. Les vidéos de téléphone contiennent en général un son AAC, enregistré dans un fichier .m4a lisible sur tous les appareils récents ; les vidéos WebM donnent un fichier .opus ou .ogg.`,
+          `WAV : son non compressé, accepté par tous les logiciels audio et outils de transcription, mais lourd, environ 10 Mo par minute en stéréo.`,
+        ],
+      },
+      {
+        heading: `Extraire l'audio, étape par étape`,
+        ordered: true,
+        list: [
+          `Déposez votre vidéo dans la zone ci-dessus, ou cliquez pour la choisir. Toute la durée est sélectionnée.`,
+          `Pour ne garder qu'un passage, réglez le début et la fin en tapant les temps ou avec Position actuelle pendant que la vidéo est en pause.`,
+          `Choisissez MP3, Original ou WAV. Pour le MP3, choisissez la qualité ; le poids estimé s'affiche.`,
+          `Cliquez sur Extraire l'audio. Le fichier audio est téléchargé avec le nom de la vidéo.`,
+        ],
+      },
+      {
+        heading: `Confidentialité : la vidéo reste sur votre appareil`,
+        paragraphs: [
+          PRIVACY_FR,
+          `L'encodage MP3 utilise LAME, l'encodeur MP3 open source de référence, compilé pour fonctionner dans votre navigateur. Il n'est téléchargé que si vous choisissez le MP3.`,
+        ],
+      },
+      {
+        heading: `Limites et bon à savoir`,
+        list: [
+          FORMATS_FR,
+          `Seule la piste son principale est extraite. Les vidéos avec plusieurs langues ou une piste de commentaire donnent la première.`,
+          `Réencoder n'ajoute pas de qualité : convertir un son de faible qualité en 320 kbit/s donne un fichier plus lourd, pas meilleur. Choisissez Original pour garder le son exactement tel quel.`,
+          `Certains codecs, comme le son AC-3 de certains films, ne peuvent pas être copiés dans un fichier audio courant ; l'outil propose alors le MP3 ou le WAV.`,
+          `N'extrayez l'audio que de vidéos que vous avez faites ou que vous avez le droit de réutiliser.`,
+          BROWSER_FR,
+        ],
+      },
+    ],
+    faq: [
+      { q: `Est-ce gratuit ?`, a: `Oui, sans compte et sans limite quotidienne.` },
+      { q: `Ma vidéo est-elle envoyée sur Internet ?`, a: `Non. Le son est extrait et encodé par votre navigateur. Toolvance ne reçoit jamais ni la vidéo ni l'audio.` },
+      { q: `Quelle qualité MP3 choisir ?`, a: `192 kbit/s pour la musique et un usage général. 128 kbit/s suffisent pour la voix, les cours et les podcasts, avec des fichiers plus légers. 320 kbit/s n'a d'intérêt que si le son d'origine est de très haute qualité.` },
+      { q: `Quelle différence entre MP3 et Original ?`, a: `Original copie le son tel quel, sans perte et presque instantanément, mais son format dépend de la vidéo (souvent .m4a). Le MP3 est réencodé, prend un peu plus de temps et perd un peu de qualité, mais se lit absolument partout.` },
+      { q: `Puis-je extraire l'audio d'un seul passage ?`, a: `Oui. Réglez le début et la fin avant l'extraction : seul ce passage est enregistré.` },
+      { q: `Puis-je extraire l'audio d'une vidéo YouTube ?`, a: `L'outil fonctionne avec des fichiers vidéo présents sur votre appareil. Télécharger des vidéos YouTube n'est pas autorisé par ses conditions d'utilisation, sauf quand YouTube le propose.` },
+    ],
+  },
+};

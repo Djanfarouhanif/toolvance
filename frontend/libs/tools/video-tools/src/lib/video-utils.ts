@@ -13,8 +13,11 @@ export type CompressLevel = 'strong' | 'balanced' | 'light';
 export type Resolution = 'original' | 1080 | 720 | 480;
 export type GifWidth = 320 | 480 | 640;
 export type GifFps = 10 | 15;
+/** Extract audio: MP3 (re-encoded), the original track copied as is, or uncompressed WAV. */
+export type AudioFormat = 'mp3' | 'original' | 'wav';
+export type Mp3Bitrate = 128 | 192 | 320;
 
-export type VideoErrorCode = 'unsupported' | 'no-video' | 'undecodable' | 'no-encoder' | 'too-large' | 'unknown';
+export type VideoErrorCode = 'unsupported' | 'no-video' | 'no-audio' | 'undecodable' | 'no-encoder' | 'too-large' | 'unknown';
 
 export class VideoToolError extends Error {
   constructor(readonly code: VideoErrorCode) {
@@ -30,6 +33,8 @@ export interface VideoInfo {
   width: number;
   height: number;
   hasAudio: boolean;
+  /** Codec of the main audio track ("aac", "opus"…), null when there is none or it is unknown. */
+  audioCodec: string | null;
   /** Average frame rate, when it could be measured. */
   fps: number | null;
   /** Average video bitrate in bits per second, when it could be measured. */
@@ -178,4 +183,24 @@ export function gifDelays(count: number, fps: number): number[] {
     elapsed = next;
   }
   return delays;
+}
+
+/**
+ * File extension for the audio track copied without re-encoding, or null when
+ * the codec has no common audio-only file type (the user then picks MP3 or WAV).
+ */
+export function originalAudioExtension(codec: string | null): string | null {
+  if (!codec) return null;
+  if (codec === 'aac') return 'm4a';
+  if (codec === 'mp3') return 'mp3';
+  if (codec === 'opus') return 'opus';
+  if (codec === 'vorbis') return 'ogg';
+  if (codec === 'flac') return 'flac';
+  if (codec.startsWith('pcm-') || codec === 'ulaw' || codec === 'alaw') return 'wav';
+  return null;
+}
+
+/** Size of an MP3 at a constant bitrate (kbit/s), in bytes. */
+export function mp3Bytes(bitrateKbps: number, duration: number): number {
+  return Math.round((bitrateKbps * 1000 * duration) / 8);
 }

@@ -18,7 +18,9 @@ export type ToolId =
   | 'image-to-pdf'
   | 'video-cutter'
   | 'video-compressor'
-  | 'video-to-gif';
+  | 'video-to-gif'
+  | 'mute-video'
+  | 'extract-audio';
 
 export interface Faq {
   q: string;

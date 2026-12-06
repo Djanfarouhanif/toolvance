@@ -26,6 +26,8 @@ export const UI = {
       'video-cutter': 'Video Cutter',
       'video-compressor': 'Video Compressor',
       'video-to-gif': 'Video to GIF',
+      'mute-video': 'Remove Audio from Video',
+      'extract-audio': 'Extract Audio from Video',
     },
     toolSummaries: {
       'word-counter': 'Words, characters, sentences, reading and speaking time — live as you type.',
@@ -42,6 +44,8 @@ export const UI = {
       'video-cutter': 'Keep only the part of a video you need, from a start to an end time.',
       'video-compressor': 'Make a video lighter to send or share, without uploading it.',
       'video-to-gif': 'Turn a short passage of a video into an animated GIF that loops.',
+      'mute-video': 'Remove the sound from a video in a moment, without touching the image.',
+      'extract-audio': 'Save the sound of a video as an MP3, WAV or original audio file.',
     },
     categories: { text: 'Text', generators: 'Generators', developer: 'Developers', images: 'Images', pdf: 'PDF', video: 'Video' },
     home: {
@@ -262,6 +266,8 @@ export const UI = {
       'video-cutter': 'Couper une vidéo',
       'video-compressor': 'Compresser une vidéo',
       'video-to-gif': 'Vidéo en GIF',
+      'mute-video': "Supprimer le son d'une vidéo",
+      'extract-audio': "Extraire l'audio d'une vidéo",
     },
     toolSummaries: {
       'word-counter': 'Mots, caractères, phrases, temps de lecture et de parole, en direct.',
@@ -278,6 +284,8 @@ export const UI = {
       'video-cutter': "Gardez seulement le passage utile d'une vidéo, d'un début à une fin.",
       'video-compressor': "Allégez une vidéo pour l'envoyer ou la partager, sans la mettre en ligne.",
       'video-to-gif': "Transformez un court passage d'une vidéo en GIF animé qui tourne en boucle.",
+      'mute-video': "Retirez le son d'une vidéo en un instant, sans toucher à l'image.",
+      'extract-audio': "Enregistrez le son d'une vidéo en MP3, en WAV ou dans son format d'origine.",
     },
     categories: { text: 'Texte', generators: 'Générateurs', developer: 'Développeurs', images: 'Images', pdf: 'PDF', video: 'Vidéo' },
     home: {

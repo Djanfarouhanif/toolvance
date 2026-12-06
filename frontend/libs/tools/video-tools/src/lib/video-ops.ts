@@ -2,7 +2,8 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./gifenc.d.ts" />
 // Video processing, loaded on demand by the component (Mediabunny is about
-// 400 KB). Everything runs in the browser with WebCodecs: no upload, no wasm.
+// 400 KB). Everything runs in the browser with WebCodecs: no upload. Only the
+// MP3 encoder (LAME compiled to WebAssembly) is loaded separately, when needed.
 import { GIFEncoder, applyPalette, quantize } from 'gifenc';
 import {
   ALL_FORMATS,
@@ -11,24 +12,32 @@ import {
   CanvasSink,
   Conversion,
   ConversionCanceledError,
+  type AudioCodec,
   type DiscardedTrack,
+  FlacOutputFormat,
   Input,
   type InputVideoTrack,
   MatroskaInputFormat,
   MkvOutputFormat,
+  Mp3OutputFormat,
   Mp4OutputFormat,
+  OggOutputFormat,
   Output,
   type OutputFormat,
   Quality,
   type VideoCodec,
+  WavOutputFormat,
   WebMOutputFormat,
+  canEncodeAudio,
   getFirstEncodableAudioCodec,
   getFirstEncodableVideoCodec,
 } from 'mediabunny';
 import {
+  AudioFormat,
   CompressLevel,
   GifFps,
   GifWidth,
+  Mp3Bitrate,
   Resolution,
   VideoInfo,
   VideoToolError,
@@ -37,6 +46,7 @@ import {
   frameTimestamps,
   gifDelays,
   gifSize,
+  originalAudioExtension,
   targetSize,
 } from './video-utils';
 
@@ -99,6 +109,7 @@ export async function probeVideo(file: Blob): Promise<VideoInfo> {
       width,
       height,
       hasAudio: !!audio,
+      audioCodec: audio ? await audio.getCodec().catch(() => null) : null,
       fps: finite(stats?.averagePacketRate),
       videoBitrate: finite(stats?.averageBitrate),
     };
@@ -284,6 +295,138 @@ export async function videoToGif(
     if (e instanceof VideoToolError || e instanceof CanceledError) throw e;
     if (e instanceof RangeError) throw new VideoToolError('too-large');
     throw new VideoToolError('undecodable');
+  } finally {
+    input.dispose();
+  }
+}
+
+/**
+ * Removes the sound from a video. The image is copied as it is, without
+ * re-encoding, so it is fast and lossless; the container is kept.
+ */
+export async function muteVideo(file: Blob, onProgress: Progress, signal: AbortSignal): Promise<VideoResult> {
+  const input = open(file);
+  try {
+    await videoTrack(input);
+    const format = await outputFormatFor(input);
+    const target = new BufferTarget();
+    const output = new Output({ format, target });
+    const conversion = await Conversion.init({
+      input,
+      output,
+      tracks: 'primary',
+      audio: { discard: true },
+      showWarnings: false,
+    });
+    return await run(conversion, target, format, onProgress, signal);
+  } finally {
+    input.dispose();
+  }
+}
+
+let mp3EncoderReady: Promise<void> | null = null;
+
+/** Browsers cannot encode MP3 natively: load the LAME (WebAssembly) encoder once. */
+function ensureMp3Encoder(): Promise<void> {
+  mp3EncoderReady ??= (async () => {
+    if (await canEncodeAudio('mp3')) return;
+    const { registerMp3Encoder } = await import('@mediabunny/mp3-encoder');
+    registerMp3Encoder();
+  })().catch((e) => {
+    mp3EncoderReady = null;
+    throw e;
+  });
+  return mp3EncoderReady;
+}
+
+/** Output container for the original audio codec, copied without re-encoding. */
+function originalAudioFormat(codec: string | null): { format: OutputFormat; extension: string; mime: string } | null {
+  const extension = originalAudioExtension(codec);
+  switch (extension) {
+    case 'm4a':
+      return { format: new Mp4OutputFormat({ fastStart: 'in-memory' }), extension, mime: 'audio/mp4' };
+    case 'mp3':
+      return { format: new Mp3OutputFormat(), extension, mime: 'audio/mpeg' };
+    case 'opus':
+      return { format: new OggOutputFormat(), extension, mime: 'audio/ogg' };
+    case 'ogg':
+      return { format: new OggOutputFormat(), extension, mime: 'audio/ogg' };
+    case 'flac':
+      return { format: new FlacOutputFormat(), extension, mime: 'audio/flac' };
+    case 'wav':
+      return { format: new WavOutputFormat(), extension, mime: 'audio/wav' };
+    default:
+      return null;
+  }
+}
+
+/**
+ * Saves the sound of a video (or of a passage) as an audio file: MP3, the
+ * original track copied without loss, or uncompressed WAV.
+ */
+export async function extractAudio(
+  file: Blob,
+  info: VideoInfo,
+  options: { start: number; end: number; format: AudioFormat; bitrate: Mp3Bitrate },
+  onProgress: Progress,
+  signal: AbortSignal,
+): Promise<VideoResult> {
+  if (!info.hasAudio) throw new VideoToolError('no-audio');
+  let format: OutputFormat;
+  let extension: string;
+  let mime: string;
+  let codec: AudioCodec | undefined;
+  let quality: Quality | undefined;
+  if (options.format === 'mp3') {
+    try {
+      await ensureMp3Encoder();
+    } catch {
+      throw new VideoToolError('no-encoder');
+    }
+    format = new Mp3OutputFormat();
+    extension = 'mp3';
+    mime = 'audio/mpeg';
+    codec = 'mp3';
+    quality = new Quality({ bitrate: options.bitrate * 1000 });
+  } else if (options.format === 'wav') {
+    format = new WavOutputFormat();
+    extension = 'wav';
+    mime = 'audio/wav';
+    codec = 'pcm-s16';
+  } else {
+    const original = originalAudioFormat(info.audioCodec);
+    if (!original) throw new VideoToolError('no-encoder');
+    ({ format, extension, mime } = original);
+  }
+  const input = open(file);
+  try {
+    let readable = false;
+    try {
+      readable = await input.canRead();
+    } catch {
+      readable = false;
+    }
+    if (!readable) throw new VideoToolError('unsupported');
+    if (!(await input.getPrimaryAudioTrack())) throw new VideoToolError('no-audio');
+    const target = new BufferTarget();
+    const output = new Output({ format, target });
+    // The whole file: no trim, so a lossless copy keeps every packet.
+    const whole = options.start <= 0 && options.end >= info.duration;
+    const conversion = await Conversion.init({
+      input,
+      output,
+      tracks: 'primary',
+      video: { discard: true },
+      audio: codec ? { codec, quality } : {},
+      trim: whole ? undefined : { start: options.start, end: options.end },
+      showWarnings: false,
+    });
+    if (!conversion.isValid) {
+      const audio = conversion.discardedTracks.find((d) => d.track.type === 'audio');
+      throw new VideoToolError(audio?.reason === 'undecodable_source_codec' ? 'undecodable' : 'no-encoder');
+    }
+    const result = await run(conversion, target, format, onProgress, signal);
+    return { blob: new Blob([result.blob], { type: mime }), extension, audioDropped: false };
   } finally {
     input.dispose();
   }

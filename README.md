@@ -27,10 +27,12 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 | Image en PDF | `/en/image-to-pdf` | `/fr/image-en-pdf` | JPG/PNG intégrés sans recompression, orientation EXIF corrigée, WebP converti en JPEG, A4 / Letter / taille de l'image |
 | Couper une vidéo | `/en/video-cutter` | `/fr/couper-video` | Mediabunny + WebCodecs (chargés à la demande), MP4/MOV/WebM/MKV jusqu'à 1 Go, copie sans réencodage hors points de coupe, conteneur conservé, option sans son |
 | Compresser une vidéo | `/en/video-compressor` | `/fr/compresser-video` | Réencodage MP4 (H.264 si possible, AAC/Opus), 3 niveaux, résolution 1080p/720p/480p, débit plafonné sous celui de la source, estimation du poids |
+| Supprimer le son | `/en/remove-audio-from-video` | `/fr/supprimer-son-video` | Piste audio retirée, image copiée sans réencodage, conteneur conservé |
+| Extraire l'audio | `/en/extract-audio-from-video` | `/fr/extraire-audio-video` | MP3 (LAME en WebAssembly via `@mediabunny/mp3-encoder`, 128/192/320 kbit/s), piste d'origine copiée sans perte (M4A, Opus, OGG, FLAC), WAV ; vidéo entière ou passage |
 | Vidéo en GIF | `/en/video-to-gif` | `/fr/video-en-gif` | 20 s maximum, 320/480/640 px, 10 ou 15 img/s, palette de 256 couleurs par image (gifenc), délais exacts au centième |
 | Validateur de skill Claude | `/en/claude-skill-validator` | `/fr/validateur-skill-claude` | .zip ou SKILL.md, règles officielles d'Anthropic (port de `apps/skills/validation.py`, à garder synchronisé), .zip corrigé reconstruit dans le navigateur |
 
-S'y ajoutent 14 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **70 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
+S'y ajoutent 14 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **74 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
 
 La page **Outils recommandés** (`/en/recommended-tools`, `/fr/outils-recommandes`) liste les offres partenaires gérées dans le Django admin (app `offers` : liens de parrainage, code promo facultatif, dates de début et de fin, textes FR/EN). Elle est rendue à la demande, comme le blog. Les liens passent par `/api/v1/offers/<slug>/go/`, qui compte le clic (sans aucune donnée sur le visiteur) puis redirige vers le partenaire ; ils portent `rel="sponsored"` et la page affiche une mention de transparence.
 

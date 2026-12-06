@@ -27,6 +27,8 @@ export const TOOLS: ToolMeta[] = [
   { id: 'video-cutter', category: 'video', icon: 'video-cut', sensitive: false, related: ['video-compressor', 'video-to-gif'] },
   { id: 'video-compressor', category: 'video', icon: 'video-compress', sensitive: false, related: ['video-cutter', 'image-compressor'] },
   { id: 'video-to-gif', category: 'video', icon: 'video-gif', sensitive: false, related: ['video-cutter', 'video-compressor'] },
+  { id: 'mute-video', category: 'video', icon: 'video-mute', sensitive: false, related: ['extract-audio', 'video-cutter'] },
+  { id: 'extract-audio', category: 'video', icon: 'audio-extract', sensitive: false, related: ['mute-video', 'video-cutter'] },
   { id: 'skill-validator', category: 'developer', icon: 'file-check', sensitive: false, related: ['json-formatter', 'word-counter'] },
 ];
 

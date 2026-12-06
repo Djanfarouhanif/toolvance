@@ -64,6 +64,8 @@ import { WordCounterComponent } from '@toolvance/tools/word-counter';
           @case ('video-cutter') { <tv-video-tools mode="cut" [lang]="lang()" /> }
           @case ('video-compressor') { <tv-video-tools mode="compress" [lang]="lang()" /> }
           @case ('video-to-gif') { <tv-video-tools mode="gif" [lang]="lang()" /> }
+          @case ('mute-video') { <tv-video-tools mode="mute" [lang]="lang()" /> }
+          @case ('extract-audio') { <tv-video-tools mode="audio" [lang]="lang()" /> }
         }
       } @placeholder {
         <div class="tool tool--placeholder"><p class="hint">{{ t().tool.loading }}</p></div>
