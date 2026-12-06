@@ -10,6 +10,7 @@ import { ContentSectionsComponent, FaqListComponent, IconComponent } from '@tool
 import { InvoiceGeneratorComponent } from '@toolvance/tools/invoice-generator';
 import { ImageCompressorComponent } from '@toolvance/tools/image-compressor';
 import { PdfToolsComponent } from '@toolvance/tools/pdf-tools';
+import { VideoToolsComponent } from '@toolvance/tools/video-tools';
 import { JsonFormatterComponent } from '@toolvance/tools/json-formatter';
 import { PasswordGeneratorComponent } from '@toolvance/tools/password-generator';
 import { QrCodeGeneratorComponent } from '@toolvance/tools/qr-code-generator';
@@ -33,6 +34,7 @@ import { WordCounterComponent } from '@toolvance/tools/word-counter';
     SkillValidatorComponent,
     InvoiceGeneratorComponent,
     PdfToolsComponent,
+    VideoToolsComponent,
   ],
   template: `
     <section class="page-hero page-hero--tool">
@@ -59,6 +61,9 @@ import { WordCounterComponent } from '@toolvance/tools/word-counter';
           @case ('split-pdf') { <tv-pdf-tools mode="split" [lang]="lang()" /> }
           @case ('rotate-pdf') { <tv-pdf-tools mode="rotate" [lang]="lang()" /> }
           @case ('image-to-pdf') { <tv-pdf-tools mode="images" [lang]="lang()" /> }
+          @case ('video-cutter') { <tv-video-tools mode="cut" [lang]="lang()" /> }
+          @case ('video-compressor') { <tv-video-tools mode="compress" [lang]="lang()" /> }
+          @case ('video-to-gif') { <tv-video-tools mode="gif" [lang]="lang()" /> }
         }
       } @placeholder {
         <div class="tool tool--placeholder"><p class="hint">{{ t().tool.loading }}</p></div>

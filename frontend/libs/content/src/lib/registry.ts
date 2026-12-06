@@ -11,6 +11,7 @@ import { compressPdfGuide } from './guides/compress-pdf.guide';
 import { wordCountGuide } from './guides/word-count.guide';
 import { invoiceGeneratorContent } from './tools/invoice-generator.content';
 import { imageToPdfContent, mergePdfContent, rotatePdfContent, splitPdfContent } from './tools/pdf-tools.content';
+import { videoCompressorContent, videoCutterContent, videoToGifContent } from './tools/video-tools.content';
 import { imageCompressorContent } from './tools/image-compressor.content';
 import { jsonFormatterContent } from './tools/json-formatter.content';
 import { passwordGeneratorContent } from './tools/password-generator.content';
@@ -34,6 +35,9 @@ export const TOOL_CONTENT: Record<ToolId, Record<Lang, ToolContent>> = {
   'split-pdf': splitPdfContent,
   'rotate-pdf': rotatePdfContent,
   'image-to-pdf': imageToPdfContent,
+  'video-cutter': videoCutterContent,
+  'video-compressor': videoCompressorContent,
+  'video-to-gif': videoToGifContent,
 };
 
 /** Guides, in display order. */

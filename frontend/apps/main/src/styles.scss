@@ -1427,6 +1427,79 @@ select.input {
   }
 }
 
+/* Video tools: player, time selection, progress */
+.video-tool__stage {
+  background: #000;
+  &.is-over {
+    outline: 1.5px dashed var(--ink);
+    outline-offset: 6px;
+  }
+  .hint {
+    background: var(--paper);
+    margin: 0;
+    padding: 8px 0 0;
+  }
+}
+.video-tool__player {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+}
+.video-tool__facts {
+  margin: 16px 0 4px;
+}
+.video-tool__name {
+  overflow-wrap: anywhere;
+  margin: 0 0 12px;
+}
+.video-tool__range {
+  border: 0;
+  padding: 0;
+  margin: 24px 0 16px;
+  .field .btn {
+    align-self: flex-start;
+  }
+}
+.video-timeline {
+  position: relative;
+  height: 8px;
+  background: var(--line);
+  margin: 4px 0 8px;
+}
+.video-timeline__sel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  background: var(--ink);
+}
+.video-progress {
+  margin: 20px 0 8px;
+  .hint {
+    margin: 0 0 8px;
+  }
+}
+.video-progress__bar {
+  height: 8px;
+  background: var(--line);
+  span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transition: width 0.2s;
+  }
+}
+.video-tool__gif {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+}
+
 .dropzone__title {
   font: 600 1.3rem var(--sans);
   color: var(--ink);

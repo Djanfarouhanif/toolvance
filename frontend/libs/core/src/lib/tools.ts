@@ -1,6 +1,6 @@
 import { ToolId } from '@toolvance/content';
 
-export type ToolCategory = 'text' | 'generators' | 'developer' | 'images' | 'pdf';
+export type ToolCategory = 'text' | 'generators' | 'developer' | 'images' | 'pdf' | 'video';
 
 export interface ToolMeta {
   id: ToolId;
@@ -24,6 +24,9 @@ export const TOOLS: ToolMeta[] = [
   { id: 'split-pdf', category: 'pdf', icon: 'pdf-split', sensitive: false, related: ['merge-pdf', 'rotate-pdf'] },
   { id: 'rotate-pdf', category: 'pdf', icon: 'pdf-rotate', sensitive: false, related: ['split-pdf', 'merge-pdf'] },
   { id: 'image-to-pdf', category: 'pdf', icon: 'file-image', sensitive: false, related: ['merge-pdf', 'image-compressor'] },
+  { id: 'video-cutter', category: 'video', icon: 'video-cut', sensitive: false, related: ['video-compressor', 'video-to-gif'] },
+  { id: 'video-compressor', category: 'video', icon: 'video-compress', sensitive: false, related: ['video-cutter', 'image-compressor'] },
+  { id: 'video-to-gif', category: 'video', icon: 'video-gif', sensitive: false, related: ['video-cutter', 'video-compressor'] },
   { id: 'skill-validator', category: 'developer', icon: 'file-check', sensitive: false, related: ['json-formatter', 'word-counter'] },
 ];
 

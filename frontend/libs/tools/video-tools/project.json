@@ -1,0 +1,12 @@
+{
+  "name": "tool-video-tools",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/tools/video-tools/src",
+  "prefix": "tv",
+  "projectType": "library",
+  "tags": [
+    "type:tool"
+  ],
+  "// targets": "to see all targets run: nx show project tool-video-tools --web",
+  "targets": {}
+}

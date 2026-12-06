@@ -15,7 +15,10 @@ export type ToolId =
   | 'merge-pdf'
   | 'split-pdf'
   | 'rotate-pdf'
-  | 'image-to-pdf';
+  | 'image-to-pdf'
+  | 'video-cutter'
+  | 'video-compressor'
+  | 'video-to-gif';
 
 export interface Faq {
   q: string;

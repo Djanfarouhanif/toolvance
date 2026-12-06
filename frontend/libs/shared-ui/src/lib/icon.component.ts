@@ -28,6 +28,11 @@ const ICONS: Record<string, string[]> = {
   'pdf-rotate': ['M20 16h18v26H20z', 'M8 30V14a8 8 0 0 1 8-8h6', 'M18 2l4 4-4 4'],
   'chevron-up': ['M14 30l10-10 10 10'],
   'chevron-down': ['M14 18l10 10 10-10'],
+  clock: ['M24 40a16 16 0 1 0 0-32 16 16 0 0 0 0 32z', 'M24 14v10l7 5'],
+  play: ['M16 10l22 14-22 14z'],
+  'video-cut': ['M6 10h36v28H6z', 'M24 4v4', 'M24 12v4', 'M24 20v4', 'M24 28v4', 'M24 36v4', 'M24 44v0', 'M11 19l7 5-7 5z', 'M30 19l7 5-7 5z'],
+  'video-compress': ['M6 10h36v28H6z', 'M13 18l6 6-6 6', 'M35 18l-6 6 6 6', 'M19 24h-8', 'M29 24h8'],
+  'video-gif': ['M6 10h36v28H6z', 'M16 24a8 8 0 0 1 14-5', 'M30 14v5h-5', 'M32 24a8 8 0 0 1-14 5', 'M18 34v-5h5'],
 };
 
 @Component({

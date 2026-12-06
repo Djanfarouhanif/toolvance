@@ -25,9 +25,12 @@ un seul domaine (`toolvance.tech`), des outils accompagnés d'un vrai contenu é
 | Diviser un PDF | `/en/split-pdf` | `/fr/diviser-pdf` | Extraction de pages (ordre libre), un PDF par plage ou par page (.zip via fflate) |
 | Faire pivoter un PDF | `/en/rotate-pdf` | `/fr/pivoter-pdf` | 90/180/270°, toutes les pages ou une sélection, rotation sans perte (attribut /Rotate) |
 | Image en PDF | `/en/image-to-pdf` | `/fr/image-en-pdf` | JPG/PNG intégrés sans recompression, orientation EXIF corrigée, WebP converti en JPEG, A4 / Letter / taille de l'image |
+| Couper une vidéo | `/en/video-cutter` | `/fr/couper-video` | Mediabunny + WebCodecs (chargés à la demande), MP4/MOV/WebM/MKV jusqu'à 1 Go, copie sans réencodage hors points de coupe, conteneur conservé, option sans son |
+| Compresser une vidéo | `/en/video-compressor` | `/fr/compresser-video` | Réencodage MP4 (H.264 si possible, AAC/Opus), 3 niveaux, résolution 1080p/720p/480p, débit plafonné sous celui de la source, estimation du poids |
+| Vidéo en GIF | `/en/video-to-gif` | `/fr/video-en-gif` | 20 s maximum, 320/480/640 px, 10 ou 15 img/s, palette de 256 couleurs par image (gifenc), délais exacts au centième |
 | Validateur de skill Claude | `/en/claude-skill-validator` | `/fr/validateur-skill-claude` | .zip ou SKILL.md, règles officielles d'Anthropic (port de `apps/skills/validation.py`, à garder synchronisé), .zip corrigé reconstruit dans le navigateur |
 
-S'y ajoutent 11 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **58 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
+S'y ajoutent 11 guides par langue, une page À propos, Contact (formulaire), FAQ, Confidentialité et Conditions : **64 pages prérendues** au total, avec sitemap XML, `robots.txt`, URL canonique, `hreflang` et JSON-LD.
 
 La page **Outils recommandés** (`/en/recommended-tools`, `/fr/outils-recommandes`) liste les offres partenaires gérées dans le Django admin (app `offers` : liens de parrainage, code promo facultatif, dates de début et de fin, textes FR/EN). Elle est rendue à la demande, comme le blog. Les liens passent par `/api/v1/offers/<slug>/go/`, qui compte le clic (sans aucune donnée sur le visiteur) puis redirige vers le partenaire ; ils portent `rel="sponsored"` et la page affiche une mention de transparence.
 

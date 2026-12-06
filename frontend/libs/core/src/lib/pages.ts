@@ -29,6 +29,9 @@ const SEGMENTS: Record<StaticPage | ToolId, Record<Lang, string>> = {
   'split-pdf': { en: 'split-pdf', fr: 'diviser-pdf' },
   'rotate-pdf': { en: 'rotate-pdf', fr: 'pivoter-pdf' },
   'image-to-pdf': { en: 'image-to-pdf', fr: 'image-en-pdf' },
+  'video-cutter': { en: 'video-cutter', fr: 'couper-video' },
+  'video-compressor': { en: 'video-compressor', fr: 'compresser-video' },
+  'video-to-gif': { en: 'video-to-gif', fr: 'video-en-gif' },
 };
 
 /** Route path (without leading slash) of a page in a language, e.g. "fr/compteur-de-mots". */

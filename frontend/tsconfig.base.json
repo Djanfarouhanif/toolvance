@@ -59,6 +59,9 @@
       "@toolvance/tools/image-compressor": [
         "./libs/tools/image-compressor/src/index.ts"
       ],
+      "@toolvance/tools/video-tools": [
+        "./libs/tools/video-tools/src/index.ts"
+      ],
       "@toolvance/tools/pdf-tools": [
         "./libs/tools/pdf-tools/src/index.ts"
       ],
