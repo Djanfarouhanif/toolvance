@@ -29,7 +29,7 @@ export const muteVideoGuide: Record<Lang, GuideContent> = {
         list: [
           `Open Remove Audio from Video and drop your video on it.`,
           `Check the video in the player.`,
-          `Click Remove audio. The silent copy is downloaded a moment later, next to your original.`,
+          `Click Remove audio. The silent copy plays in a preview a moment later; click Download to save it next to your original.`,
         ],
       },
       {
@@ -103,7 +103,7 @@ export const muteVideoGuide: Record<Lang, GuideContent> = {
         list: [
           `Ouvrez l'outil Supprimer le son d'une vidéo et déposez-y votre vidéo.`,
           `Vérifiez la vidéo dans le lecteur.`,
-          `Cliquez sur Supprimer le son. La copie muette est téléchargée un instant plus tard, à côté de votre original.`,
+          `Cliquez sur Supprimer le son. La copie muette se lit en aperçu un instant plus tard ; cliquez sur Télécharger pour l'enregistrer à côté de votre original.`,
         ],
       },
       {

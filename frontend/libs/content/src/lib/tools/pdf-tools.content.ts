@@ -27,7 +27,7 @@ export const mergePdfContent: Record<Lang, ToolContent> = {
           `Drop your PDF files on the area above, or click to choose them. You can add more files later with the Add files button.`,
           `Check the list: each file shows its number of pages and size. Use the up and down arrows to change the order; the files are combined from top to bottom.`,
           `Remove any file you added by mistake with the cross.`,
-          `Click Merge PDF. The combined document is created in a moment and downloaded as merged.pdf.`,
+          `Click Merge PDF. The combined document is created in a moment and its pages are shown as a preview. Check them, then click Download to save merged.pdf.`,
         ],
       },
       {
@@ -73,7 +73,7 @@ export const mergePdfContent: Record<Lang, ToolContent> = {
           `Déposez vos fichiers PDF dans la zone ci-dessus, ou cliquez pour les choisir. Vous pourrez en ajouter d'autres ensuite avec le bouton Ajouter des fichiers.`,
           `Vérifiez la liste : chaque fichier affiche son nombre de pages et son poids. Utilisez les flèches pour changer l'ordre ; les fichiers sont assemblés de haut en bas.`,
           `Retirez avec la croix un fichier ajouté par erreur.`,
-          `Cliquez sur Fusionner les PDF. Le document est créé en un instant et téléchargé sous le nom fusion.pdf.`,
+          `Cliquez sur Fusionner les PDF. Le document est créé en un instant et ses pages s'affichent en aperçu. Vérifiez-les, puis cliquez sur Télécharger pour enregistrer fusion.pdf.`,
         ],
       },
       {
@@ -225,7 +225,7 @@ export const rotatePdfContent: Record<Lang, ToolContent> = {
           `Drop your PDF on the area above, or click to choose it.`,
           `Choose the rotation: 90° clockwise, 180° or 90° counter-clockwise.`,
           `Choose All pages, or Only these pages and type the pages to turn, for example 2, 5-7.`,
-          `Click Rotate PDF. The corrected file is downloaded with -rotated added to its name.`,
+          `Click Rotate PDF. The pages are shown as a preview so you can check the direction, then click Download to save the file with -rotated added to its name.`,
         ],
       },
       {
@@ -280,7 +280,7 @@ export const rotatePdfContent: Record<Lang, ToolContent> = {
           `Déposez votre PDF dans la zone ci-dessus, ou cliquez pour le choisir.`,
           `Choisissez la rotation : 90° sens horaire, 180° ou 90° sens antihoraire.`,
           `Choisissez Toutes les pages, ou Seulement ces pages et indiquez les pages à tourner, par exemple 2, 5-7.`,
-          `Cliquez sur Faire pivoter. Le fichier corrigé est téléchargé avec -pivote ajouté à son nom.`,
+          `Cliquez sur Faire pivoter. Les pages s'affichent en aperçu pour vérifier le sens, puis cliquez sur Télécharger pour enregistrer le fichier avec -pivote ajouté à son nom.`,
         ],
       },
       {

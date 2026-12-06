@@ -5,8 +5,8 @@ const PRIVACY_EN = `The video is processed by your browser itself, with WebCodec
 const PRIVACY_FR = `La vidéo est traitée par votre navigateur lui-même, avec WebCodecs (le moteur vidéo intégré aux navigateurs récents) et Mediabunny, une bibliothèque multimédia open source chargée avec la page. Le fichier est lu depuis votre appareil et le résultat y est enregistré directement : rien n'est envoyé, stocké ni consulté par Toolvance. C'est important pour des vidéos de famille, des enregistrements d'écran de conversations privées ou de réunions de travail. Cela évite aussi d'attendre un envoi, même pour un gros fichier.`;
 const FORMATS_EN = `MP4, MOV, WebM and MKV files are accepted, up to 1 GB. What can be decoded depends on your browser: H.264 and VP9 work everywhere, while HEVC (H.265, used by many iPhones) and AV1 depend on the browser and the device. If a video is refused, try it in Chrome or Edge.`;
 const FORMATS_FR = `Les fichiers MP4, MOV, WebM et MKV sont acceptés, jusqu'à 1 Go. Ce qui peut être décodé dépend de votre navigateur : H.264 et VP9 fonctionnent partout, tandis que HEVC (H.265, utilisé par de nombreux iPhone) et AV1 dépendent du navigateur et de l'appareil. Si une vidéo est refusée, essayez avec Chrome ou Edge.`;
-const BROWSER_EN = `The tool needs a recent browser: Chrome, Edge, Opera, Firefox or Safari from the last two years. Processing uses the power of your device, so a long video takes longer on a phone than on a computer. Keep the tab open until the download starts.`;
-const BROWSER_FR = `L'outil demande un navigateur récent : Chrome, Edge, Opera, Firefox ou Safari des deux dernières années. Le traitement utilise la puissance de votre appareil : une longue vidéo prend plus de temps sur un téléphone que sur un ordinateur. Gardez l'onglet ouvert jusqu'au téléchargement.`;
+const BROWSER_EN = `The tool needs a recent browser: Chrome, Edge, Opera, Firefox or Safari from the last two years. Processing uses the power of your device, so a long video takes longer on a phone than on a computer. Keep the tab open until the result is ready.`;
+const BROWSER_FR = `L'outil demande un navigateur récent : Chrome, Edge, Opera, Firefox ou Safari des deux dernières années. Le traitement utilise la puissance de votre appareil : une longue vidéo prend plus de temps sur un téléphone que sur un ordinateur. Gardez l'onglet ouvert jusqu'à ce que le résultat soit prêt.`;
 
 export const videoCutterContent: Record<Lang, ToolContent> = {
   en: {
@@ -31,7 +31,7 @@ export const videoCutterContent: Record<Lang, ToolContent> = {
           `Play the video and pause where the clip should start, then click Set to current position under Start. Do the same for End. You can also type the times, as seconds (75) or minutes and seconds (1:15.5).`,
           `Click Play selection to check the passage. The bar under the fields shows where it sits in the whole video.`,
           `Tick Remove the sound if you want a silent clip.`,
-          `Click Cut video. The progress bar shows how far it is; the clip is downloaded as name-cut.mp4.`,
+          `Click Cut video. The progress bar shows how far it is, then the clip plays in a preview. If it is right, click Download to save it as name-cut.mp4.`,
         ],
       },
       {
@@ -80,7 +80,7 @@ export const videoCutterContent: Record<Lang, ToolContent> = {
           `Lancez la lecture et mettez en pause là où l'extrait doit commencer, puis cliquez sur Position actuelle sous Début. Faites de même pour la Fin. Vous pouvez aussi taper les temps, en secondes (75) ou en minutes et secondes (1:15.5).`,
           `Cliquez sur Lire la sélection pour vérifier le passage. La barre sous les champs montre sa place dans la vidéo entière.`,
           `Cochez Supprimer le son si vous voulez un extrait muet.`,
-          `Cliquez sur Couper la vidéo. La barre de progression indique l'avancement ; l'extrait est téléchargé sous le nom nom-extrait.mp4.`,
+          `Cliquez sur Couper la vidéo. La barre de progression indique l'avancement, puis l'extrait se lit en aperçu. S'il vous convient, cliquez sur Télécharger pour l'enregistrer sous le nom nom-extrait.mp4.`,
         ],
       },
       {
@@ -131,7 +131,7 @@ export const videoCompressorContent: Record<Lang, ToolContent> = {
           `Choose the compression. Balanced suits most uses; Strong gives the smallest file; Light keeps more detail.`,
           `If the video will be watched on a phone, choose 720p: it divides the size again with little visible difference. 480p is enough for a quick preview.`,
           `Tick Remove the sound if it is not needed. The estimated size updates with each choice.`,
-          `Click Compress video. When it is finished, the size before and after is shown and the file is downloaded as name-compressed.mp4.`,
+          `Click Compress video. When it is finished, the size before and after is shown and the result plays in a preview. Check the quality, then click Download to save name-compressed.mp4.`,
         ],
       },
       {
@@ -189,7 +189,7 @@ export const videoCompressorContent: Record<Lang, ToolContent> = {
           `Choisissez la compression. Équilibrée convient à la plupart des usages ; Forte donne le fichier le plus léger ; Légère garde plus de détails.`,
           `Si la vidéo sera regardée sur un téléphone, choisissez 720p : le poids est encore divisé, avec peu de différence visible. 480p suffit pour un aperçu rapide.`,
           `Cochez Supprimer le son s'il n'est pas utile. Le poids estimé se met à jour à chaque choix.`,
-          `Cliquez sur Compresser la vidéo. À la fin, le poids avant et après s'affiche et le fichier est téléchargé sous le nom nom-compresse.mp4.`,
+          `Cliquez sur Compresser la vidéo. À la fin, le poids avant et après s'affiche et le résultat se lit en aperçu. Vérifiez la qualité, puis cliquez sur Télécharger pour enregistrer nom-compresse.mp4.`,
         ],
       },
       {
@@ -250,7 +250,7 @@ export const videoToGifContent: Record<Lang, ToolContent> = {
           `Set the start and the end, by typing the times or with Set to current position while the video is paused. A GIF lasts 20 seconds at most; 2 to 6 seconds is usually best.`,
           `Choose the width: 480 px suits most uses, 320 px gives a much lighter file, 640 px a sharper one.`,
           `Choose 10 images per second for a lighter file, or 15 for smoother movement.`,
-          `Click Create GIF. The animation is shown under the button and downloaded as name.gif.`,
+          `Click Create GIF. The animation is shown as a preview; if it suits you, click Download to save it as name.gif.`,
         ],
       },
       {
@@ -305,7 +305,7 @@ export const videoToGifContent: Record<Lang, ToolContent> = {
           `Réglez le début et la fin, en tapant les temps ou avec Position actuelle pendant que la vidéo est en pause. Un GIF dure 20 secondes au maximum ; 2 à 6 secondes, c'est en général l'idéal.`,
           `Choisissez la largeur : 480 px convient à la plupart des usages, 320 px donne un fichier bien plus léger, 640 px un rendu plus net.`,
           `Choisissez 10 images par seconde pour un fichier plus léger, ou 15 pour un mouvement plus fluide.`,
-          `Cliquez sur Créer le GIF. L'animation s'affiche sous le bouton et est téléchargée sous le nom nom.gif.`,
+          `Cliquez sur Créer le GIF. L'animation s'affiche en aperçu ; si elle vous convient, cliquez sur Télécharger pour l'enregistrer sous le nom nom.gif.`,
         ],
       },
       {
@@ -361,7 +361,7 @@ export const muteVideoContent: Record<Lang, ToolContent> = {
         list: [
           `Drop your video on the area above, or click to choose it.`,
           `Check the video in the player. Its duration, resolution and size are shown underneath.`,
-          `Click Remove audio. The silent video is downloaded as name-muted.mp4 (or .webm).`,
+          `Click Remove audio. The silent video plays in a preview; click Download to save it as name-muted.mp4 (or .webm).`,
         ],
       },
       {
@@ -406,7 +406,7 @@ export const muteVideoContent: Record<Lang, ToolContent> = {
         list: [
           `Déposez votre vidéo dans la zone ci-dessus, ou cliquez pour la choisir.`,
           `Vérifiez la vidéo dans le lecteur. Sa durée, sa résolution et son poids s'affichent en dessous.`,
-          `Cliquez sur Supprimer le son. La vidéo muette est téléchargée sous le nom nom-sans-son.mp4 (ou .webm).`,
+          `Cliquez sur Supprimer le son. La vidéo muette se lit en aperçu ; cliquez sur Télécharger pour l'enregistrer sous le nom nom-sans-son.mp4 (ou .webm).`,
         ],
       },
       {
@@ -463,7 +463,7 @@ export const extractAudioContent: Record<Lang, ToolContent> = {
           `Drop your video on the area above, or click to choose it. The whole duration is selected.`,
           `To keep only a passage, set the start and the end by typing the times or with Set to current position while the video is paused.`,
           `Choose MP3, Original or WAV. For MP3, choose the quality; the estimated size is shown.`,
-          `Click Extract audio. The audio file is downloaded with the name of the video.`,
+          `Click Extract audio. Listen to the result in the player, then click Download to save the audio file with the name of the video.`,
         ],
       },
       {
@@ -522,7 +522,7 @@ export const extractAudioContent: Record<Lang, ToolContent> = {
           `Déposez votre vidéo dans la zone ci-dessus, ou cliquez pour la choisir. Toute la durée est sélectionnée.`,
           `Pour ne garder qu'un passage, réglez le début et la fin en tapant les temps ou avec Position actuelle pendant que la vidéo est en pause.`,
           `Choisissez MP3, Original ou WAV. Pour le MP3, choisissez la qualité ; le poids estimé s'affiche.`,
-          `Cliquez sur Extraire l'audio. Le fichier audio est téléchargé avec le nom de la vidéo.`,
+          `Cliquez sur Extraire l'audio. Écoutez le résultat dans le lecteur, puis cliquez sur Télécharger pour enregistrer le fichier audio avec le nom de la vidéo.`,
         ],
       },
       {

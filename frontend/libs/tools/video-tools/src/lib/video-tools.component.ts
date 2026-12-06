@@ -117,11 +117,11 @@ const I18N = {
     keepOpen: 'Keep this tab open until it finishes.',
     cancel: 'Cancel',
     canceled: 'Canceled.',
-    done: (name: string, size: string) => `Done: ${name} (${size}) has been downloaded.`,
+    done: (name: string, size: string) => `Ready: ${name} (${size}). Check the preview, then click Download.`,
     saved: (before: string, after: string, pct: number) => `${before} → ${after} (−${pct} %).`,
     notSmaller: 'This video was already well compressed: the result is not smaller. Keep the original, or try a stronger compression or a lower resolution.',
     audioDropped: 'The sound could not be kept: this browser cannot encode the audio track. Try in Chrome or Edge.',
-    again: 'Download again',
+    download: 'Download',
     clear: 'Start over',
     errType: 'This is not a video file.',
     errSize: 'This video is larger than 1 GB. Cut it into shorter parts first.',
@@ -199,11 +199,11 @@ const I18N = {
     keepOpen: "Gardez cet onglet ouvert jusqu'à la fin.",
     cancel: 'Annuler',
     canceled: 'Annulé.',
-    done: (name: string, size: string) => `Terminé : ${name} (${size}) a été téléchargé.`,
+    done: (name: string, size: string) => `Prêt : ${name} (${size}). Vérifiez l'aperçu, puis cliquez sur Télécharger.`,
     saved: (before: string, after: string, pct: number) => `${before} → ${after} (−${pct} %).`,
     notSmaller: "Cette vidéo était déjà bien compressée : le résultat n'est pas plus léger. Gardez l'original, ou essayez une compression plus forte ou une résolution plus basse.",
     audioDropped: "Le son n'a pas pu être conservé : ce navigateur ne sait pas encoder la piste audio. Essayez avec Chrome ou Edge.",
-    again: 'Télécharger à nouveau',
+    download: 'Télécharger',
     clear: 'Recommencer',
     errType: "Ce fichier n'est pas une vidéo.",
     errSize: "Cette vidéo dépasse 1 Go. Découpez-la d'abord en parties plus courtes.",
@@ -472,12 +472,14 @@ interface Result {
           @if (working()) {
             <button type="button" class="btn btn--outline" (click)="cancel()">{{ t().cancel }}</button>
           } @else {
-            <button type="button" class="btn" [disabled]="!canRun()" (click)="run()">
-              <tv-icon name="download" [size]="16" /> {{ t().run[mode()] }}
-            </button>
-            @if (result()) {
-              <button type="button" class="btn btn--outline" (click)="downloadAgain()">{{ t().again }}</button>
+            @if (result(); as r) {
+              <button type="button" class="btn" (click)="download()">
+                <tv-icon name="download" [size]="16" /> {{ t().download }} ({{ bytes(r.blob.size) }})
+              </button>
             }
+            <button type="button" class="btn" [class.btn--outline]="result()" [disabled]="!canRun()" (click)="run()">
+              {{ t().run[mode()] }}
+            </button>
             <button type="button" class="btn btn--ghost" (click)="reset()">{{ t().clear }}</button>
           }
         </div>
@@ -795,9 +797,7 @@ export class VideoToolsComponent implements OnDestroy {
         audioDropped: out.audioDropped,
         preview: URL.createObjectURL(out.blob),
       });
-      downloadBlob(out.blob, name);
       this.analytics.track('tool_used', tool, this.lang());
-      this.analytics.track('download', tool, this.lang());
     } catch (e) {
       if (abort.signal.aborted) {
         this.notice.set(t.canceled);
@@ -816,7 +816,8 @@ export class VideoToolsComponent implements OnDestroy {
     this.abort?.abort();
   }
 
-  protected downloadAgain(): void {
+  /** Saves the result: only on the user's click, after the preview. */
+  protected download(): void {
     const r = this.result();
     if (!r) return;
     downloadBlob(r.blob, r.name);

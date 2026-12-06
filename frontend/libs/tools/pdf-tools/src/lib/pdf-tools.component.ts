@@ -84,8 +84,8 @@ const I18N = {
     margins: { none: 'None', small: 'Small (10 mm)', large: 'Large (20 mm)' },
     run: { merge: 'Merge PDF', split: 'Split PDF', rotate: 'Rotate PDF', images: 'Create PDF' },
     working: 'Working…',
-    done: (name: string, size: string) => `Done: ${name} (${size}) has been downloaded.`,
-    again: 'Download again',
+    done: (name: string, size: string) => `Ready: ${name} (${size}). Check the preview, then click Download.`,
+    download: 'Download',
     preview: 'Preview',
     previewing: 'Preparing the preview…',
     pageOf: (page: number, label?: string) => label ?? `Page ${page}`,
@@ -143,8 +143,8 @@ const I18N = {
     margins: { none: 'Aucune', small: 'Petite (10 mm)', large: 'Grande (20 mm)' },
     run: { merge: 'Fusionner les PDF', split: 'Diviser le PDF', rotate: 'Faire pivoter', images: 'Créer le PDF' },
     working: 'Traitement…',
-    done: (name: string, size: string) => `Terminé : ${name} (${size}) a été téléchargé.`,
-    again: 'Télécharger à nouveau',
+    done: (name: string, size: string) => `Prêt : ${name} (${size}). Vérifiez l'aperçu, puis cliquez sur Télécharger.`,
+    download: 'Télécharger',
     preview: 'Aperçu',
     previewing: "Préparation de l'aperçu…",
     pageOf: (page: number, label?: string) => label ?? `Page ${page}`,
@@ -359,12 +359,14 @@ interface Result {
 
       @if (items().length) {
         <div class="tool__actions">
-          <button type="button" class="btn" [disabled]="!canRun()" (click)="run()">
-            <tv-icon name="download" [size]="16" /> {{ t().run[mode()] }}
-          </button>
-          @if (result()) {
-            <button type="button" class="btn btn--outline" (click)="downloadAgain()">{{ t().again }}</button>
+          @if (result(); as r) {
+            <button type="button" class="btn" (click)="download()">
+              <tv-icon name="download" [size]="16" /> {{ t().download }} ({{ bytes(r.blob.size) }})
+            </button>
           }
+          <button type="button" class="btn" [class.btn--outline]="result()" [disabled]="!canRun()" (click)="run()">
+            {{ t().run[mode()] }}
+          </button>
           <button type="button" class="btn btn--ghost" (click)="reset()">{{ t().clear }}</button>
         </div>
         @if (mode() === 'merge' && items().length < 2) {
@@ -571,10 +573,8 @@ export class PdfToolsComponent implements OnDestroy {
     try {
       const result = await this.produce();
       this.result.set(result);
-      downloadBlob(result.blob, result.name);
       void this.showPreview(result.sources);
       this.analytics.track('tool_used', tool, this.lang());
-      this.analytics.track('download', tool, this.lang());
     } catch (e) {
       this.error.set(e instanceof PdfToolError || (e as Error).message === 'image' ? this.pdfErrorText(e) : this.t().errUnknown);
       this.analytics.track('tool_error', tool, this.lang());
@@ -622,7 +622,8 @@ export class PdfToolsComponent implements OnDestroy {
     }
   }
 
-  protected downloadAgain(): void {
+  /** Saves the result: only on the user's click, after the preview. */
+  protected download(): void {
     const r = this.result();
     if (!r) return;
     downloadBlob(r.blob, r.name);

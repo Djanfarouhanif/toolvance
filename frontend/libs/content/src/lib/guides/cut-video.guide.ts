@@ -31,7 +31,7 @@ export const cutVideoGuide: Record<Lang, GuideContent> = {
           `Open the Video Cutter and drop your MP4, MOV, WebM or MKV file on it.`,
           `Play the video, pause where the clip should start and click Set to current position under Start. Do the same for End, or type the times, for example 0:35 and 1:20.`,
           `Click Play selection to check the passage, and tick Remove the sound if you want a silent clip.`,
-          `Click Cut video. The clip is downloaded in the same format as the original.`,
+          `Click Cut video, watch the clip in the preview, then click Download. It is saved in the same format as the original.`,
         ],
       },
       {
@@ -107,7 +107,7 @@ export const cutVideoGuide: Record<Lang, GuideContent> = {
           `Ouvrez l'outil Couper une vidéo et déposez-y votre fichier MP4, MOV, WebM ou MKV.`,
           `Lancez la lecture, mettez en pause là où l'extrait doit commencer et cliquez sur Position actuelle sous Début. Faites de même pour la Fin, ou tapez les temps, par exemple 0:35 et 1:20.`,
           `Cliquez sur Lire la sélection pour vérifier le passage, et cochez Supprimer le son si vous voulez un extrait muet.`,
-          `Cliquez sur Couper la vidéo. L'extrait est téléchargé dans le même format que l'original.`,
+          `Cliquez sur Couper la vidéo, regardez l'extrait en aperçu, puis cliquez sur Télécharger. Il est enregistré dans le même format que l'original.`,
         ],
       },
       {

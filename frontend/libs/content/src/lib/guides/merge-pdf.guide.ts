@@ -29,7 +29,7 @@ export const mergePdfGuide: Record<Lang, GuideContent> = {
         list: [
           `Open the Merge PDF tool and drop your files on it, or click to choose them.`,
           `Check the list: each file shows its number of pages. Use the arrows to put the files in the right order, from top to bottom.`,
-          `Click Merge PDF. The combined document is downloaded immediately.`,
+          `Click Merge PDF, check the preview of the pages, then click Download.`,
           `Open the result and check the page order before you send it.`,
         ],
       },
@@ -102,7 +102,7 @@ export const mergePdfGuide: Record<Lang, GuideContent> = {
         list: [
           `Ouvrez l'outil Fusionner des PDF et déposez-y vos fichiers, ou cliquez pour les choisir.`,
           `Vérifiez la liste : chaque fichier affiche son nombre de pages. Utilisez les flèches pour mettre les fichiers dans le bon ordre, de haut en bas.`,
-          `Cliquez sur Fusionner les PDF. Le document assemblé est téléchargé aussitôt.`,
+          `Cliquez sur Fusionner les PDF, vérifiez l'aperçu des pages, puis cliquez sur Télécharger.`,
           `Ouvrez le résultat et vérifiez l'ordre des pages avant de l'envoyer.`,
         ],
       },

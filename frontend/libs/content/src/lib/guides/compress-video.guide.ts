@@ -43,7 +43,7 @@ export const compressVideoGuide: Record<Lang, GuideContent> = {
           `Open the Video Compressor and drop your video on it.`,
           `Choose the compression: Balanced suits most uses, Strong gives the smallest file, Light keeps more detail.`,
           `Choose 720p if the video will be watched on a phone, and tick Remove the sound if it is not needed. The estimated size updates with each choice.`,
-          `Click Compress video. The size before and after is shown, and the MP4 file is downloaded.`,
+          `Click Compress video. The size before and after is shown with a preview of the result; check it, then click Download to save the MP4 file.`,
         ],
       },
       {
@@ -125,7 +125,7 @@ export const compressVideoGuide: Record<Lang, GuideContent> = {
           `Ouvrez l'outil Compresser une vidéo et déposez-y votre vidéo.`,
           `Choisissez la compression : Équilibrée convient à la plupart des usages, Forte donne le fichier le plus léger, Légère garde plus de détails.`,
           `Choisissez 720p si la vidéo sera regardée sur téléphone, et cochez Supprimer le son s'il n'est pas utile. Le poids estimé se met à jour à chaque choix.`,
-          `Cliquez sur Compresser la vidéo. Le poids avant et après s'affiche, et le fichier MP4 est téléchargé.`,
+          `Cliquez sur Compresser la vidéo. Le poids avant et après s'affiche avec un aperçu du résultat ; vérifiez-le, puis cliquez sur Télécharger pour enregistrer le fichier MP4.`,
         ],
       },
       {

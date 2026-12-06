@@ -40,7 +40,7 @@ export const videoToGifGuide: Record<Lang, GuideContent> = {
           `Open Video to GIF and drop your video on it. The first five seconds are selected.`,
           `Set the start and the end, by typing the times or pausing the player and clicking Set to current position. A GIF lasts 20 seconds at most.`,
           `Choose the width (320, 480 or 640 pixels) and 10 or 15 images per second. The tool shows the size in pixels and the number of images before you start.`,
-          `Click Create GIF. The animation is shown under the button and downloaded.`,
+          `Click Create GIF. The animation is shown as a preview; click Download to save it.`,
         ],
       },
       {
@@ -114,7 +114,7 @@ export const videoToGifGuide: Record<Lang, GuideContent> = {
           `Ouvrez Vidéo en GIF et déposez-y votre vidéo. Les cinq premières secondes sont sélectionnées.`,
           `Réglez le début et la fin, en tapant les temps ou en mettant le lecteur en pause puis en cliquant sur Position actuelle. Un GIF dure 20 secondes au maximum.`,
           `Choisissez la largeur (320, 480 ou 640 pixels) et 10 ou 15 images par seconde. L'outil affiche la taille en pixels et le nombre d'images avant de commencer.`,
-          `Cliquez sur Créer le GIF. L'animation s'affiche sous le bouton et est téléchargée.`,
+          `Cliquez sur Créer le GIF. L'animation s'affiche en aperçu ; cliquez sur Télécharger pour l'enregistrer.`,
         ],
       },
       {

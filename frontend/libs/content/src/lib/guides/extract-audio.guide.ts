@@ -40,7 +40,7 @@ export const extractAudioGuide: Record<Lang, GuideContent> = {
           `Open Extract Audio from Video and drop your video on it.`,
           `To keep only a passage, set the start and the end; otherwise the whole duration is used.`,
           `Choose Original for a lossless copy, MP3 for maximum compatibility, or WAV for editing.`,
-          `Click Extract audio. The audio file is downloaded with the name of the video.`,
+          `Click Extract audio, listen to the result, then click Download. The audio file takes the name of the video.`,
         ],
       },
       {
@@ -119,7 +119,7 @@ export const extractAudioGuide: Record<Lang, GuideContent> = {
           `Ouvrez l'outil Extraire l'audio d'une vidéo et déposez-y votre vidéo.`,
           `Pour ne garder qu'un passage, réglez le début et la fin ; sinon, toute la durée est utilisée.`,
           `Choisissez Original pour une copie sans perte, MP3 pour une compatibilité maximale, ou WAV pour le montage.`,
-          `Cliquez sur Extraire l'audio. Le fichier audio est téléchargé avec le nom de la vidéo.`,
+          `Cliquez sur Extraire l'audio, écoutez le résultat, puis cliquez sur Télécharger. Le fichier audio prend le nom de la vidéo.`,
         ],
       },
       {

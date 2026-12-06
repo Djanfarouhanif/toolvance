@@ -34,7 +34,7 @@ export const splitPdfGuide: Record<Lang, GuideContent> = {
           `Open the Split PDF tool and drop your PDF on it. The number of pages is displayed.`,
           `Choose the mode: Extract pages into one PDF, One PDF per range, or One PDF per page.`,
           `Type the pages, for example 1-3, 7, 10- (a range with no end goes to the last page). In extract mode, pages are written in the order you type them, so 5, 1-4 moves page 5 to the front.`,
-          `Click Split PDF. A single file is downloaded as a PDF; several files come together in a .zip archive.`,
+          `Click Split PDF and check the preview, then click Download. A single file is saved as a PDF; several files come together in a .zip archive.`,
         ],
       },
       {
@@ -103,7 +103,7 @@ export const splitPdfGuide: Record<Lang, GuideContent> = {
           `Ouvrez l'outil Diviser un PDF et déposez-y votre PDF. Le nombre de pages s'affiche.`,
           `Choisissez le mode : Extraire des pages dans un PDF, Un PDF par plage, ou Un PDF par page.`,
           `Indiquez les pages, par exemple 1-3, 7, 10- (une plage sans fin va jusqu'à la dernière page). En mode extraction, les pages sont écrites dans l'ordre saisi : 5, 1-4 place la page 5 en tête.`,
-          `Cliquez sur Diviser le PDF. Un fichier unique est téléchargé en PDF ; plusieurs fichiers arrivent ensemble dans une archive .zip.`,
+          `Cliquez sur Diviser le PDF et vérifiez l'aperçu, puis cliquez sur Télécharger. Un fichier unique est enregistré en PDF ; plusieurs fichiers arrivent ensemble dans une archive .zip.`,
         ],
       },
       {

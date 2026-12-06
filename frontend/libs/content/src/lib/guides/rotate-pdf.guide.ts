@@ -30,7 +30,7 @@ export const rotatePdfGuide: Record<Lang, GuideContent> = {
           `Open the Rotate PDF tool and drop your PDF on it.`,
           `Choose the rotation: 90° clockwise, 180° or 90° counter-clockwise.`,
           `Choose All pages, or Only these pages and type the pages to turn, for example 2, 5-7.`,
-          `Click Rotate PDF and open the downloaded file to check the result.`,
+          `Click Rotate PDF, check the direction of the pages in the preview, then click Download.`,
         ],
       },
       {
@@ -95,7 +95,7 @@ export const rotatePdfGuide: Record<Lang, GuideContent> = {
           `Ouvrez l'outil Faire pivoter un PDF et déposez-y votre PDF.`,
           `Choisissez la rotation : 90° sens horaire, 180° ou 90° sens antihoraire.`,
           `Choisissez Toutes les pages, ou Seulement ces pages et indiquez les pages à tourner, par exemple 2, 5-7.`,
-          `Cliquez sur Faire pivoter et ouvrez le fichier téléchargé pour vérifier le résultat.`,
+          `Cliquez sur Faire pivoter, vérifiez le sens des pages dans l'aperçu, puis cliquez sur Télécharger.`,
         ],
       },
       {

@@ -23,7 +23,7 @@ export const imageToPdfGuide: Record<Lang, GuideContent> = {
           `Open the Image to PDF tool and drop your JPG, PNG or WebP images on it, or tap to choose them.`,
           `Put the images in order with the arrows: the first image becomes page 1.`,
           `Choose the page size: A4 or US Letter for printing and official forms, or Same as the image for on-screen reading without white borders.`,
-          `Choose a margin, then click Create PDF. The document is downloaded immediately.`,
+          `Choose a margin, then click Create PDF. Check the pages in the preview, then click Download.`,
         ],
       },
       {
@@ -88,7 +88,7 @@ export const imageToPdfGuide: Record<Lang, GuideContent> = {
           `Ouvrez l'outil Image en PDF et déposez-y vos images JPG, PNG ou WebP, ou touchez la zone pour les choisir.`,
           `Mettez les images dans l'ordre avec les flèches : la première image devient la page 1.`,
           `Choisissez le format de page : A4 ou US Letter pour l'impression et les formulaires officiels, ou Taille de l'image pour une lecture à l'écran sans bordures blanches.`,
-          `Choisissez une marge, puis cliquez sur Créer le PDF. Le document est téléchargé aussitôt.`,
+          `Choisissez une marge, puis cliquez sur Créer le PDF. Vérifiez les pages dans l'aperçu, puis cliquez sur Télécharger.`,
         ],
       },
       {
