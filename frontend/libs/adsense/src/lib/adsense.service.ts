@@ -65,6 +65,8 @@ export class AdsenseService {
   private loadScript(publisherId: string): void {
     if (this.scriptLoaded) return;
     this.scriptLoaded = true;
+    // index.html already loads it on every page: a second copy would make AdSense throw.
+    if (this.document.querySelector('script[src*="pagead/js/adsbygoogle.js"]')) return;
     const script = this.document.createElement('script');
     script.async = true;
     script.crossOrigin = 'anonymous';
