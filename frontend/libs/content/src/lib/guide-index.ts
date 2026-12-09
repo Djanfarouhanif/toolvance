@@ -53,12 +53,12 @@ export const GUIDE_INDEX: Record<GuideId, { relatedTool: ToolId } & Record<Lang,
     "relatedTool": "json-formatter",
     "en": {
       "slug": "common-json-syntax-errors",
-      "title": "The Most Common JSON Syntax Errors and How to Fix Them",
+      "title": "Common JSON Syntax Errors: What Each Error Message Means and How to Fix It",
       "summary": "A practical tour of the JSON mistakes that break parsers most often, with a wrong and a corrected version of each, plus the silent big-integer trap in JavaScript."
     },
     "fr": {
       "slug": "erreurs-json-courantes",
-      "title": "Les erreurs de syntaxe JSON les plus courantes et comment les corriger",
+      "title": "Erreurs de syntaxe JSON : ce que veut dire chaque message d'erreur et comment le corriger",
       "summary": "Un tour d'horizon des erreurs qui font le plus souvent échouer l'analyse d'un JSON, avec pour chacune une version fautive et une version corrigée, sans oublier le piège silencieux des grands entiers en JavaScript."
     }
   },

@@ -3,16 +3,72 @@ import { GuideContent, Lang } from '../types';
 export const jsonErrorsGuide: Record<Lang, GuideContent> = {
   en: {
     slug: `common-json-syntax-errors`,
-    title: `The Most Common JSON Syntax Errors and How to Fix Them`,
-    metaTitle: `Common JSON Syntax Errors and How to Fix Them | Toolvance`,
-    metaDescription: `Trailing commas, single quotes, unquoted keys, comments, NaN, unescaped newlines, big integers: the most common JSON errors, each with a fix.`,
+    title: `Common JSON Syntax Errors: What Each Error Message Means and How to Fix It`,
+    metaTitle: `JSON Error Messages Explained, With Fixes | Toolvance`,
+    metaDescription: `Unexpected token, unexpected end of JSON input, Expecting value line 1 column 1: what each JSON error message means in Chrome, Firefox and Python, and the fix.`,
     publishedAt: `2026-11-30`,
     summary: `A practical tour of the JSON mistakes that break parsers most often, with a wrong and a corrected version of each, plus the silent big-integer trap in JavaScript.`,
     intro: [
       `JSON looks like JavaScript, and that resemblance causes most of its errors. Many habits that are perfectly fine in JavaScript, Python or YAML are forbidden in JSON, whose grammar is deliberately tiny and strict. A single stray comma is enough for a parser to reject the whole document.`,
-      `Error messages differ from one parser to another, and browsers often word them vaguely, such as “Unexpected token” or “Expected double-quoted property name”, along with a position. The position usually points at, or just after, the real mistake. The sections below cover the errors that cause the vast majority of those messages, each with a short wrong and right example.`,
+      `Error messages differ from one parser to another, and browsers often word them vaguely, such as “Unexpected token” or “Expected double-quoted property name”, along with a position. The position usually points at, or just after, the real mistake. The first sections below list the exact messages of Chrome, Node.js, Firefox and Python, so you can find yours with Ctrl+F; the next ones cover the mistakes behind them, each with a short wrong and right example.`,
     ],
     sections: [
+      {
+        heading: `Unexpected token '<', "<!DOCTYPE "... is not valid JSON`,
+        paragraphs: [
+          `This Chrome and Node.js message means your code received an HTML page instead of JSON. The < is the start of <!DOCTYPE html> or <html>. It almost never comes from the JSON itself: the server answered with an error page, a login page or your app's index.html, usually because the URL is wrong, the API route does not exist, the session has expired or a proxy intercepted the request.`,
+          `Open the URL in a new tab or check the Network tab of the developer tools to see what the server actually sent, and check the status code and the Content-Type header before calling response.json(). Older Chrome versions word it Unexpected token < in JSON at position 0.`,
+        ],
+      },
+      {
+        heading: `JSON.parse: unexpected character at line 1 column 1 of the JSON data`,
+        paragraphs: [
+          `This is Firefox's wording, and Python's json module says Expecting value: line 1 column 1 (char 0). Both mean the parser failed on the very first character, so the text is not JSON at all: an HTML page, an empty string, plain text such as an error message, or the word undefined.`,
+          `Log the raw text before parsing it. If it starts with <, see the previous section; if it is empty, see the next one. An invisible byte order mark (BOM) at the start of a file saved by some Windows editors causes the same error: save the file as UTF-8 without BOM, or in Python open it with encoding="utf-8-sig", as the message Unexpected UTF-8 BOM suggests.`,
+        ],
+      },
+      {
+        heading: `Unexpected end of JSON input: empty or truncated JSON`,
+        paragraphs: [
+          `The parser reached the end of the text while it still expected something: a closing brace, a closing bracket or a value. The most common cause is an empty response, for example a 204 No Content or an error with no body, passed to response.json() or JSON.parse(""). The other cause is a document cut short: a download interrupted, a log line truncated, or a closing } forgotten at the end of a file.`,
+          `Firefox says JSON.parse: unexpected end of data. Check that the response has a body before parsing it, and count the opening and closing braces and brackets of the document.`,
+        ],
+      },
+      {
+        heading: `Expected double-quoted property name in JSON at position N`,
+        paragraphs: [
+          `Chrome and Node.js expected a key in double quotes and found something else. It is almost always a trailing comma before a closing brace, such as {"a": 1,}, a key in single quotes, or a key without quotes. Firefox says JSON.parse: expected property name or '}', and Python says Expecting property name enclosed in double quotes, or since Python 3.13 Illegal trailing comma before end of object when a trailing comma is the cause.`,
+          `The position points at the character just after the mistake. The fixes are in the sections on commas and on quotes below.`,
+        ],
+      },
+      {
+        heading: `Expected ',' or '}' after property value in JSON`,
+        paragraphs: [
+          `A comma is missing between two items, or a string is broken by an unescaped double quote. In {"a": 1 "b": 2}, the parser finishes reading 1 and then meets "b" where it expected a comma. In an array, the message reads Expected ',' or ']' after array element. Python says Expecting ',' delimiter.`,
+          `Look at the end of the line before the reported position: a comma is usually missing there, or a quote inside the previous string needs a backslash.`,
+        ],
+      },
+      {
+        heading: `Bad control character in string literal in JSON`,
+        paragraphs: [
+          `A string contains a real line break, tab or other control character instead of its escaped form. JSON strings must stay on one line: a line break inside a string is written \\n and a tab \\t. Python says Invalid control character at, and both messages match what the JSON standard, RFC 8259, requires.`,
+          `This happens when multi-line text is pasted into a value by hand, or when a program builds JSON by joining strings instead of using a serializer such as JSON.stringify or json.dumps, which escape these characters for you.`,
+        ],
+      },
+      {
+        heading: `Unexpected non-whitespace character after JSON at position N`,
+        paragraphs: [
+          `The parser read one complete JSON value and then found more text after it. Common causes: two objects one after the other, such as {} {}, a file in JSON Lines format with one object per line read as a single document, or a stray character left after the final brace. Python says Extra data.`,
+          `Wrap several objects in an array, [{...}, {...}], or read a JSON Lines file line by line and parse each line separately.`,
+        ],
+      },
+      {
+        heading: `"[object Object]" is not valid JSON, and "undefined" is not valid JSON`,
+        paragraphs: [
+          `Here the text is not the problem: JSON.parse received something that was not a string. Given an object, JavaScript first converts it to the text [object Object], which is not JSON. Given undefined, it parses the word undefined. Older versions say Unexpected token o in JSON at position 1 and Unexpected token u in JSON at position 0.`,
+          `The data is often already parsed: fetch's response.json(), axios and many libraries return an object, so parsing it again fails. Remove the extra JSON.parse, or check that the value you read from localStorage or a variable actually exists before parsing it.`,
+        ],
+      },
       {
         heading: `Trailing and missing commas`,
         paragraphs: [
@@ -95,16 +151,72 @@ export const jsonErrorsGuide: Record<Lang, GuideContent> = {
   },
   fr: {
     slug: `erreurs-json-courantes`,
-    title: `Les erreurs de syntaxe JSON les plus courantes et comment les corriger`,
-    metaTitle: `Erreurs de syntaxe JSON courantes et corrections | Toolvance`,
-    metaDescription: `Virgules finales, apostrophes, clés nues, commentaires, NaN, retours à la ligne, grands entiers : les erreurs JSON fréquentes et leur correction.`,
+    title: `Erreurs de syntaxe JSON : ce que veut dire chaque message d'erreur et comment le corriger`,
+    metaTitle: `Messages d'erreur JSON expliqués et corrigés | Toolvance`,
+    metaDescription: `Unexpected token, Unexpected end of JSON input, Expecting value line 1 column 1 : le sens de chaque erreur JSON dans Chrome, Firefox et Python, et la solution.`,
     publishedAt: `2026-11-30`,
     summary: `Un tour d'horizon des erreurs qui font le plus souvent échouer l'analyse d'un JSON, avec pour chacune une version fautive et une version corrigée, sans oublier le piège silencieux des grands entiers en JavaScript.`,
     intro: [
       `Le JSON ressemble à du JavaScript, et cette ressemblance est à l'origine de la plupart des erreurs. Bien des habitudes parfaitement valables en JavaScript, en Python ou en YAML sont interdites en JSON, dont la grammaire est volontairement minuscule et stricte. Une seule virgule mal placée suffit à faire rejeter tout le document.`,
-      `Les messages d'erreur varient d'un analyseur à l'autre, et les navigateurs restent souvent évasifs, du type « Unexpected token » ou « Expected double-quoted property name », accompagnés d'une position. Celle-ci désigne en général l'erreur elle-même ou l'élément qui la suit immédiatement. Les sections ci-dessous couvrent les fautes à l'origine de l'immense majorité de ces messages, chacune avec un court exemple fautif et sa correction.`,
+      `Les messages d'erreur varient d'un analyseur à l'autre, et les navigateurs restent souvent évasifs, du type « Unexpected token » ou « Expected double-quoted property name », accompagnés d'une position. Celle-ci désigne en général l'erreur elle-même ou l'élément qui la suit immédiatement. Les premières sections ci-dessous reprennent les messages exacts de Chrome, Node.js, Firefox et Python, pour retrouver le vôtre avec Ctrl+F ; les suivantes couvrent les fautes qui les provoquent, chacune avec un court exemple fautif et sa correction.`,
     ],
     sections: [
+      {
+        heading: `Unexpected token '<', "<!DOCTYPE "... is not valid JSON`,
+        paragraphs: [
+          `Ce message de Chrome et de Node.js signifie que votre code a reçu une page HTML au lieu de JSON. Le < est le début de <!DOCTYPE html> ou de <html>. Il ne vient presque jamais du JSON lui-même : le serveur a répondu par une page d'erreur, une page de connexion ou le fichier index.html de votre application, en général parce que l'URL est fausse, que la route de l'API n'existe pas, que la session a expiré ou qu'un proxy a intercepté la requête.`,
+          `Ouvrez l'URL dans un nouvel onglet ou regardez l'onglet Réseau des outils de développement pour voir ce que le serveur a vraiment envoyé, et vérifiez le code de statut et l'en-tête Content-Type avant d'appeler response.json(). Les anciennes versions de Chrome écrivent Unexpected token < in JSON at position 0.`,
+        ],
+      },
+      {
+        heading: `JSON.parse: unexpected character at line 1 column 1 of the JSON data`,
+        paragraphs: [
+          `C'est la formulation de Firefox ; le module json de Python dit Expecting value: line 1 column 1 (char 0). Les deux signifient que l'analyse a échoué dès le premier caractère : le texte n'est pas du JSON du tout. Il s'agit d'une page HTML, d'une chaîne vide, d'un texte brut comme un message d'erreur, ou du mot undefined.`,
+          `Affichez le texte brut avant de l'analyser. S'il commence par <, voyez la section précédente ; s'il est vide, la suivante. Une marque d'ordre des octets (BOM) invisible au début d'un fichier enregistré par certains éditeurs Windows provoque la même erreur : enregistrez le fichier en UTF-8 sans BOM, ou en Python ouvrez-le avec encoding="utf-8-sig", comme le suggère le message Unexpected UTF-8 BOM.`,
+        ],
+      },
+      {
+        heading: `Unexpected end of JSON input : JSON vide ou tronqué`,
+        paragraphs: [
+          `L'analyseur a atteint la fin du texte alors qu'il attendait encore quelque chose : une accolade fermante, un crochet fermant ou une valeur. La cause la plus fréquente est une réponse vide, par exemple un 204 No Content ou une erreur sans contenu, passée à response.json() ou à JSON.parse(""). L'autre cause est un document coupé : téléchargement interrompu, ligne de journal tronquée, ou accolade } oubliée à la fin d'un fichier.`,
+          `Firefox écrit JSON.parse: unexpected end of data. Vérifiez que la réponse a un contenu avant de l'analyser, et comptez les accolades et crochets ouvrants et fermants du document.`,
+        ],
+      },
+      {
+        heading: `Expected double-quoted property name in JSON at position N`,
+        paragraphs: [
+          `Chrome et Node.js attendaient une clé entre guillemets doubles et ont trouvé autre chose. C'est presque toujours une virgule en trop avant une accolade fermante, comme {"a": 1,}, une clé entre apostrophes ou une clé sans guillemets. Firefox écrit JSON.parse: expected property name or '}', et Python Expecting property name enclosed in double quotes, ou depuis Python 3.13 Illegal trailing comma before end of object quand la cause est une virgule en trop.`,
+          `La position désigne le caractère qui suit juste l'erreur. Les corrections se trouvent dans les sections sur les virgules et sur les guillemets, plus bas.`,
+        ],
+      },
+      {
+        heading: `Expected ',' or '}' after property value in JSON`,
+        paragraphs: [
+          `Il manque une virgule entre deux éléments, ou une chaîne est coupée par un guillemet double non échappé. Dans {"a": 1 "b": 2}, l'analyseur lit 1 puis rencontre "b" là où il attendait une virgule. Dans un tableau, le message devient Expected ',' or ']' after array element. Python écrit Expecting ',' delimiter.`,
+          `Regardez la fin de la ligne avant la position indiquée : il y manque généralement une virgule, ou un guillemet de la chaîne précédente doit être précédé d'une barre oblique inverse.`,
+        ],
+      },
+      {
+        heading: `Bad control character in string literal in JSON`,
+        paragraphs: [
+          `Une chaîne contient un vrai retour à la ligne, une tabulation ou un autre caractère de contrôle au lieu de sa forme échappée. Une chaîne JSON doit tenir sur une ligne : un saut de ligne s'y écrit \\n et une tabulation \\t. Python écrit Invalid control character at, et les deux messages correspondent à ce qu'exige la norme JSON, la RFC 8259.`,
+          `Cela arrive quand on colle à la main un texte sur plusieurs lignes dans une valeur, ou quand un programme construit le JSON en assemblant des chaînes au lieu d'utiliser un sérialiseur comme JSON.stringify ou json.dumps, qui échappent ces caractères pour vous.`,
+        ],
+      },
+      {
+        heading: `Unexpected non-whitespace character after JSON at position N`,
+        paragraphs: [
+          `L'analyseur a lu une valeur JSON complète, puis a trouvé du texte après. Causes fréquentes : deux objets à la suite, comme {} {}, un fichier au format JSON Lines, avec un objet par ligne, lu comme un seul document, ou un caractère oublié après l'accolade finale. Python écrit Extra data.`,
+          `Placez plusieurs objets dans un tableau, [{...}, {...}], ou lisez un fichier JSON Lines ligne par ligne en analysant chaque ligne séparément.`,
+        ],
+      },
+      {
+        heading: `"[object Object]" is not valid JSON, et "undefined" is not valid JSON`,
+        paragraphs: [
+          `Ici, ce n'est pas le texte qui pose problème : JSON.parse a reçu autre chose qu'une chaîne. Avec un objet, JavaScript le convertit d'abord en texte [object Object], qui n'est pas du JSON. Avec undefined, il analyse le mot undefined. Les anciennes versions écrivent Unexpected token o in JSON at position 1 et Unexpected token u in JSON at position 0.`,
+          `Les données sont souvent déjà analysées : response.json() de fetch, axios et de nombreuses bibliothèques renvoient un objet, et l'analyser une seconde fois échoue. Supprimez le JSON.parse en trop, ou vérifiez que la valeur lue dans localStorage ou dans une variable existe bien avant de l'analyser.`,
+        ],
+      },
       {
         heading: `Virgules en trop ou manquantes`,
         paragraphs: [
