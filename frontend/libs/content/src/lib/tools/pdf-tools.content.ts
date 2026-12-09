@@ -374,10 +374,10 @@ export const imageToPdfContent: Record<Lang, ToolContent> = {
     ],
   },
   fr: {
-    title: `Image en PDF`,
-    metaTitle: `JPG en PDF : convertir des images en PDF, gratuit | Toolvance`,
-    metaDescription: `Convertissez des images JPG, PNG et WebP en un seul PDF, une image par page, au format A4, US Letter ou taille de l'image. Gratuit, privé, rien n'est envoyé.`,
-    tagline: `Transformez photos, scans et captures d'écran en un seul document PDF, dans l'ordre de votre choix. Les images restent sur votre appareil.`,
+    title: `Mettre une photo en PDF`,
+    metaTitle: `Photo en PDF gratuit : mettre des images en PDF | Toolvance`,
+    metaDescription: `Mettez une ou plusieurs photos en PDF gratuitement : JPG, PNG et WebP, une image par page, au format A4 ou à la taille de la photo. Rien n'est envoyé en ligne.`,
+    tagline: `Transformez une ou plusieurs photos, scans ou captures d'écran en un seul document PDF, dans l'ordre de votre choix. Les photos restent sur votre appareil.`,
     sections: [
       {
         heading: `À quoi sert cet outil`,
@@ -387,10 +387,10 @@ export const imageToPdfContent: Record<Lang, ToolContent> = {
         ],
       },
       {
-        heading: `Convertir des images en PDF, étape par étape`,
+        heading: `Mettre une photo en PDF, étape par étape`,
         ordered: true,
         list: [
-          `Déposez vos images dans la zone ci-dessus, ou cliquez pour les choisir. Vous pourrez en ajouter avec le bouton Ajouter des images.`,
+          `Déposez vos photos ou images dans la zone ci-dessus, ou cliquez pour les choisir. Sur téléphone, touchez la zone pour prendre les photos dans votre galerie. Vous pourrez en ajouter avec le bouton Ajouter des images.`,
           `Mettez-les dans l'ordre avec les flèches : la première image devient la page 1.`,
           `Choisissez le format de page. A4 ou US Letter convient à l'impression et aux formulaires qui attendent un document standard. Taille de l'image crée des pages aux proportions exactes de chaque image, sans bordure blanche, idéal pour la lecture à l'écran.`,
           `Choisissez la marge, puis cliquez sur Créer le PDF.`,
@@ -421,6 +421,7 @@ export const imageToPdfContent: Record<Lang, ToolContent> = {
     ],
     faq: [
       { q: `Est-ce gratuit ?`, a: `Oui, sans compte, sans filigrane et sans limite de conversions.` },
+      { q: `Comment mettre une photo de mon téléphone en PDF ?`, a: `Ouvrez cette page dans le navigateur de votre téléphone, touchez la zone de dépôt et choisissez une ou plusieurs photos dans votre galerie, puis touchez Créer le PDF. Rien à installer, et les photos ne quittent pas votre téléphone.` },
       { q: `Mes images sont-elles envoyées en ligne ?`, a: `Non. Les images sont lues et assemblées par votre navigateur, et le PDF est enregistré directement sur votre appareil.` },
       { q: `Mes photos vont-elles perdre en qualité ?`, a: `Les images JPG et PNG gardent leur qualité d'origine. Seules les photos de téléphone tournées et les images WebP sont réencodées, en JPEG de haute qualité : la différence ne se voit pas en usage normal.` },
       { q: `Pourquoi mon PDF est-il si lourd ?`, a: `Chaque image est conservée en pleine résolution. Compressez ou redimensionnez les grandes photos avant de les convertir, ou répartissez-les sur plusieurs documents.` },

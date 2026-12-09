@@ -280,7 +280,7 @@ export const UI = {
       'merge-pdf': "Assemblez plusieurs PDF en un seul, dans l'ordre de votre choix, sans les envoyer.",
       'split-pdf': 'Extrayez des pages ou découpez un PDF en plusieurs fichiers, dans votre navigateur.',
       'rotate-pdf': "Faites pivoter toutes les pages d'un PDF ou seulement certaines, puis téléchargez-le.",
-      'image-to-pdf': 'Transformez des images JPG, PNG et WebP en un seul PDF, une image par page.',
+      'image-to-pdf': 'Mettez une ou plusieurs photos JPG, PNG ou WebP en un seul PDF, une image par page.',
       'video-cutter': "Gardez seulement le passage utile d'une vidéo, d'un début à une fin.",
       'video-compressor': "Allégez une vidéo pour l'envoyer ou la partager, sans la mettre en ligne.",
       'video-to-gif': "Transformez un court passage d'une vidéo en GIF animé qui tourne en boucle.",
