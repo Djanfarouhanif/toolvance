@@ -8,6 +8,7 @@ import { imageToPdfGuide } from './guides/image-to-pdf.guide';
 import { splitPdfGuide } from './guides/split-pdf.guide';
 import { rotatePdfGuide } from './guides/rotate-pdf.guide';
 import { compressPdfGuide } from './guides/compress-pdf.guide';
+import { invoiceMentionsGuide } from './guides/invoice-mentions.guide';
 import { cutVideoGuide } from './guides/cut-video.guide';
 import { compressVideoGuide } from './guides/compress-video.guide';
 import { videoToGifGuide } from './guides/video-to-gif.guide';
@@ -31,7 +32,7 @@ import { skillValidatorContent } from './tools/skill-validator.content';
 import { wordCounterContent } from './tools/word-counter.content';
 import { GuideContent, Lang, ToolContent, ToolId } from './types';
 
-export type FullGuideId = 'word-count' | 'cv-length' | 'merge-pdf' | 'image-to-pdf' | 'split-pdf' | 'rotate-pdf' | 'compress-pdf' | 'cut-video' | 'compress-video' | 'video-to-gif' | 'mute-video' | 'extract-audio' | 'strong-password' | 'json-errors' | 'qr-printing' | 'image-compression';
+export type FullGuideId = 'word-count' | 'cv-length' | 'merge-pdf' | 'image-to-pdf' | 'split-pdf' | 'rotate-pdf' | 'compress-pdf' | 'invoice-mentions' | 'cut-video' | 'compress-video' | 'video-to-gif' | 'mute-video' | 'extract-audio' | 'strong-password' | 'json-errors' | 'qr-printing' | 'image-compression';
 
 /** Editorial content of each tool page, per language. */
 export const TOOL_CONTENT: Record<ToolId, Record<Lang, ToolContent>> = {
@@ -66,6 +67,7 @@ export const GUIDES: Record<FullGuideId, Record<Lang, GuideContent>> = {
   'split-pdf': splitPdfGuide,
   'rotate-pdf': rotatePdfGuide,
   'compress-pdf': compressPdfGuide,
+  'invoice-mentions': invoiceMentionsGuide,
   'cut-video': cutVideoGuide,
   'compress-video': compressVideoGuide,
   'video-to-gif': videoToGifGuide,
