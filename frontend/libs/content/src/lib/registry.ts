@@ -15,6 +15,7 @@ import { videoToGifGuide } from './guides/video-to-gif.guide';
 import { muteVideoGuide } from './guides/mute-video.guide';
 import { extractAudioGuide } from './guides/extract-audio.guide';
 import { createSkillGuide } from './guides/create-skill.guide';
+import { wifiQrGuide } from './guides/wifi-qr.guide';
 import { wordCountGuide } from './guides/word-count.guide';
 import { invoiceGeneratorContent } from './tools/invoice-generator.content';
 import { imageToPdfContent, mergePdfContent, rotatePdfContent, splitPdfContent } from './tools/pdf-tools.content';
@@ -33,7 +34,7 @@ import { skillValidatorContent } from './tools/skill-validator.content';
 import { wordCounterContent } from './tools/word-counter.content';
 import { GuideContent, Lang, ToolContent, ToolId } from './types';
 
-export type FullGuideId = 'word-count' | 'cv-length' | 'merge-pdf' | 'image-to-pdf' | 'split-pdf' | 'rotate-pdf' | 'compress-pdf' | 'invoice-mentions' | 'create-skill' | 'cut-video' | 'compress-video' | 'video-to-gif' | 'mute-video' | 'extract-audio' | 'strong-password' | 'json-errors' | 'qr-printing' | 'image-compression';
+export type FullGuideId = 'word-count' | 'cv-length' | 'merge-pdf' | 'image-to-pdf' | 'split-pdf' | 'rotate-pdf' | 'compress-pdf' | 'invoice-mentions' | 'create-skill' | 'wifi-qr' | 'cut-video' | 'compress-video' | 'video-to-gif' | 'mute-video' | 'extract-audio' | 'strong-password' | 'json-errors' | 'qr-printing' | 'image-compression';
 
 /** Editorial content of each tool page, per language. */
 export const TOOL_CONTENT: Record<ToolId, Record<Lang, ToolContent>> = {
@@ -70,6 +71,7 @@ export const GUIDES: Record<FullGuideId, Record<Lang, GuideContent>> = {
   'compress-pdf': compressPdfGuide,
   'invoice-mentions': invoiceMentionsGuide,
   'create-skill': createSkillGuide,
+  'wifi-qr': wifiQrGuide,
   'cut-video': cutVideoGuide,
   'compress-video': compressVideoGuide,
   'video-to-gif': videoToGifGuide,
