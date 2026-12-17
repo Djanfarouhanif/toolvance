@@ -46,7 +46,7 @@ export const wifiQrGuide: Record<Lang, GuideContent> = {
         list: [
           `The phone sees the network but the password is refused: check upper and lower case, and look for a space typed by mistake at the end of the password.`,
           `The network is not found: check the name letter by letter, including spaces, and that you are within range. If the network is hidden, tick the hidden network option.`,
-          `Special characters in the name or password, such as ; , : " or \, must be escaped in the code. A good generator does it automatically; if you build the text by hand, put a backslash before each of them.`,
+          `Special characters in the name or password, such as ; , : " or \\ must be escaped in the code. A good generator does it automatically; if you build the text by hand, put a backslash before each of them.`,
           `The wrong security type was chosen: a code marked WPA will not open a network without a password, and the reverse is also true.`,
           `Some older phones fail on networks set to WPA3 only. If an older device cannot connect, the router's WPA2/WPA3 mixed mode usually solves it.`,
           `The camera does not react at all: try Google Lens or a QR scanner app, and check the code's size, contrast and quiet zone if it is printed.`,
@@ -125,7 +125,7 @@ export const wifiQrGuide: Record<Lang, GuideContent> = {
         list: [
           `Le téléphone voit le réseau mais refuse le mot de passe : vérifiez les majuscules et minuscules, et cherchez une espace tapée par erreur à la fin du mot de passe.`,
           `Le réseau est introuvable : vérifiez le nom lettre par lettre, espaces compris, et que vous êtes à portée. Si le réseau est masqué, cochez l'option réseau masqué.`,
-          `Les caractères spéciaux dans le nom ou le mot de passe, comme ; , : " ou \, doivent être protégés dans le code. Un bon générateur le fait automatiquement ; si vous écrivez le texte à la main, placez une barre oblique inversée devant chacun d'eux.`,
+          `Les caractères spéciaux dans le nom ou le mot de passe, comme ; , : " ou \\ doivent être protégés dans le code. Un bon générateur le fait automatiquement ; si vous écrivez le texte à la main, placez une barre oblique inversée devant chacun d'eux.`,
           `Le mauvais type de sécurité a été choisi : un code marqué WPA n'ouvrira pas un réseau sans mot de passe, et inversement.`,
           `Certains téléphones anciens échouent sur les réseaux réglés en WPA3 uniquement. Si un vieil appareil ne se connecte pas, le mode mixte WPA2/WPA3 de la box règle généralement le problème.`,
           `L'appareil photo ne réagit pas du tout : essayez Google Lens ou une app de lecture de QR code, et vérifiez la taille, le contraste et la marge blanche du code s'il est imprimé.`,
